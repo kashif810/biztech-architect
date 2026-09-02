@@ -8,7 +8,7 @@ import { hasUsers, createFirstAdmin } from "@/lib/setup-admin.functions";
 export const Route = createFileRoute("/setup-admin")({
   ssr: false,
   beforeLoad: async () => {
-    if (await hasUsers()) throw redirect({ to: "/login" });
+    if (await hasUsers()) throw redirect({ to: "/login", search: {} });
   },
   head: () => ({
     meta: [
