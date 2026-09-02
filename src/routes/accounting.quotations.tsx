@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Plus, Trash2, Printer, Eye, X, Pencil, Download, MessageCircle } from "lucide-react";
+import { Plus, Trash2, Printer, Eye, X, Pencil, Download, MessageCircle, CheckCircle2, FileText, FileSignature } from "lucide-react";
 import { Fld, Modal } from "./accounting.customers";
 import { computeTotals, emptyCustomer, fmtDate, fmtMoney, nextDocNumber, addDays, TAX_PRESETS, TAX_OPTIONS, taxLabel, itemTaxRate, itemTax, waLink, docMessage, type Item, type CustomerSnapshot } from "@/lib/accounting";
 import { QuotationPrint, InvoicePrint } from "@/components/accounting/DocumentPrint";
@@ -15,6 +15,7 @@ function QuotationsPage() {
   const [rows, setRows] = useState<Q[]>([]);
   const [editing, setEditing] = useState<"new" | Q | null>(null);
   const [viewing, setViewing] = useState<Q | null>(null);
+  const [proforma, setProforma] = useState<Q | null>(null);
 
   async function load() {
     const { data } = await (supabase as any).from("quotations").select("*").order("created_at", { ascending: false });
@@ -27,6 +28,40 @@ function QuotationsPage() {
     const { error } = await (supabase as any).from("quotations").delete().eq("id", id);
     if (error) return toast.error(error.message);
     load();
+  }
+
+  async function approve(r: Q) {
+    const { error } = await (supabase as any).from("quotations").update({ status: "approved" }).eq("id", r.id);
+    if (error) return toast.error(error.message);
+    toast.success(`Quotation ${r.number} approved — you can now create its invoice`);
+    load();
+  }
+
+  async function createInvoice(r: Q) {
+    try {
+      const { data: existing } = await (supabase as any).from("invoices").select("id,number").eq("quotation_id", r.id).maybeSingle();
+      if (existing) return toast.error(`Invoice ${existing.number} already exists for this quotation`);
+      const { data: settings } = await (supabase as any).from("accounting_settings").select("default_credit_days").eq("id", 1).single();
+      const { data: its } = await (supabase as any).from("quotation_items").select("*").eq("quotation_id", r.id).order("sort_order");
+      const invNumber = await nextDocNumber("invoice");
+      const dueDate = addDays(r.date, Number(settings?.default_credit_days || 30));
+      const { data: inv, error } = await (supabase as any).from("invoices").insert({
+        number: invNumber, customer_id: r.customer_id, customer_snapshot: r.customer_snapshot, quotation_id: r.id,
+        date: r.date, due_date: dueDate, status: "unpaid",
+        subtotal: r.subtotal, tax_rate: r.tax_rate, tax_amount: r.tax_amount, total: r.total, balance: r.total,
+        notes: r.notes, terms: r.terms,
+      }).select().single();
+      if (error) throw error;
+      if (its?.length) {
+        await (supabase as any).from("invoice_items").insert(its.map((it: any, idx: number) => ({
+          invoice_id: inv.id, description: it.description, detail: it.detail, quantity: it.quantity,
+          unit_price: it.unit_price, amount: it.amount, tax_rate: it.tax_rate, tax_amount: it.tax_amount, sort_order: idx,
+        })));
+      }
+      await (supabase as any).from("quotations").update({ status: "invoiced" }).eq("id", r.id);
+      toast.success(`Invoice ${invNumber} created`);
+      load();
+    } catch (e: any) { toast.error(e.message); }
   }
 
   return (
@@ -49,8 +84,15 @@ function QuotationsPage() {
                 <td className="p-3 text-xs">{fmtDate(r.date)}</td>
                 <td className="p-3 text-xs">{r.valid_until ? fmtDate(r.valid_until) : "-"}</td>
                 <td className="p-3 text-right font-semibold">{fmtMoney(Number(r.total))}</td>
-                <td className="p-3"><span className={`text-[10px] uppercase tracking-wider px-2 py-1 rounded ${r.status === "invoiced" ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>{r.status}</span></td>
-                <td className="p-3 text-right">
+                <td className="p-3"><span className={`text-[10px] uppercase tracking-wider px-2 py-1 rounded ${r.status === "invoiced" ? "bg-emerald-50 text-emerald-700" : r.status === "approved" ? "bg-blue-50 text-blue-700" : "bg-slate-100 text-slate-600"}`}>{r.status}</span></td>
+                <td className="p-3 text-right whitespace-nowrap">
+                  {r.status !== "approved" && r.status !== "invoiced" && (
+                    <button onClick={() => approve(r)} className="p-2 text-slate-500 hover:text-blue-600" title="Approve quotation"><CheckCircle2 className="h-4 w-4"/></button>
+                  )}
+                  {r.status === "approved" && (
+                    <button onClick={() => createInvoice(r)} className="p-2 text-emerald-600 hover:text-emerald-700" title="Create invoice from approved quotation"><FileText className="h-4 w-4"/></button>
+                  )}
+                  <button onClick={() => setProforma(r)} className="p-2 text-slate-500 hover:text-blue-600" title="Pro Forma invoice (advance)"><FileSignature className="h-4 w-4"/></button>
                   <button onClick={() => setViewing(r)} className="p-2 text-slate-500 hover:text-blue-600" title="View / Print"><Eye className="h-4 w-4"/></button>
                   <button onClick={() => setEditing(r)} className="p-2 text-slate-500 hover:text-blue-600" title="Edit"><Pencil className="h-4 w-4"/></button>
                   <button onClick={() => del(r.id)} className="p-2 text-slate-500 hover:text-red-600"><Trash2 className="h-4 w-4"/></button>
@@ -64,6 +106,7 @@ function QuotationsPage() {
 
       {editing && <QuoteEditor existing={editing === "new" ? null : editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); load(); }} />}
       {viewing && <PrintModal doc={viewing} kind="quotation" onClose={() => setViewing(null)} onEdit={() => { setEditing(viewing); setViewing(null); }} />}
+      {proforma && <PrintModal doc={proforma} kind="quotation" proforma onClose={() => setProforma(null)} />}
     </div>
   );
 }
@@ -79,7 +122,6 @@ function QuoteEditor({ existing, onClose, onSaved }: { existing: Q | null; onClo
   const [notes, setNotes] = useState(existing?.notes ?? "");
   const [terms, setTerms] = useState(existing?.terms ?? "");
   const [items, setItems] = useState<Item[]>([{ description: "", detail: "", quantity: 1, unit_price: 0, amount: 0, sort_order: 0 }]);
-  const [autoInvoice, setAutoInvoice] = useState<boolean>(!existing);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -153,23 +195,7 @@ function QuoteEditor({ existing, onClose, onSaved }: { existing: Q | null; onClo
         q = data;
         if (cleanItems.length) await (supabase as any).from("quotation_items").insert(cleanItems.map((it, idx) => ({ quotation_id: q.id, description: it.description, detail: it.detail, quantity: it.quantity, unit_price: it.unit_price, amount: it.amount, tax_rate: itemTaxRate(it, taxRate), tax_amount: itemTax(it, taxRate), sort_order: idx })));
 
-        if (autoInvoice) {
-          const invNumber = await nextDocNumber("invoice");
-          const credit = Number(settings?.default_credit_days || 30);
-          const dueDate = addDays(date, credit);
-          const { data: inv, error: ierr } = await (supabase as any).from("invoices").insert({
-            number: invNumber, customer_id: customerId || null, customer_snapshot: snap, quotation_id: q.id,
-            date, due_date: dueDate, status: "unpaid",
-            subtotal: totals.subtotal, tax_rate: taxRate, tax_amount: totals.tax_amount, total: totals.total, balance: totals.total,
-            notes, terms,
-          }).select().single();
-          if (ierr) throw ierr;
-          if (cleanItems.length) await (supabase as any).from("invoice_items").insert(cleanItems.map((it, idx) => ({ invoice_id: inv.id, description: it.description, detail: it.detail, quantity: it.quantity, unit_price: it.unit_price, amount: it.amount, tax_rate: itemTaxRate(it, taxRate), tax_amount: itemTax(it, taxRate), sort_order: idx })));
-          await (supabase as any).from("quotations").update({ status: "invoiced" }).eq("id", q.id);
-          toast.success(`Quotation ${number} + Invoice ${invNumber} created`);
-        } else {
-          toast.success(`Quotation ${number} saved`);
-        }
+        toast.success(`Quotation ${number} saved — approve it to create the invoice`);
       }
       onSaved();
     } catch (e: any) { toast.error(e.message); }
@@ -187,10 +213,7 @@ function QuoteEditor({ existing, onClose, onSaved }: { existing: Q | null; onClo
       />
       <div className="flex items-center justify-between gap-2 mt-6">
         {!existing ? (
-          <label className="flex items-center gap-2 text-sm text-slate-700 select-none">
-            <input type="checkbox" checked={autoInvoice} onChange={(e) => setAutoInvoice(e.target.checked)} className="h-4 w-4" />
-            Also create matching Invoice
-          </label>
+          <span className="text-xs text-slate-500">Invoices are created only after the quotation is approved.</span>
         ) : <span className="text-xs text-slate-500">Editing will sync the linked invoice if it hasn't been paid yet.</span>}
         <div className="flex gap-2">
         <button onClick={onClose} className="px-4 py-2 rounded-md border border-slate-300 text-sm">Cancel</button>
@@ -314,8 +337,9 @@ export function ItemForm(p: {
   );
 }
 
-export function PrintModal({ doc, kind, onClose, onEdit }: { doc: any; kind: "quotation" | "invoice"; onClose: () => void; onEdit?: () => void }) {
+export function PrintModal({ doc, kind, onClose, onEdit, proforma = false }: { doc: any; kind: "quotation" | "invoice"; onClose: () => void; onEdit?: () => void; proforma?: boolean }) {
   const [items, setItems] = useState<any[]>([]);
+  const [letterhead, setLetterhead] = useState(false);
   const [settings, setSettings] = useState<any>(null);
   const [downloading, setDownloading] = useState(false);
 
@@ -388,7 +412,7 @@ export function PrintModal({ doc, kind, onClose, onEdit }: { doc: any; kind: "qu
       if (i > 0) pdf.addPage();
       pdf.addImage(slice.toDataURL("image/png"), "PNG", 0, 0, pw, (sliceH * pw) / canvas.width, undefined, "FAST");
     }
-    const filename = `${kind === "quotation" ? "Quotation" : "Invoice"}-${String(doc.number).replace(/\//g, "-")}.pdf`;
+    const filename = `${proforma ? "ProForma" : kind === "quotation" ? "Quotation" : "Invoice"}-${String(doc.number).replace(/\//g, "-")}.pdf`;
     return { pdf, filename };
   }
 
@@ -435,7 +459,11 @@ export function PrintModal({ doc, kind, onClose, onEdit }: { doc: any; kind: "qu
       <div className="min-h-screen py-8" onClick={(e) => e.stopPropagation()}>
         <div className="max-w-[860px] mx-auto mb-4 flex items-center justify-between px-4">
           <div className="text-white font-semibold">{doc.number}</div>
-          <div className="flex flex-wrap gap-2 justify-end">
+          <div className="flex flex-wrap gap-2 justify-end items-center">
+            <label className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-white/10 text-white text-xs font-semibold select-none">
+              <input type="checkbox" checked={letterhead} onChange={(e) => setLetterhead(e.target.checked)} className="h-3.5 w-3.5" />
+              Letterhead
+            </label>
             {onEdit && <button onClick={onEdit} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white text-slate-800 text-sm font-semibold"><Pencil className="h-4 w-4"/>Edit</button>}
             <button onClick={sendPdfWhatsApp} disabled={downloading} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-600 text-white text-sm font-semibold disabled:opacity-60"><MessageCircle className="h-4 w-4"/>WhatsApp PDF</button>
             <button onClick={sendWhatsApp} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-700/90 text-white text-sm font-semibold"><MessageCircle className="h-4 w-4"/>WhatsApp Text</button>
@@ -446,9 +474,9 @@ export function PrintModal({ doc, kind, onClose, onEdit }: { doc: any; kind: "qu
         </div>
         {settings && (
           <div className="print-area" id="print-doc-node">
-            {kind === "quotation"
-              ? <QuotationPrint doc={doc} items={items} settings={settings} />
-              : <InvoicePrint doc={doc} items={items} settings={settings} />}
+            {kind === "quotation" && !proforma
+              ? <QuotationPrint doc={doc} items={items} settings={settings} letterhead={letterhead} />
+              : <InvoicePrint doc={doc} items={items} settings={settings} letterhead={letterhead} proforma={proforma} />}
           </div>
         )}
       </div>
