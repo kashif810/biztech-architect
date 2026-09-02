@@ -48,6 +48,12 @@ function AccountingLayout() {
             );
           })}
         </nav>
+        <div className="p-3 border-t border-slate-200">
+          <Link to="/admin" className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">
+            <ArrowLeft className="h-4 w-4" />
+            Back to Admin
+          </Link>
+        </div>
         <div className="p-4 border-t border-slate-200 text-slate-600">
           <LogoutButton />
         </div>
