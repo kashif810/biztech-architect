@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet, Link, useRouterState } from "@tanstack/react-router";
-import { LayoutGrid, Users, Truck, FileText, Receipt, Wallet, Settings, ClipboardList, BookOpen, CreditCard } from "lucide-react";
+import { LayoutGrid, Users, Truck, FileText, Receipt, Wallet, Settings, ClipboardList, BookOpen, CreditCard, ArrowLeft } from "lucide-react";
 import { requireSession, LogoutButton } from "@/lib/auth";
 
 export const Route = createFileRoute("/accounting")({
