@@ -8,7 +8,7 @@ export async function requireSession(ctx?: { location?: { href?: string; pathnam
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) {
     const next = ctx?.location?.href ?? ctx?.location?.pathname;
-    throw redirect({ to: "/login", search: next ? { next } : undefined });
+    throw redirect({ to: "/login", search: next ? { next } : {} });
   }
   return { user: data.user };
 }
@@ -26,7 +26,7 @@ export function LogoutButton({ className = "" }: { className?: string }) {
   const email = useSessionEmail();
   async function signOut() {
     await supabase.auth.signOut();
-    navigate({ to: "/login", replace: true });
+    navigate({ to: "/login", search: {}, replace: true });
   }
   return (
     <div className={`flex items-center gap-3 ${className}`}>
