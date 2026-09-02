@@ -17,20 +17,25 @@ export const Route = createFileRoute("/login")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
+  validateSearch: (search: Record<string, unknown>) => ({
+    next: typeof search.next === "string" ? search.next : undefined,
+  }),
   component: LoginPage,
 });
 
 function LoginPage() {
   const navigate = useNavigate();
+  const { next } = Route.useSearch();
+  const dest = (next && next.startsWith("/") ? next : "/accounting") as string;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
-      if (data.user) navigate({ to: "/accounting", replace: true });
+      if (data.user) navigate({ to: dest as never, replace: true });
     });
-  }, [navigate]);
+  }, [navigate, dest]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -39,7 +44,7 @@ function LoginPage() {
     setBusy(false);
     if (error) return toast.error(error.message);
     toast.success("Signed in");
-    navigate({ to: "/accounting", replace: true });
+    navigate({ to: dest as never, replace: true });
   }
 
   return (

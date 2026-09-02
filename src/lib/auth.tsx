@@ -4,9 +4,12 @@ import { LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 /** Client-side route gate for the private portals. Use inside `beforeLoad` with `ssr: false`. */
-export async function requireSession() {
+export async function requireSession(ctx?: { location?: { href?: string; pathname?: string } }) {
   const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user) throw redirect({ to: "/login" });
+  if (error || !data.user) {
+    const next = ctx?.location?.href ?? ctx?.location?.pathname;
+    throw redirect({ to: "/login", search: next ? { next } : undefined });
+  }
   return { user: data.user };
 }
 
