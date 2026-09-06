@@ -66,9 +66,9 @@ export function addDays(dateStr: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-export const TAX_PRESETS = [5, 10, 16];
+export const TAX_PRESETS = [5, 10, 18];
 
-/** Pakistan tax authority naming: PRA services tax = 5%, GST = 10% / 16% / 17% / 18% */
+/** Pakistan tax authority naming: PRA services tax = 5%, GST = 10% / 18% */
 export function taxName(rate: number): string {
   const r = Number(rate) || 0;
   if (r === 5) return "PRA";
@@ -84,7 +84,7 @@ export function taxLabel(rate: number): string {
 export const TAX_OPTIONS = [
   { rate: 5, label: "PRA 5% — Software & Licensing" },
   { rate: 10, label: "GST 10% — Laptops" },
-  { rate: 16, label: "GST 16% — Hardware" },
+  { rate: 18, label: "GST 18% — Hardware" },
 ];
 
 export function waLink(phone: string, text: string): string {

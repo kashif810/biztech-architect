@@ -86,7 +86,7 @@ function InvoiceEditor({ existing, onClose, onSaved }: { existing: Inv | null; o
   const [date, setDate] = useState(existing?.date ?? new Date().toISOString().slice(0, 10));
   const [dueDate, setDueDate] = useState(existing?.due_date ?? addDays(new Date().toISOString().slice(0, 10), 30));
   const [poNumber, setPoNumber] = useState(existing?.po_number ?? "");
-  const [taxRate, setTaxRate] = useState<number>(existing?.tax_rate ?? 16);
+  const [taxRate, setTaxRate] = useState<number>(existing?.tax_rate ?? 18);
   const [notes, setNotes] = useState(existing?.notes ?? "");
   const [terms, setTerms] = useState(existing?.terms ?? "");
   const [items, setItems] = useState<Item[]>([{ description: "", detail: "", quantity: 1, unit_price: 0, amount: 0, sort_order: 0 }]);
@@ -100,7 +100,7 @@ function InvoiceEditor({ existing, onClose, onSaved }: { existing: Inv | null; o
       ]);
       setCustomers(c.data ?? []);
       setSettings(s.data);
-      if (s.data && !existing) { setTaxRate(Number(s.data.default_tax_rate || 16)); setDueDate(addDays(new Date().toISOString().slice(0, 10), Number(s.data.default_credit_days || 30))); }
+      if (s.data && !existing) { setTaxRate(Number(s.data.default_tax_rate || 18)); setDueDate(addDays(new Date().toISOString().slice(0, 10), Number(s.data.default_credit_days || 30))); }
       if (existing) {
         const { data: its } = await (supabase as any).from("invoice_items").select("*").eq("invoice_id", existing.id).order("sort_order");
         if (its && its.length) setItems(its.map((it: any, i: number) => ({ id: it.id, description: it.description || "", detail: it.detail || "", quantity: Number(it.quantity), unit_price: Number(it.unit_price), amount: Number(it.amount), tax_rate: it.tax_rate === null || it.tax_rate === undefined ? null : Number(it.tax_rate), sort_order: i })));
