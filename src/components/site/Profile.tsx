@@ -1,7 +1,8 @@
 import { Download, FileText } from "lucide-react";
+import profileAsset from "@/assets/company-profile.pdf.asset.json";
 
-const PROFILE_URL = "/Evertech-Corporation-Profile.pdf";
-const PROFILE_SIZE = 759653;
+const PROFILE_URL = profileAsset.url;
+const PROFILE_SIZE = profileAsset.size;
 
 export function Profile() {
   return (

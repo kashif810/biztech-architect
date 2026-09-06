@@ -365,13 +365,27 @@ export function PrintModal({ doc, kind, onClose, onEdit, proforma = false }: { d
       import("jspdf"),
     ]);
     const el = node as HTMLElement;
+    // Make sure the stamp / signature / letterhead images are fully loaded before capture,
+    // otherwise they render blank in the exported PDF.
+    await Promise.all(
+      Array.from(el.querySelectorAll("img")).map(
+        (img) =>
+          new Promise<void>((resolve) => {
+            if (img.complete && img.naturalWidth > 0) return resolve();
+            const done = () => resolve();
+            img.addEventListener("load", done, { once: true });
+            img.addEventListener("error", done, { once: true });
+            setTimeout(done, 5000);
+          }),
+      ),
+    );
     const prevTransform = el.style.transform;
     el.style.transform = "none"; // capture at full A4 size even when previewed scaled on mobile
     let canvas: HTMLCanvasElement;
     let blockEdges: number[] = [];
     let cssHeight = 0;
     try {
-      canvas = await html2canvas(el, { scale: 3, backgroundColor: "#ffffff", width: 794, windowWidth: 794 });
+      canvas = await html2canvas(el, { scale: 3, backgroundColor: "#ffffff", width: 794, windowWidth: 794, useCORS: true, allowTaint: false, imageTimeout: 0 });
       const top = el.getBoundingClientRect().top;
       cssHeight = el.getBoundingClientRect().height;
       blockEdges = Array.from(el.querySelectorAll<HTMLElement>(".pdf-block")).map(

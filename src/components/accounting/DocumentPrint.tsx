@@ -285,10 +285,10 @@ export function InvoicePrint({ doc, items, settings, letterhead = false, proform
 
       <div className="pdf-block mt-8 flex items-end gap-3 text-[12px]">
           <div className="text-center">
-            <img src={signAsset.url} alt="Authorised signature" className="h-16 object-contain" />
+            <img src={signAsset.url} crossOrigin="anonymous" alt="Authorised signature" className="h-16 object-contain" />
             <div className="mt-1 border-t border-slate-400 pt-1 text-[11px]">Authorised Signatory</div>
           </div>
-          <img src={stampAsset.url} alt="Evertech Corporation partner stamp" className="h-24 w-24 object-contain" />
+          <img src={stampAsset.url} crossOrigin="anonymous" alt="Evertech Corporation partner stamp" className="h-24 w-24 object-contain" />
       </div>
       <div className="pdf-block mt-auto pt-10 text-center text-[10.5px] text-slate-700 whitespace-nowrap">
         This is a computer-generated Sales Tax Invoice. It is valid without a handwritten signature or physical company stamp.
