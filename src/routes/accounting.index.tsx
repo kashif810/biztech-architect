@@ -13,24 +13,29 @@ function DashboardPage() {
     invoicesTotal: 0, invoicesPaid: 0, invoicesBalance: 0, invoiceCount: 0,
     quoteCount: 0, customerCount: 0, supplierBalance: 0, billCount: 0,
     revenue: 0, expense: 0, profit: 0, margin: 0, expensePaid: 0,
+    whtTotal: 0, whtYear: 0, whtMonth: 0,
   });
   const [recentInvoices, setRecentInvoices] = useState<any[]>([]);
   const [recentQuotes, setRecentQuotes] = useState<any[]>([]);
 
   useEffect(() => {
     (async () => {
-      const [inv, quo, cust, bills] = await Promise.all([
+      const [inv, quo, cust, bills, pays] = await Promise.all([
         (supabase as any).from("invoices").select("id,number,date,subtotal,total,paid_amount,balance,customer_snapshot,status").order("created_at", { ascending: false }),
         (supabase as any).from("quotations").select("id,number,date,total,status,customer_snapshot").order("created_at", { ascending: false }).limit(5),
         (supabase as any).from("customers").select("id", { count: "exact", head: true }),
         (supabase as any).from("supplier_bills").select("id,subtotal,total,balance,paid_amount"),
+        (supabase as any).from("payments").select("date,wht_amount").gt("wht_amount", 0),
       ]);
       const invoices = inv.data ?? [];
       const supplierBills = bills.data ?? [];
-      // Profit = net sales (excluding sales tax) − net purchase cost (excluding tax)
+      const whtRows = pays.data ?? [];
+      const now = new Date();
+      // Profit = net sales (excluding sales tax) − net purchase cost (excluding tax). WHT is tracked separately.
       const revenue = invoices.reduce((s: number, i: any) => s + Number(i.subtotal || 0), 0);
       const expense = supplierBills.reduce((s: number, b: any) => s + Number(b.subtotal || b.total || 0), 0);
       const profit = revenue - expense;
+      const sumWht = (f: (d: Date) => boolean) => whtRows.filter((p: any) => f(new Date(p.date))).reduce((s: number, p: any) => s + Number(p.wht_amount || 0), 0);
       setStats({
         invoicesTotal: invoices.reduce((s: number, i: any) => s + Number(i.total || 0), 0),
         invoicesPaid: invoices.reduce((s: number, i: any) => s + Number(i.paid_amount || 0), 0),
@@ -45,11 +50,15 @@ function DashboardPage() {
         profit,
         margin: revenue > 0 ? (profit / revenue) * 100 : 0,
         expensePaid: supplierBills.reduce((s: number, b: any) => s + Number(b.paid_amount || 0), 0),
+        whtTotal: sumWht(() => true),
+        whtYear: sumWht((d) => d.getFullYear() === now.getFullYear()),
+        whtMonth: sumWht((d) => d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()),
       });
       setRecentInvoices(invoices.slice(0, 5));
       setRecentQuotes(quo.data ?? []);
     })();
   }, []);
+
 
   return (
     <div className="p-8 max-w-7xl">
