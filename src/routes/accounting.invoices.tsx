@@ -9,7 +9,7 @@ import { computeTotals, emptyCustomer, fmtDate, fmtMoney, nextDocNumber, addDays
 
 export const Route = createFileRoute("/accounting/invoices")({ component: InvoicesPage });
 
-type Inv = { id: string; number: string; date: string; due_date: string | null; po_number: string; status: string; subtotal: number; tax_rate: number; tax_amount: number; total: number; paid_amount: number; balance: number; notes: string; terms: string; customer_id: string | null; customer_snapshot: CustomerSnapshot; quotation_id: string | null };
+type Inv = { id: string; number: string; date: string; due_date: string | null; po_number: string; status: string; subtotal: number; tax_rate: number; tax_amount: number; total: number; paid_amount: number; balance: number; wht_rate?: number; wht_amount?: number; notes: string; terms: string; customer_id: string | null; customer_snapshot: CustomerSnapshot; quotation_id: string | null };
 
 function InvoicesPage() {
   const [rows, setRows] = useState<Inv[]>([]);
@@ -40,7 +40,7 @@ function InvoicesPage() {
       <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-500">
-            <tr><th className="p-3">Invoice #</th><th className="p-3">Customer</th><th className="p-3">Date</th><th className="p-3">Due</th><th className="p-3 text-right">Total</th><th className="p-3 text-right">Paid</th><th className="p-3 text-right">Balance</th><th className="p-3">Status</th><th className="p-3 w-40"></th></tr>
+            <tr><th className="p-3">Invoice #</th><th className="p-3">Customer</th><th className="p-3">Date</th><th className="p-3">Due</th><th className="p-3 text-right">Total</th><th className="p-3 text-right">Paid</th><th className="p-3 text-right">WHT</th><th className="p-3 text-right">Balance</th><th className="p-3">Status</th><th className="p-3 w-40"></th></tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
             {rows.map((r) => (
@@ -51,6 +51,7 @@ function InvoicesPage() {
                 <td className="p-3 text-xs">{r.due_date ? fmtDate(r.due_date) : "-"}</td>
                 <td className="p-3 text-right font-semibold">{fmtMoney(Number(r.total))}</td>
                 <td className="p-3 text-right text-emerald-700">{fmtMoney(Number(r.paid_amount))}</td>
+                <td className="p-3 text-right text-amber-700">{Number((r as any).wht_amount || 0) > 0 ? fmtMoney(Number((r as any).wht_amount)) : "-"}</td>
                 <td className="p-3 text-right font-semibold">{fmtMoney(Number(r.balance))}</td>
                 <td className="p-3"><StatusPill s={r.status} /></td>
                 <td className="p-3 text-right">
@@ -61,7 +62,7 @@ function InvoicesPage() {
                 </td>
               </tr>
             ))}
-            {rows.length === 0 && <tr><td colSpan={9} className="p-8 text-center text-slate-400">No invoices yet</td></tr>}
+            {rows.length === 0 && <tr><td colSpan={10} className="p-8 text-center text-slate-400">No invoices yet</td></tr>}
           </tbody>
         </table>
       </div>
