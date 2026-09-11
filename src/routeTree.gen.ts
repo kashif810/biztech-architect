@@ -22,6 +22,7 @@ import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as AccountingIndexRouteImport } from './routes/accounting.index'
 import { Route as ServicesServiceRouteImport } from './routes/services.$service'
 import { Route as ProductsCategoryRouteImport } from './routes/products.$category'
+import { Route as AccountingWhtRouteImport } from './routes/accounting.wht'
 import { Route as AccountingSuppliersRouteImport } from './routes/accounting.suppliers'
 import { Route as AccountingSettingsRouteImport } from './routes/accounting.settings'
 import { Route as AccountingQuotationsRouteImport } from './routes/accounting.quotations'
@@ -97,6 +98,11 @@ const ProductsCategoryRoute = ProductsCategoryRouteImport.update({
   path: '/$category',
   getParentRoute: () => ProductsRoute,
 } as any)
+const AccountingWhtRoute = AccountingWhtRouteImport.update({
+  id: '/wht',
+  path: '/wht',
+  getParentRoute: () => AccountingRoute,
+} as any)
 const AccountingSuppliersRoute = AccountingSuppliersRouteImport.update({
   id: '/suppliers',
   path: '/suppliers',
@@ -161,6 +167,7 @@ export interface FileRoutesByFullPath {
   '/accounting/quotations': typeof AccountingQuotationsRoute
   '/accounting/settings': typeof AccountingSettingsRoute
   '/accounting/suppliers': typeof AccountingSuppliersRoute
+  '/accounting/wht': typeof AccountingWhtRoute
   '/products/$category': typeof ProductsCategoryRoute
   '/services/$service': typeof ServicesServiceRoute
   '/accounting/': typeof AccountingIndexRoute
@@ -182,6 +189,7 @@ export interface FileRoutesByTo {
   '/accounting/quotations': typeof AccountingQuotationsRoute
   '/accounting/settings': typeof AccountingSettingsRoute
   '/accounting/suppliers': typeof AccountingSuppliersRoute
+  '/accounting/wht': typeof AccountingWhtRoute
   '/products/$category': typeof ProductsCategoryRoute
   '/services/$service': typeof ServicesServiceRoute
   '/accounting': typeof AccountingIndexRoute
@@ -207,6 +215,7 @@ export interface FileRoutesById {
   '/accounting/quotations': typeof AccountingQuotationsRoute
   '/accounting/settings': typeof AccountingSettingsRoute
   '/accounting/suppliers': typeof AccountingSuppliersRoute
+  '/accounting/wht': typeof AccountingWhtRoute
   '/products/$category': typeof ProductsCategoryRoute
   '/services/$service': typeof ServicesServiceRoute
   '/accounting/': typeof AccountingIndexRoute
@@ -233,6 +242,7 @@ export interface FileRouteTypes {
     | '/accounting/quotations'
     | '/accounting/settings'
     | '/accounting/suppliers'
+    | '/accounting/wht'
     | '/products/$category'
     | '/services/$service'
     | '/accounting/'
@@ -254,6 +264,7 @@ export interface FileRouteTypes {
     | '/accounting/quotations'
     | '/accounting/settings'
     | '/accounting/suppliers'
+    | '/accounting/wht'
     | '/products/$category'
     | '/services/$service'
     | '/accounting'
@@ -278,6 +289,7 @@ export interface FileRouteTypes {
     | '/accounting/quotations'
     | '/accounting/settings'
     | '/accounting/suppliers'
+    | '/accounting/wht'
     | '/products/$category'
     | '/services/$service'
     | '/accounting/'
@@ -389,6 +401,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsCategoryRouteImport
       parentRoute: typeof ProductsRoute
     }
+    '/accounting/wht': {
+      id: '/accounting/wht'
+      path: '/wht'
+      fullPath: '/accounting/wht'
+      preLoaderRoute: typeof AccountingWhtRouteImport
+      parentRoute: typeof AccountingRoute
+    }
     '/accounting/suppliers': {
       id: '/accounting/suppliers'
       path: '/suppliers'
@@ -465,6 +484,7 @@ interface AccountingRouteChildren {
   AccountingQuotationsRoute: typeof AccountingQuotationsRoute
   AccountingSettingsRoute: typeof AccountingSettingsRoute
   AccountingSuppliersRoute: typeof AccountingSuppliersRoute
+  AccountingWhtRoute: typeof AccountingWhtRoute
   AccountingIndexRoute: typeof AccountingIndexRoute
 }
 
@@ -478,6 +498,7 @@ const AccountingRouteChildren: AccountingRouteChildren = {
   AccountingQuotationsRoute: AccountingQuotationsRoute,
   AccountingSettingsRoute: AccountingSettingsRoute,
   AccountingSuppliersRoute: AccountingSuppliersRoute,
+  AccountingWhtRoute: AccountingWhtRoute,
   AccountingIndexRoute: AccountingIndexRoute,
 }
 

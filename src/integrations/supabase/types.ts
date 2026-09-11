@@ -237,6 +237,8 @@ export type Database = {
           terms: string
           total: number
           updated_at: string
+          wht_amount: number
+          wht_rate: number
         }
         Insert: {
           balance?: number
@@ -260,6 +262,8 @@ export type Database = {
           terms?: string
           total?: number
           updated_at?: string
+          wht_amount?: number
+          wht_rate?: number
         }
         Update: {
           balance?: number
@@ -283,6 +287,8 @@ export type Database = {
           terms?: string
           total?: number
           updated_at?: string
+          wht_amount?: number
+          wht_rate?: number
         }
         Relationships: [
           {
@@ -355,6 +361,9 @@ export type Database = {
           method: string
           notes: string
           reference_no: string
+          wht_amount: number
+          wht_certificate_no: string
+          wht_rate: number
         }
         Insert: {
           amount?: number
@@ -367,6 +376,9 @@ export type Database = {
           method?: string
           notes?: string
           reference_no?: string
+          wht_amount?: number
+          wht_certificate_no?: string
+          wht_rate?: number
         }
         Update: {
           amount?: number
@@ -379,6 +391,9 @@ export type Database = {
           method?: string
           notes?: string
           reference_no?: string
+          wht_amount?: number
+          wht_certificate_no?: string
+          wht_rate?: number
         }
         Relationships: [
           {

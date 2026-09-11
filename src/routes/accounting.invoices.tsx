@@ -9,7 +9,7 @@ import { computeTotals, emptyCustomer, fmtDate, fmtMoney, nextDocNumber, addDays
 
 export const Route = createFileRoute("/accounting/invoices")({ component: InvoicesPage });
 
-type Inv = { id: string; number: string; date: string; due_date: string | null; po_number: string; status: string; subtotal: number; tax_rate: number; tax_amount: number; total: number; paid_amount: number; balance: number; notes: string; terms: string; customer_id: string | null; customer_snapshot: CustomerSnapshot; quotation_id: string | null };
+type Inv = { id: string; number: string; date: string; due_date: string | null; po_number: string; status: string; subtotal: number; tax_rate: number; tax_amount: number; total: number; paid_amount: number; balance: number; wht_rate?: number; wht_amount?: number; notes: string; terms: string; customer_id: string | null; customer_snapshot: CustomerSnapshot; quotation_id: string | null };
 
 function InvoicesPage() {
   const [rows, setRows] = useState<Inv[]>([]);
@@ -40,7 +40,7 @@ function InvoicesPage() {
       <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-500">
-            <tr><th className="p-3">Invoice #</th><th className="p-3">Customer</th><th className="p-3">Date</th><th className="p-3">Due</th><th className="p-3 text-right">Total</th><th className="p-3 text-right">Paid</th><th className="p-3 text-right">Balance</th><th className="p-3">Status</th><th className="p-3 w-40"></th></tr>
+            <tr><th className="p-3">Invoice #</th><th className="p-3">Customer</th><th className="p-3">Date</th><th className="p-3">Due</th><th className="p-3 text-right">Total</th><th className="p-3 text-right">Paid</th><th className="p-3 text-right">WHT</th><th className="p-3 text-right">Balance</th><th className="p-3">Status</th><th className="p-3 w-40"></th></tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
             {rows.map((r) => (
@@ -51,6 +51,7 @@ function InvoicesPage() {
                 <td className="p-3 text-xs">{r.due_date ? fmtDate(r.due_date) : "-"}</td>
                 <td className="p-3 text-right font-semibold">{fmtMoney(Number(r.total))}</td>
                 <td className="p-3 text-right text-emerald-700">{fmtMoney(Number(r.paid_amount))}</td>
+                <td className="p-3 text-right text-amber-700">{Number((r as any).wht_amount || 0) > 0 ? fmtMoney(Number((r as any).wht_amount)) : "-"}</td>
                 <td className="p-3 text-right font-semibold">{fmtMoney(Number(r.balance))}</td>
                 <td className="p-3"><StatusPill s={r.status} /></td>
                 <td className="p-3 text-right">
@@ -61,7 +62,7 @@ function InvoicesPage() {
                 </td>
               </tr>
             ))}
-            {rows.length === 0 && <tr><td colSpan={9} className="p-8 text-center text-slate-400">No invoices yet</td></tr>}
+            {rows.length === 0 && <tr><td colSpan={10} className="p-8 text-center text-slate-400">No invoices yet</td></tr>}
           </tbody>
         </table>
       </div>
@@ -174,6 +175,9 @@ function InvoiceEditor({ existing, onClose, onSaved }: { existing: Inv | null; o
 }
 
 function PaymentModal({ invoice, onClose, onSaved }: { invoice: Inv; onClose: () => void; onSaved: () => void }) {
+  const [whtRate, setWhtRate] = useState(0);
+  const [whtAmount, setWhtAmount] = useState(0);
+  const [cert, setCert] = useState("");
   const [amount, setAmount] = useState(Number(invoice.balance));
   const [method, setMethod] = useState("cheque");
   const [ref, setRef] = useState("");
@@ -181,16 +185,27 @@ function PaymentModal({ invoice, onClose, onSaved }: { invoice: Inv; onClose: ()
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
   const [notes, setNotes] = useState("");
 
+  /** Changing the WHT % recomputes the deduction off the invoice total and the cash expected. */
+  function applyRate(r: number) {
+    setWhtRate(r);
+    const w = +((Number(invoice.total) * (Number(r) || 0)) / 100).toFixed(2);
+    setWhtAmount(w);
+    setAmount(+(Number(invoice.balance) - w).toFixed(2));
+  }
+
   async function save() {
-    if (amount <= 0) return toast.error("Amount must be > 0");
+    if (amount <= 0 && whtAmount <= 0) return toast.error("Enter an amount received or WHT deducted");
+    const wht = +(Number(whtAmount) || 0).toFixed(2);
     const { error } = await (supabase as any).from("payments").insert({
       invoice_id: invoice.id, customer_id: invoice.customer_id, date, amount, method, reference_no: ref, bank_name: bank, notes,
+      wht_rate: whtRate, wht_amount: wht, wht_certificate_no: cert,
     });
     if (error) return toast.error(error.message);
     const paid = Number(invoice.paid_amount) + amount;
-    const bal = +(Number(invoice.total) - paid).toFixed(2);
+    const whtTotal = +(Number((invoice as any).wht_amount || 0) + wht).toFixed(2);
+    const bal = +(Number(invoice.total) - paid - whtTotal).toFixed(2);
     const status = bal <= 0 ? "paid" : "partial";
-    await (supabase as any).from("invoices").update({ paid_amount: paid, balance: bal, status }).eq("id", invoice.id);
+    await (supabase as any).from("invoices").update({ paid_amount: paid, balance: bal, status, wht_amount: whtTotal, wht_rate: whtRate || (invoice as any).wht_rate || 0 }).eq("id", invoice.id);
     toast.success("Payment recorded");
     onSaved();
   }
@@ -200,11 +215,25 @@ function PaymentModal({ invoice, onClose, onSaved }: { invoice: Inv; onClose: ()
       <div className="mb-4 p-3 bg-slate-50 rounded text-sm">
         <div className="flex justify-between"><span>Total</span><span className="font-semibold">{fmtMoney(Number(invoice.total))}</span></div>
         <div className="flex justify-between"><span>Paid so far</span><span>{fmtMoney(Number(invoice.paid_amount))}</span></div>
+        <div className="flex justify-between"><span>WHT deducted so far</span><span>{fmtMoney(Number((invoice as any).wht_amount || 0))}</span></div>
         <div className="flex justify-between font-bold"><span>Outstanding</span><span>{fmtMoney(Number(invoice.balance))}</span></div>
       </div>
       <div className="grid grid-cols-2 gap-4">
-        <Fld label="Amount" type="number" value={amount} onChange={(v) => setAmount(Number(v))} />
+        <Fld label="Amount Received" type="number" value={amount} onChange={(v) => setAmount(Number(v))} />
         <Fld label="Date" type="date" value={date} onChange={setDate} />
+        <div className="col-span-2 grid grid-cols-3 gap-4 rounded-md border border-amber-200 bg-amber-50/60 p-3">
+          <div>
+            <label className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">WHT %</label>
+            <input type="number" step="0.01" value={whtRate} onChange={(e) => applyRate(Number(e.target.value))} className="mt-1 w-full px-3 py-2 rounded-md border border-slate-300 text-sm" />
+            <div className="mt-1 flex gap-1">
+              {[0.5, 4, 4.5, 5.5].map((r) => (
+                <button key={r} type="button" onClick={() => applyRate(r)} className="text-[10px] px-1.5 py-0.5 rounded border border-slate-300 bg-white hover:border-blue-500">{r}%</button>
+              ))}
+            </div>
+          </div>
+          <Fld label="WHT Deducted" type="number" value={whtAmount} onChange={(v) => setWhtAmount(Number(v))} />
+          <Fld label="WHT Certificate No." value={cert} onChange={setCert} />
+        </div>
         <div>
           <label className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Method</label>
           <select value={method} onChange={(e) => setMethod(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-md border border-slate-300 text-sm">
@@ -216,6 +245,9 @@ function PaymentModal({ invoice, onClose, onSaved }: { invoice: Inv; onClose: ()
         <div className="col-span-2">
           <label className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Notes</label>
           <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className="mt-1 w-full px-3 py-2 rounded-md border border-slate-300 text-sm" />
+        </div>
+        <div className="col-span-2 text-xs text-slate-500">
+          Settling {fmtMoney(Number(amount || 0) + Number(whtAmount || 0))} of this invoice — {fmtMoney(Number(amount || 0))} in bank plus {fmtMoney(Number(whtAmount || 0))} withheld. GST is unaffected.
         </div>
       </div>
       <div className="flex justify-end gap-2 mt-6">
