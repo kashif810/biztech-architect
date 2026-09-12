@@ -20,7 +20,7 @@ function LedgersPage() {
         (supabase as any).from("customers").select("id,name,company"),
         (supabase as any).from("suppliers").select("id,name,company"),
         (supabase as any).from("invoices").select("id,number,date,total,paid_amount,balance,customer_id,customer_snapshot"),
-        (supabase as any).from("payments").select("id,date,amount,method,reference_no,customer_id,invoice_id,invoices(number)"),
+        (supabase as any).from("payments").select("id,date,amount,wht_amount,method,reference_no,customer_id,invoice_id,invoices(number)"),
         (supabase as any).from("supplier_bills").select("id,number,date,total,paid_amount,balance,supplier_id,supplier_snapshot,due_date,items"),
         (supabase as any).from("supplier_payments").select("id,date,amount,method,reference_no,supplier_id,bill_id,supplier_bills(number)"),
         (supabase as any).from("invoice_items").select("invoice_id,description,quantity,unit_price,amount,sort_order"),
@@ -40,17 +40,20 @@ function LedgersPage() {
       return data.customers.map((c: any) => {
         const inv = data.invoices.filter((i: any) => i.customer_id === c.id);
         const billed = inv.reduce((s: number, i: any) => s + Number(i.total || 0), 0);
-        const paid = data.payments.filter((p: any) => p.customer_id === c.id).reduce((s: number, p: any) => s + Number(p.amount || 0), 0);
-        return { id: c.id, name: c.company || c.name, docs: inv.length, billed, paid, balance: billed - paid };
+        const cpays = data.payments.filter((p: any) => p.customer_id === c.id);
+        const paid = cpays.reduce((s: number, p: any) => s + Number(p.amount || 0), 0);
+        const wht = cpays.reduce((s: number, p: any) => s + Number(p.wht_amount || 0), 0);
+        return { id: c.id, name: c.company || c.name, docs: inv.length, billed, paid, wht, balance: billed - paid - wht };
       });
     }
     return data.suppliers.map((s: any) => {
       const bl = data.bills.filter((b: any) => b.supplier_id === s.id);
       const billed = bl.reduce((a: number, b: any) => a + Number(b.total || 0), 0);
       const paid = data.spays.filter((p: any) => p.supplier_id === s.id).reduce((a: number, p: any) => a + Number(p.amount || 0), 0);
-      return { id: s.id, name: s.company || s.name, docs: bl.length, billed, paid, balance: billed - paid };
+      return { id: s.id, name: s.company || s.name, docs: bl.length, billed, paid, wht: 0, balance: billed - paid };
     });
   }, [tab, data]);
+
 
   /** Documents (invoices or bills) for the opened party, with their line items. */
   const docs = useMemo(() => {
@@ -80,6 +83,7 @@ function LedgersPage() {
         ? [
             ...data.invoices.filter((i: any) => i.customer_id === open.id).map((i: any) => ({ date: i.date, ref: i.number, type: "Invoice", debit: Number(i.total || 0), credit: 0 })),
             ...data.payments.filter((p: any) => p.customer_id === open.id).map((p: any) => ({ date: p.date, ref: p.invoices?.number || p.reference_no || "-", type: `Payment (${p.method})`, debit: 0, credit: Number(p.amount || 0) })),
+            ...data.payments.filter((p: any) => p.customer_id === open.id && Number(p.wht_amount || 0) > 0).map((p: any) => ({ date: p.date, ref: p.invoices?.number || p.reference_no || "-", type: "WHT deducted", debit: 0, credit: Number(p.wht_amount || 0) })),
           ]
         : [
             ...data.bills.filter((b: any) => b.supplier_id === open.id).map((b: any) => ({ date: b.date, ref: b.number, type: "Bill", debit: Number(b.total || 0), credit: 0 })),
@@ -89,8 +93,8 @@ function LedgersPage() {
   }, [open, tab, data]);
 
   const totals = parties.reduce(
-    (a: any, p: any) => ({ billed: a.billed + p.billed, paid: a.paid + p.paid, balance: a.balance + p.balance }),
-    { billed: 0, paid: 0, balance: 0 },
+    (a: any, p: any) => ({ billed: a.billed + p.billed, paid: a.paid + p.paid, wht: a.wht + (p.wht || 0), balance: a.balance + p.balance }),
+    { billed: 0, paid: 0, wht: 0, balance: 0 },
   );
 
   if (open) {
@@ -187,7 +191,7 @@ function LedgersPage() {
       <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-500">
-            <tr><th className="p-3">{tab === "customers" ? "Customer" : "Supplier"}</th><th className="p-3 text-center">Docs</th><th className="p-3 text-right">Total business</th><th className="p-3 text-right">Paid</th><th className="p-3 text-right">{tab === "customers" ? "Receivable" : "Payable"}</th></tr>
+            <tr><th className="p-3">{tab === "customers" ? "Customer" : "Supplier"}</th><th className="p-3 text-center">Docs</th><th className="p-3 text-right">Total business</th><th className="p-3 text-right">Paid</th>{tab === "customers" && <th className="p-3 text-right">WHT</th>}<th className="p-3 text-right">{tab === "customers" ? "Receivable" : "Payable"}</th></tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
             {parties.map((p: any) => (
@@ -196,13 +200,14 @@ function LedgersPage() {
                 <td className="p-3 text-center">{p.docs}</td>
                 <td className="p-3 text-right">{fmtMoney(p.billed)}</td>
                 <td className="p-3 text-right text-emerald-700">{fmtMoney(p.paid)}</td>
+                {tab === "customers" && <td className="p-3 text-right text-amber-700">{p.wht > 0 ? fmtMoney(p.wht) : "-"}</td>}
                 <td className={`p-3 text-right font-semibold ${p.balance > 0 ? "text-rose-700" : "text-slate-500"}`}>{fmtMoney(p.balance)}</td>
               </tr>
             ))}
-            {parties.length === 0 && <tr><td colSpan={5} className="p-8 text-center text-slate-400">Nothing here yet</td></tr>}
+            {parties.length === 0 && <tr><td colSpan={tab === "customers" ? 6 : 5} className="p-8 text-center text-slate-400">Nothing here yet</td></tr>}
           </tbody>
           <tfoot className="bg-slate-50 font-semibold">
-            <tr><td className="p-3">Total</td><td /><td className="p-3 text-right">{fmtMoney(totals.billed)}</td><td className="p-3 text-right">{fmtMoney(totals.paid)}</td><td className="p-3 text-right">{fmtMoney(totals.balance)}</td></tr>
+            <tr><td className="p-3">Total</td><td /><td className="p-3 text-right">{fmtMoney(totals.billed)}</td><td className="p-3 text-right">{fmtMoney(totals.paid)}</td>{tab === "customers" && <td className="p-3 text-right">{fmtMoney(totals.wht)}</td>}<td className="p-3 text-right">{fmtMoney(totals.balance)}</td></tr>
           </tfoot>
         </table>
       </div>

@@ -97,6 +97,19 @@ function DashboardPage() {
         </div>
       </div>
 
+      <div className="rounded-lg border border-slate-200 bg-white p-5 mb-8">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="font-semibold">Withholding Tax (separate from GST)</h3>
+          <Link to="/accounting/wht" className="text-xs text-blue-600 hover:underline">WHT report →</Link>
+        </div>
+        <div className="grid grid-cols-3 gap-4">
+          <PL label="This month" value={fmtMoney(stats.whtMonth)} />
+          <PL label="This year" value={fmtMoney(stats.whtYear)} />
+          <PL label="All time" value={fmtMoney(stats.whtTotal)} />
+        </div>
+      </div>
+
+
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <MiniStat label="Invoices" value={stats.invoiceCount} to="/accounting/invoices" />
         <MiniStat label="Quotations" value={stats.quoteCount} to="/accounting/quotations" />
