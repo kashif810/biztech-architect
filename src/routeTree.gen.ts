@@ -27,8 +27,10 @@ import { Route as AccountingSuppliersRouteImport } from './routes/accounting.sup
 import { Route as AccountingSettingsRouteImport } from './routes/accounting.settings'
 import { Route as AccountingQuotationsRouteImport } from './routes/accounting.quotations'
 import { Route as AccountingPaymentsRouteImport } from './routes/accounting.payments'
+import { Route as AccountingMonthlyRouteImport } from './routes/accounting.monthly'
 import { Route as AccountingLedgersRouteImport } from './routes/accounting.ledgers'
 import { Route as AccountingInvoicesRouteImport } from './routes/accounting.invoices'
+import { Route as AccountingGstRouteImport } from './routes/accounting.gst'
 import { Route as AccountingExpensesRouteImport } from './routes/accounting.expenses'
 import { Route as AccountingCustomersRouteImport } from './routes/accounting.customers'
 import { Route as AccountingBillsRouteImport } from './routes/accounting.bills'
@@ -123,6 +125,11 @@ const AccountingPaymentsRoute = AccountingPaymentsRouteImport.update({
   path: '/payments',
   getParentRoute: () => AccountingRoute,
 } as any)
+const AccountingMonthlyRoute = AccountingMonthlyRouteImport.update({
+  id: '/monthly',
+  path: '/monthly',
+  getParentRoute: () => AccountingRoute,
+} as any)
 const AccountingLedgersRoute = AccountingLedgersRouteImport.update({
   id: '/ledgers',
   path: '/ledgers',
@@ -131,6 +138,11 @@ const AccountingLedgersRoute = AccountingLedgersRouteImport.update({
 const AccountingInvoicesRoute = AccountingInvoicesRouteImport.update({
   id: '/invoices',
   path: '/invoices',
+  getParentRoute: () => AccountingRoute,
+} as any)
+const AccountingGstRoute = AccountingGstRouteImport.update({
+  id: '/gst',
+  path: '/gst',
   getParentRoute: () => AccountingRoute,
 } as any)
 const AccountingExpensesRoute = AccountingExpensesRouteImport.update({
@@ -161,8 +173,10 @@ export interface FileRoutesByFullPath {
   '/accounting/bills': typeof AccountingBillsRoute
   '/accounting/customers': typeof AccountingCustomersRoute
   '/accounting/expenses': typeof AccountingExpensesRoute
+  '/accounting/gst': typeof AccountingGstRoute
   '/accounting/invoices': typeof AccountingInvoicesRoute
   '/accounting/ledgers': typeof AccountingLedgersRoute
+  '/accounting/monthly': typeof AccountingMonthlyRoute
   '/accounting/payments': typeof AccountingPaymentsRoute
   '/accounting/quotations': typeof AccountingQuotationsRoute
   '/accounting/settings': typeof AccountingSettingsRoute
@@ -183,8 +197,10 @@ export interface FileRoutesByTo {
   '/accounting/bills': typeof AccountingBillsRoute
   '/accounting/customers': typeof AccountingCustomersRoute
   '/accounting/expenses': typeof AccountingExpensesRoute
+  '/accounting/gst': typeof AccountingGstRoute
   '/accounting/invoices': typeof AccountingInvoicesRoute
   '/accounting/ledgers': typeof AccountingLedgersRoute
+  '/accounting/monthly': typeof AccountingMonthlyRoute
   '/accounting/payments': typeof AccountingPaymentsRoute
   '/accounting/quotations': typeof AccountingQuotationsRoute
   '/accounting/settings': typeof AccountingSettingsRoute
@@ -209,8 +225,10 @@ export interface FileRoutesById {
   '/accounting/bills': typeof AccountingBillsRoute
   '/accounting/customers': typeof AccountingCustomersRoute
   '/accounting/expenses': typeof AccountingExpensesRoute
+  '/accounting/gst': typeof AccountingGstRoute
   '/accounting/invoices': typeof AccountingInvoicesRoute
   '/accounting/ledgers': typeof AccountingLedgersRoute
+  '/accounting/monthly': typeof AccountingMonthlyRoute
   '/accounting/payments': typeof AccountingPaymentsRoute
   '/accounting/quotations': typeof AccountingQuotationsRoute
   '/accounting/settings': typeof AccountingSettingsRoute
@@ -236,8 +254,10 @@ export interface FileRouteTypes {
     | '/accounting/bills'
     | '/accounting/customers'
     | '/accounting/expenses'
+    | '/accounting/gst'
     | '/accounting/invoices'
     | '/accounting/ledgers'
+    | '/accounting/monthly'
     | '/accounting/payments'
     | '/accounting/quotations'
     | '/accounting/settings'
@@ -258,8 +278,10 @@ export interface FileRouteTypes {
     | '/accounting/bills'
     | '/accounting/customers'
     | '/accounting/expenses'
+    | '/accounting/gst'
     | '/accounting/invoices'
     | '/accounting/ledgers'
+    | '/accounting/monthly'
     | '/accounting/payments'
     | '/accounting/quotations'
     | '/accounting/settings'
@@ -283,8 +305,10 @@ export interface FileRouteTypes {
     | '/accounting/bills'
     | '/accounting/customers'
     | '/accounting/expenses'
+    | '/accounting/gst'
     | '/accounting/invoices'
     | '/accounting/ledgers'
+    | '/accounting/monthly'
     | '/accounting/payments'
     | '/accounting/quotations'
     | '/accounting/settings'
@@ -436,6 +460,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountingPaymentsRouteImport
       parentRoute: typeof AccountingRoute
     }
+    '/accounting/monthly': {
+      id: '/accounting/monthly'
+      path: '/monthly'
+      fullPath: '/accounting/monthly'
+      preLoaderRoute: typeof AccountingMonthlyRouteImport
+      parentRoute: typeof AccountingRoute
+    }
     '/accounting/ledgers': {
       id: '/accounting/ledgers'
       path: '/ledgers'
@@ -448,6 +479,13 @@ declare module '@tanstack/react-router' {
       path: '/invoices'
       fullPath: '/accounting/invoices'
       preLoaderRoute: typeof AccountingInvoicesRouteImport
+      parentRoute: typeof AccountingRoute
+    }
+    '/accounting/gst': {
+      id: '/accounting/gst'
+      path: '/gst'
+      fullPath: '/accounting/gst'
+      preLoaderRoute: typeof AccountingGstRouteImport
       parentRoute: typeof AccountingRoute
     }
     '/accounting/expenses': {
@@ -478,8 +516,10 @@ interface AccountingRouteChildren {
   AccountingBillsRoute: typeof AccountingBillsRoute
   AccountingCustomersRoute: typeof AccountingCustomersRoute
   AccountingExpensesRoute: typeof AccountingExpensesRoute
+  AccountingGstRoute: typeof AccountingGstRoute
   AccountingInvoicesRoute: typeof AccountingInvoicesRoute
   AccountingLedgersRoute: typeof AccountingLedgersRoute
+  AccountingMonthlyRoute: typeof AccountingMonthlyRoute
   AccountingPaymentsRoute: typeof AccountingPaymentsRoute
   AccountingQuotationsRoute: typeof AccountingQuotationsRoute
   AccountingSettingsRoute: typeof AccountingSettingsRoute
@@ -492,8 +532,10 @@ const AccountingRouteChildren: AccountingRouteChildren = {
   AccountingBillsRoute: AccountingBillsRoute,
   AccountingCustomersRoute: AccountingCustomersRoute,
   AccountingExpensesRoute: AccountingExpensesRoute,
+  AccountingGstRoute: AccountingGstRoute,
   AccountingInvoicesRoute: AccountingInvoicesRoute,
   AccountingLedgersRoute: AccountingLedgersRoute,
+  AccountingMonthlyRoute: AccountingMonthlyRoute,
   AccountingPaymentsRoute: AccountingPaymentsRoute,
   AccountingQuotationsRoute: AccountingQuotationsRoute,
   AccountingSettingsRoute: AccountingSettingsRoute,
