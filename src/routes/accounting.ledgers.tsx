@@ -20,7 +20,7 @@ function LedgersPage() {
         (supabase as any).from("customers").select("id,name,company"),
         (supabase as any).from("suppliers").select("id,name,company"),
         (supabase as any).from("invoices").select("id,number,date,total,paid_amount,balance,customer_id,customer_snapshot"),
-        (supabase as any).from("payments").select("id,date,amount,method,reference_no,customer_id,invoice_id,invoices(number)"),
+        (supabase as any).from("payments").select("id,date,amount,wht_amount,method,reference_no,customer_id,invoice_id,invoices(number)"),
         (supabase as any).from("supplier_bills").select("id,number,date,total,paid_amount,balance,supplier_id,supplier_snapshot,due_date,items"),
         (supabase as any).from("supplier_payments").select("id,date,amount,method,reference_no,supplier_id,bill_id,supplier_bills(number)"),
         (supabase as any).from("invoice_items").select("invoice_id,description,quantity,unit_price,amount,sort_order"),
@@ -40,17 +40,20 @@ function LedgersPage() {
       return data.customers.map((c: any) => {
         const inv = data.invoices.filter((i: any) => i.customer_id === c.id);
         const billed = inv.reduce((s: number, i: any) => s + Number(i.total || 0), 0);
-        const paid = data.payments.filter((p: any) => p.customer_id === c.id).reduce((s: number, p: any) => s + Number(p.amount || 0), 0);
-        return { id: c.id, name: c.company || c.name, docs: inv.length, billed, paid, balance: billed - paid };
+        const cpays = data.payments.filter((p: any) => p.customer_id === c.id);
+        const paid = cpays.reduce((s: number, p: any) => s + Number(p.amount || 0), 0);
+        const wht = cpays.reduce((s: number, p: any) => s + Number(p.wht_amount || 0), 0);
+        return { id: c.id, name: c.company || c.name, docs: inv.length, billed, paid, wht, balance: billed - paid - wht };
       });
     }
     return data.suppliers.map((s: any) => {
       const bl = data.bills.filter((b: any) => b.supplier_id === s.id);
       const billed = bl.reduce((a: number, b: any) => a + Number(b.total || 0), 0);
       const paid = data.spays.filter((p: any) => p.supplier_id === s.id).reduce((a: number, p: any) => a + Number(p.amount || 0), 0);
-      return { id: s.id, name: s.company || s.name, docs: bl.length, billed, paid, balance: billed - paid };
+      return { id: s.id, name: s.company || s.name, docs: bl.length, billed, paid, wht: 0, balance: billed - paid };
     });
   }, [tab, data]);
+
 
   /** Documents (invoices or bills) for the opened party, with their line items. */
   const docs = useMemo(() => {
