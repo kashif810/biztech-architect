@@ -89,11 +89,13 @@ function DashboardPage() {
           <h3 className="font-semibold">Profit &amp; Loss (all time)</h3>
           <Link to="/accounting/ledgers" className="text-xs text-blue-600 hover:underline">Ledgers →</Link>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
           <PL label="Sales (excl. tax)" value={fmtMoney(stats.revenue)} />
           <PL label="Purchase cost (excl. tax)" value={fmtMoney(stats.expense)} />
           <PL label="Gross Profit" value={fmtMoney(stats.profit)} tone={stats.profit >= 0 ? "green" : "red"} />
-          <PL label="Margin" value={`${stats.margin.toFixed(1)}%`} tone={stats.profit >= 0 ? "green" : "red"} />
+          <PL label="WHT deducted by customers" value={`− ${fmtMoney(stats.whtTotal)}`} />
+          <PL label="Net Profit (after WHT)" value={fmtMoney(stats.profit - stats.whtTotal)} tone={stats.profit - stats.whtTotal >= 0 ? "green" : "red"} />
+          <PL label="Net Margin" value={`${stats.revenue > 0 ? (((stats.profit - stats.whtTotal) / stats.revenue) * 100).toFixed(1) : "0.0"}%`} tone={stats.profit - stats.whtTotal >= 0 ? "green" : "red"} />
         </div>
       </div>
 
