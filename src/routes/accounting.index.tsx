@@ -102,7 +102,11 @@ function DashboardPage() {
       <div className="rounded-lg border border-slate-200 bg-white p-5 mb-8">
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-semibold">Withholding Tax (separate from GST)</h3>
-          <Link to="/accounting/wht" className="text-xs text-blue-600 hover:underline">WHT report →</Link>
+          <div className="flex gap-4">
+            <Link to="/accounting/wht" className="text-xs text-blue-600 hover:underline">WHT report →</Link>
+            <Link to="/accounting/gst" className="text-xs text-blue-600 hover:underline">GST report →</Link>
+            <Link to="/accounting/monthly" className="text-xs text-blue-600 hover:underline">Monthly overview →</Link>
+          </div>
         </div>
         <div className="grid grid-cols-3 gap-4">
           <PL label="This month" value={fmtMoney(stats.whtMonth)} />
