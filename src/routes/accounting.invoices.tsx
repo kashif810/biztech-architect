@@ -226,10 +226,10 @@ function PaymentModal({ invoice, onClose, onSaved }: { invoice: Inv; onClose: ()
             <label className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">WHT %</label>
             <input type="number" step="0.01" value={whtRate} onChange={(e) => applyRate(Number(e.target.value))} className="mt-1 w-full px-3 py-2 rounded-md border border-slate-300 text-sm" />
             <div className="mt-1 flex gap-1">
-              {[0.5, 4, 4.5, 5.5].map((r) => (
-                <button key={r} type="button" onClick={() => applyRate(r)} className="text-[10px] px-1.5 py-0.5 rounded border border-slate-300 bg-white hover:border-blue-500">{r}%</button>
-              ))}
+              <button type="button" onClick={() => applyRate(5.5)} className="text-[10px] px-1.5 py-0.5 rounded border border-slate-300 bg-white hover:border-blue-500">Apply 5.5%</button>
+              <button type="button" onClick={() => applyRate(0)} className="text-[10px] px-1.5 py-0.5 rounded border border-slate-300 bg-white hover:border-blue-500">No WHT</button>
             </div>
+            <p className="mt-1 text-[10px] text-slate-500">WHT is fixed at 5.5%. On PRA 5% invoices it is optional — leave it at 0 when the customer did not withhold.</p>
           </div>
           <Fld label="WHT Deducted" type="number" value={whtAmount} onChange={(v) => setWhtAmount(Number(v))} />
           <Fld label="WHT Certificate No." value={cert} onChange={setCert} />
