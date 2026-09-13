@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, MessageCircle, MapPin, Phone, Send, CheckCircle2 } from "lucide-react";
+import { Mail, MessageCircle, MapPin, Phone, Send, CheckCircle2, User } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
