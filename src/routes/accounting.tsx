@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet, Link, useRouterState } from "@tanstack/react-router";
-import { LayoutGrid, Users, Truck, FileText, Receipt, Wallet, Settings, ClipboardList, BookOpen, CreditCard, ArrowLeft, Percent } from "lucide-react";
+import { LayoutGrid, Users, Truck, FileText, Receipt, Wallet, Settings, ClipboardList, BookOpen, CreditCard, ArrowLeft, Percent, CalendarDays } from "lucide-react";
 import { requireSession, LogoutButton } from "@/lib/auth";
 
 export const Route = createFileRoute("/accounting")({
@@ -17,6 +17,9 @@ const NAV = [
   { to: "/accounting/invoices", label: "Invoices", icon: FileText },
   { to: "/accounting/payments", label: "Payments Received", icon: Wallet },
   { to: "/accounting/wht", label: "Withholding Tax", icon: Percent },
+  { to: "/accounting/gst", label: "Sales Tax (GST)", icon: Receipt },
+  { to: "/accounting/monthly", label: "Monthly Overview", icon: CalendarDays },
+
 
   { to: "/accounting/bills", label: "Supplier Bills", icon: Receipt },
   { to: "/accounting/expenses", label: "Expenses", icon: CreditCard },
