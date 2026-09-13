@@ -99,6 +99,27 @@ export function Contact() {
                 <div className="font-semibold text-[var(--navy-deep)]">Lahore, Pakistan</div>
               </div>
             </div>
+            <div className="flex items-start gap-4 rounded-sm border border-border p-5">
+              <div className="h-10 w-10 rounded-sm bg-[var(--navy-deep)] text-white flex items-center justify-center"><CheckCircle2 className="h-4 w-4" /></div>
+              <div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground">Affiliation</div>
+                <div className="font-semibold text-[var(--navy-deep)]">This is to confirm my affiliation with the website</div>
+              </div>
+            </div>
+            <div className="flex items-start gap-4 rounded-sm border border-border p-5">
+              <div className="h-10 w-10 rounded-sm bg-[var(--navy-deep)] text-white flex items-center justify-center"><User className="h-4 w-4" /></div>
+              <div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground">Representative</div>
+                <div className="font-semibold text-[var(--navy-deep)]">Kashif idrees</div>
+              </div>
+            </div>
+            <a href="mailto:aikgroup@gmail.com" className="flex items-start gap-4 rounded-sm border border-border p-5 hover:border-[var(--steel)] transition">
+              <div className="h-10 w-10 rounded-sm bg-[var(--navy-deep)] text-white flex items-center justify-center"><Mail className="h-4 w-4" /></div>
+              <div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground">Alt Email</div>
+                <div className="font-semibold text-[var(--navy-deep)]">aikgroup@gmail.com</div>
+              </div>
+            </a>
           </div>
         </div>
 
