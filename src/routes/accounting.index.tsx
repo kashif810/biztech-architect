@@ -14,6 +14,7 @@ function DashboardPage() {
     quoteCount: 0, customerCount: 0, supplierBalance: 0, billCount: 0,
     revenue: 0, expense: 0, profit: 0, margin: 0, expensePaid: 0,
     whtTotal: 0, whtYear: 0, whtMonth: 0,
+    gstOutput: 0, gstInput: 0, gstYear: 0, gstMonth: 0,
   });
   const [recentInvoices, setRecentInvoices] = useState<any[]>([]);
   const [recentQuotes, setRecentQuotes] = useState<any[]>([]);
