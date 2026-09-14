@@ -342,6 +342,7 @@ export function PrintModal({ doc, kind, onClose, onEdit, proforma = false }: { d
   const [letterhead, setLetterhead] = useState(false);
   const [settings, setSettings] = useState<any>(null);
   const [downloading, setDownloading] = useState(false);
+  const [readyFile, setReadyFile] = useState<File | null>(null);
 
   useEffect(() => {
     (async () => {

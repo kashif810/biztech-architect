@@ -99,19 +99,31 @@ function DashboardPage() {
         </div>
       </div>
 
-      <div className="rounded-lg border border-slate-200 bg-white p-5 mb-8">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="font-semibold">Withholding Tax (separate from GST)</h3>
-          <div className="flex gap-4">
+      <div className="grid lg:grid-cols-2 gap-6 mb-8">
+        <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-semibold">Withholding Tax (WHT)</h3>
             <Link to="/accounting/wht" className="text-xs text-blue-600 hover:underline">WHT report →</Link>
-            <Link to="/accounting/gst" className="text-xs text-blue-600 hover:underline">GST report →</Link>
-            <Link to="/accounting/monthly" className="text-xs text-blue-600 hover:underline">Monthly overview →</Link>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            <PL label="This month" value={fmtMoney(stats.whtMonth)} />
+            <PL label="This year" value={fmtMoney(stats.whtYear)} />
+            <PL label="All time" value={fmtMoney(stats.whtTotal)} />
           </div>
         </div>
-        <div className="grid grid-cols-3 gap-4">
-          <PL label="This month" value={fmtMoney(stats.whtMonth)} />
-          <PL label="This year" value={fmtMoney(stats.whtYear)} />
-          <PL label="All time" value={fmtMoney(stats.whtTotal)} />
+        <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-semibold">Sales Tax (GST / PRA)</h3>
+            <div className="flex gap-4">
+              <Link to="/accounting/gst" className="text-xs text-blue-600 hover:underline">GST report →</Link>
+              <Link to="/accounting/monthly" className="text-xs text-blue-600 hover:underline">Monthly →</Link>
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            <PL label="Output tax (this month)" value={fmtMoney(stats.gstMonth)} />
+            <PL label="Output tax (this year)" value={fmtMoney(stats.gstYear)} />
+            <PL label="Net payable (all time)" value={fmtMoney(stats.gstOutput - stats.gstInput)} tone={stats.gstOutput - stats.gstInput >= 0 ? "red" : "green"} />
+          </div>
         </div>
       </div>
 
