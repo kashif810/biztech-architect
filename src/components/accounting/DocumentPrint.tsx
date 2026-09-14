@@ -104,7 +104,7 @@ export function QuotationPrint({ doc, items, settings, letterhead = false }: { d
     <div className="print-doc bg-white text-slate-900 p-10 text-[13px]">
       {letterhead ? (
         <div className="pdf-block -mx-10 -mt-10">
-          <img src={letterheadAsset.url} alt="Evertech Corporation letterhead" className="w-full object-contain" />
+          <img src={letterheadSrc} alt="Evertech Corporation letterhead" className="w-full object-contain" />
         </div>
       ) : (
       <>
@@ -212,7 +212,7 @@ export function InvoicePrint({ doc, items, settings, letterhead = false, proform
     <div className="print-doc bg-white text-slate-900 p-10 text-[13px] flex flex-col" style={{ minHeight: A4_H }}>
       {letterhead && (
         <div className="pdf-block -mx-10 -mt-10 mb-4">
-          <img src={letterheadAsset.url} alt="Evertech Corporation letterhead" className="w-full object-contain" />
+          <img src={letterheadSrc} alt="Evertech Corporation letterhead" className="w-full object-contain" />
         </div>
       )}
       <div className="pdf-block text-center text-black">
@@ -309,10 +309,10 @@ export function InvoicePrint({ doc, items, settings, letterhead = false, proform
 
       <div className="pdf-block mt-8 flex items-end gap-3 text-[12px]">
           <div className="text-center">
-            <img src={signAsset.url} crossOrigin="anonymous" alt="Authorised signature" className="h-16 object-contain" />
+            {signSrc && <img src={signSrc} alt="Authorised signature" className="h-16 object-contain" />}
             <div className="mt-1 border-t border-slate-400 pt-1 text-[11px]">Authorised Signatory</div>
           </div>
-          <img src={stampAsset.url} crossOrigin="anonymous" alt="Evertech Corporation partner stamp" className="h-24 w-24 object-contain" />
+          {stampSrc && <img src={stampSrc} alt="Evertech Corporation partner stamp" className="h-24 w-24 object-contain" />}
       </div>
       <div className="pdf-block mt-auto pt-10 text-center text-[10.5px] text-slate-700 whitespace-nowrap">
         This is a computer-generated Sales Tax Invoice. It is valid without a handwritten signature or physical company stamp.
