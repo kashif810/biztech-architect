@@ -37,6 +37,30 @@ type Item = { description: string; detail?: string; quantity: number; unit_price
 const A4_W = 794; // A4 width @96dpi
 const A4_H = 1123;
 
+/**
+ * Inlines a remote image as a data URL so html2canvas can always paint it
+ * (CDN images otherwise taint the canvas and export blank).
+ */
+function useInlineImage(url: string): string {
+  const [src, setSrc] = useState<string>("");
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const res = await fetch(url, { mode: "cors", cache: "force-cache" });
+        const blob = await res.blob();
+        const reader = new FileReader();
+        reader.onload = () => { if (alive) setSrc(String(reader.result)); };
+        reader.readAsDataURL(blob);
+      } catch {
+        if (alive) setSrc(url); // fall back to the direct URL for on-screen preview
+      }
+    })();
+    return () => { alive = false; };
+  }, [url]);
+  return src;
+}
+
 /** Renders an exact A4 sheet, scaled down to fit narrow screens (mobile/tablet). */
 function A4Sheet({ children }: { children: React.ReactNode }) {
   const wrap = useRef<HTMLDivElement>(null);
