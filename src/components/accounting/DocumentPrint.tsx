@@ -99,6 +99,7 @@ function A4Sheet({ children }: { children: React.ReactNode }) {
 export function QuotationPrint({ doc, items, settings, letterhead = false }: { doc: Doc; items: Item[]; settings: Settings; letterhead?: boolean }) {
   const c = doc.customer_snapshot || {};
   const company = settings.company_name || "Evertech Corporation";
+  const letterheadSrc = useInlineImage(letterheadAsset.url);
   return (
     <A4Sheet>
     <div className="print-doc bg-white text-slate-900 p-10 text-[13px]">
@@ -207,6 +208,9 @@ export function QuotationPrint({ doc, items, settings, letterhead = false }: { d
 export function InvoicePrint({ doc, items, settings, letterhead = false, proforma = false }: { doc: Doc; items: Item[]; settings: Settings; letterhead?: boolean; proforma?: boolean }) {
   const c = doc.customer_snapshot || {};
   const company = settings.company_name || "Evertech Corporation";
+  const letterheadSrc = useInlineImage(letterheadAsset.url);
+  const signSrc = useInlineImage(signAsset.url);
+  const stampSrc = useInlineImage(stampAsset.url);
   return (
     <A4Sheet>
     <div className="print-doc bg-white text-slate-900 p-10 text-[13px] flex flex-col" style={{ minHeight: A4_H }}>
