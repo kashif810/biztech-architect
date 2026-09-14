@@ -505,7 +505,7 @@ export function PrintModal({ doc, kind, onClose, onEdit, proforma = false }: { d
               Letterhead
             </label>
             {onEdit && <button onClick={onEdit} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white text-slate-800 text-sm font-semibold"><Pencil className="h-4 w-4"/>Edit</button>}
-            <button onClick={sendPdfWhatsApp} disabled={downloading} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-600 text-white text-sm font-semibold disabled:opacity-60"><MessageCircle className="h-4 w-4"/>WhatsApp PDF</button>
+            <button onClick={sendPdfWhatsApp} disabled={downloading} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-600 text-white text-sm font-semibold disabled:opacity-60"><MessageCircle className="h-4 w-4"/>{downloading ? "Preparing…" : readyFile ? "Send PDF now" : "WhatsApp PDF"}</button>
             <button onClick={sendWhatsApp} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-700/90 text-white text-sm font-semibold"><MessageCircle className="h-4 w-4"/>WhatsApp Text</button>
             <button onClick={downloadPdf} disabled={downloading} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-slate-900 text-white text-sm font-semibold disabled:opacity-60"><Download className="h-4 w-4"/>{downloading ? "Preparing…" : "Download PDF"}</button>
             <button onClick={() => window.print()} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-blue-600 text-white text-sm font-semibold"><Printer className="h-4 w-4"/>Print</button>
