@@ -95,10 +95,12 @@ function CustomersPage() {
 }
 
 export function Fld({ label, value, onChange, type = "text", className = "" }: { label: string; value: string | number; onChange: (v: string) => void; type?: string; className?: string }) {
+  // Numeric fields show blank instead of a confusing leading 0
+  const shown = type === "number" && (value === 0 || value === "0") ? "" : value;
   return (
     <div className={className}>
       <label className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">{label}</label>
-      <input type={type} value={value} onChange={(e) => onChange(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-blue-500" />
+      <input type={type} value={shown} placeholder={type === "number" ? "0" : undefined} onChange={(e) => onChange(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-blue-500" />
     </div>
   );
 }

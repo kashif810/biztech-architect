@@ -295,8 +295,8 @@ export function ItemForm(p: {
                 <input placeholder="Item name" value={it.description} onChange={(e) => p.updItem(i, { description: e.target.value })} className="w-full px-2 py-1.5 rounded border border-slate-300 text-sm" />
                 <textarea placeholder="Specs / detail (optional)" value={it.detail} onChange={(e) => p.updItem(i, { detail: e.target.value })} rows={2} className="mt-1 w-full px-2 py-1.5 rounded border border-slate-300 text-xs" />
               </div>
-              <input type="number" placeholder="Qty" value={it.quantity} onChange={(e) => p.updItem(i, { quantity: Number(e.target.value) })} className="col-span-1 px-2 py-1.5 rounded border border-slate-300 text-sm" />
-              <input type="number" placeholder="Unit price" value={it.unit_price} onChange={(e) => p.updItem(i, { unit_price: Number(e.target.value) })} className="col-span-2 px-2 py-1.5 rounded border border-slate-300 text-sm" />
+              <input type="number" placeholder="Qty" value={it.quantity === 0 ? "" : it.quantity} onChange={(e) => p.updItem(i, { quantity: Number(e.target.value) })} className="col-span-1 px-2 py-1.5 rounded border border-slate-300 text-sm" />
+              <input type="number" placeholder="Unit price" value={it.unit_price === 0 ? "" : it.unit_price} onChange={(e) => p.updItem(i, { unit_price: Number(e.target.value) })} className="col-span-2 px-2 py-1.5 rounded border border-slate-300 text-sm" />
               <div className="col-span-1">
                 <select
                   value={it.tax_rate === null || it.tax_rate === undefined ? "doc" : String(it.tax_rate)}
@@ -342,6 +342,7 @@ export function PrintModal({ doc, kind, onClose, onEdit, proforma = false }: { d
   const [letterhead, setLetterhead] = useState(false);
   const [settings, setSettings] = useState<any>(null);
   const [downloading, setDownloading] = useState(false);
+  const [readyFile, setReadyFile] = useState<File | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -447,24 +448,49 @@ export function PrintModal({ doc, kind, onClose, onEdit, proforma = false }: { d
     window.open(waLink(phone, msg), "_blank");
   }
 
+  const label = kind === "quotation" ? "Quotation" : "Invoice";
+
+  /** Shares an already-built file inside the current click gesture. */
+  function shareFile(file: File) {
+    const nav: any = navigator;
+    return nav.share({ files: [file], title: file.name, text: `${label} ${doc.number}` });
+  }
+
+  function desktopFallback(file: File) {
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.href = url; a.download = file.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    const phone = doc.customer_snapshot?.phone || "";
+    if (phone) window.open(waLink(phone, `${label} ${doc.number} — PDF attached.`), "_blank");
+    toast.success("PDF downloaded — attach it in the WhatsApp chat that just opened");
+  }
+
   async function sendPdfWhatsApp() {
+    const nav: any = navigator;
+    // A file prepared earlier can be shared straight away, keeping the user gesture intact
+    if (readyFile && nav.canShare?.({ files: [readyFile] })) {
+      try { await shareFile(readyFile); }
+      catch (e: any) { if (e?.name !== "AbortError" && e?.name !== "NotAllowedError") toast.error(e?.message || "Could not share PDF"); }
+      return;
+    }
     setDownloading(true);
     try {
       const { pdf, filename } = await buildPdf();
-      const blob = pdf.output("blob") as Blob;
-      const file = new File([blob], filename, { type: "application/pdf" });
-      const nav: any = navigator;
-      if (nav.canShare?.({ files: [file] })) {
-        await nav.share({ files: [file], title: filename, text: `${kind === "quotation" ? "Quotation" : "Invoice"} ${doc.number}` });
-        return;
+      const file = new File([pdf.output("blob") as Blob], filename, { type: "application/pdf" });
+      setReadyFile(file);
+      if (!nav.canShare?.({ files: [file] })) return desktopFallback(file);
+      try {
+        await shareFile(file);
+      } catch (e: any) {
+        if (e?.name === "NotAllowedError") {
+          toast.info("PDF is ready — tap “Send PDF now” to share it on WhatsApp");
+        } else if (e?.name !== "AbortError") {
+          toast.error(e?.message || "Could not share PDF");
+        }
       }
-      // Desktop fallback: save the PDF, then open the WhatsApp chat to attach it
-      pdf.save(filename);
-      const phone = doc.customer_snapshot?.phone || "";
-      if (phone) window.open(waLink(phone, `${kind === "quotation" ? "Quotation" : "Invoice"} ${doc.number} — PDF attached.`), "_blank");
-      toast.success("PDF downloaded — attach it in the WhatsApp chat that just opened");
     } catch (e: any) {
-      if (e?.name !== "AbortError") toast.error(e?.message || "Could not share PDF");
+      toast.error(e?.message || "Could not generate PDF");
     } finally { setDownloading(false); }
   }
 
@@ -479,7 +505,7 @@ export function PrintModal({ doc, kind, onClose, onEdit, proforma = false }: { d
               Letterhead
             </label>
             {onEdit && <button onClick={onEdit} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white text-slate-800 text-sm font-semibold"><Pencil className="h-4 w-4"/>Edit</button>}
-            <button onClick={sendPdfWhatsApp} disabled={downloading} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-600 text-white text-sm font-semibold disabled:opacity-60"><MessageCircle className="h-4 w-4"/>WhatsApp PDF</button>
+            <button onClick={sendPdfWhatsApp} disabled={downloading} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-600 text-white text-sm font-semibold disabled:opacity-60"><MessageCircle className="h-4 w-4"/>{downloading ? "Preparing…" : readyFile ? "Send PDF now" : "WhatsApp PDF"}</button>
             <button onClick={sendWhatsApp} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-700/90 text-white text-sm font-semibold"><MessageCircle className="h-4 w-4"/>WhatsApp Text</button>
             <button onClick={downloadPdf} disabled={downloading} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-slate-900 text-white text-sm font-semibold disabled:opacity-60"><Download className="h-4 w-4"/>{downloading ? "Preparing…" : "Download PDF"}</button>
             <button onClick={() => window.print()} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-blue-600 text-white text-sm font-semibold"><Printer className="h-4 w-4"/>Print</button>

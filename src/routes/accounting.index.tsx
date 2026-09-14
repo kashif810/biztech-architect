@@ -14,6 +14,7 @@ function DashboardPage() {
     quoteCount: 0, customerCount: 0, supplierBalance: 0, billCount: 0,
     revenue: 0, expense: 0, profit: 0, margin: 0, expensePaid: 0,
     whtTotal: 0, whtYear: 0, whtMonth: 0,
+    gstOutput: 0, gstInput: 0, gstYear: 0, gstMonth: 0,
   });
   const [recentInvoices, setRecentInvoices] = useState<any[]>([]);
   const [recentQuotes, setRecentQuotes] = useState<any[]>([]);
@@ -21,10 +22,10 @@ function DashboardPage() {
   useEffect(() => {
     (async () => {
       const [inv, quo, cust, bills, pays] = await Promise.all([
-        (supabase as any).from("invoices").select("id,number,date,subtotal,total,paid_amount,balance,customer_snapshot,status").order("created_at", { ascending: false }),
+        (supabase as any).from("invoices").select("id,number,date,subtotal,tax_amount,total,paid_amount,balance,customer_snapshot,status").order("created_at", { ascending: false }),
         (supabase as any).from("quotations").select("id,number,date,total,status,customer_snapshot").order("created_at", { ascending: false }).limit(5),
         (supabase as any).from("customers").select("id", { count: "exact", head: true }),
-        (supabase as any).from("supplier_bills").select("id,subtotal,total,balance,paid_amount"),
+        (supabase as any).from("supplier_bills").select("id,date,subtotal,tax_amount,total,balance,paid_amount"),
         (supabase as any).from("payments").select("date,wht_amount").gt("wht_amount", 0),
       ]);
       const invoices = inv.data ?? [];
@@ -36,6 +37,10 @@ function DashboardPage() {
       const expense = supplierBills.reduce((s: number, b: any) => s + Number(b.subtotal || b.total || 0), 0);
       const profit = revenue - expense;
       const sumWht = (f: (d: Date) => boolean) => whtRows.filter((p: any) => f(new Date(p.date))).reduce((s: number, p: any) => s + Number(p.wht_amount || 0), 0);
+      // GST / PRA: output tax charged on invoices, input tax paid on supplier bills
+      const sumGst = (rows: any[], f: (d: Date) => boolean) => rows.filter((r) => f(new Date(r.date))).reduce((s, r) => s + Number(r.tax_amount || 0), 0);
+      const thisYear = (d: Date) => d.getFullYear() === now.getFullYear();
+      const thisMonth = (d: Date) => thisYear(d) && d.getMonth() === now.getMonth();
       setStats({
         invoicesTotal: invoices.reduce((s: number, i: any) => s + Number(i.total || 0), 0),
         invoicesPaid: invoices.reduce((s: number, i: any) => s + Number(i.paid_amount || 0), 0),
@@ -53,6 +58,10 @@ function DashboardPage() {
         whtTotal: sumWht(() => true),
         whtYear: sumWht((d) => d.getFullYear() === now.getFullYear()),
         whtMonth: sumWht((d) => d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()),
+        gstOutput: sumGst(invoices, () => true),
+        gstInput: sumGst(supplierBills, () => true),
+        gstYear: sumGst(invoices, thisYear),
+        gstMonth: sumGst(invoices, thisMonth),
       });
       setRecentInvoices(invoices.slice(0, 5));
       setRecentQuotes(quo.data ?? []);
@@ -99,19 +108,31 @@ function DashboardPage() {
         </div>
       </div>
 
-      <div className="rounded-lg border border-slate-200 bg-white p-5 mb-8">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="font-semibold">Withholding Tax (separate from GST)</h3>
-          <div className="flex gap-4">
+      <div className="grid lg:grid-cols-2 gap-6 mb-8">
+        <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-semibold">Withholding Tax (WHT)</h3>
             <Link to="/accounting/wht" className="text-xs text-blue-600 hover:underline">WHT report →</Link>
-            <Link to="/accounting/gst" className="text-xs text-blue-600 hover:underline">GST report →</Link>
-            <Link to="/accounting/monthly" className="text-xs text-blue-600 hover:underline">Monthly overview →</Link>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            <PL label="This month" value={fmtMoney(stats.whtMonth)} />
+            <PL label="This year" value={fmtMoney(stats.whtYear)} />
+            <PL label="All time" value={fmtMoney(stats.whtTotal)} />
           </div>
         </div>
-        <div className="grid grid-cols-3 gap-4">
-          <PL label="This month" value={fmtMoney(stats.whtMonth)} />
-          <PL label="This year" value={fmtMoney(stats.whtYear)} />
-          <PL label="All time" value={fmtMoney(stats.whtTotal)} />
+        <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-semibold">Sales Tax (GST / PRA)</h3>
+            <div className="flex gap-4">
+              <Link to="/accounting/gst" className="text-xs text-blue-600 hover:underline">GST report →</Link>
+              <Link to="/accounting/monthly" className="text-xs text-blue-600 hover:underline">Monthly →</Link>
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            <PL label="Output tax (this month)" value={fmtMoney(stats.gstMonth)} />
+            <PL label="Output tax (this year)" value={fmtMoney(stats.gstYear)} />
+            <PL label="Net payable (all time)" value={fmtMoney(stats.gstOutput - stats.gstInput)} tone={stats.gstOutput - stats.gstInput >= 0 ? "red" : "green"} />
+          </div>
         </div>
       </div>
 

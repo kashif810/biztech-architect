@@ -37,6 +37,30 @@ type Item = { description: string; detail?: string; quantity: number; unit_price
 const A4_W = 794; // A4 width @96dpi
 const A4_H = 1123;
 
+/**
+ * Inlines a remote image as a data URL so html2canvas can always paint it
+ * (CDN images otherwise taint the canvas and export blank).
+ */
+function useInlineImage(url: string): string {
+  const [src, setSrc] = useState<string>("");
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const res = await fetch(url, { mode: "cors", cache: "force-cache" });
+        const blob = await res.blob();
+        const reader = new FileReader();
+        reader.onload = () => { if (alive) setSrc(String(reader.result)); };
+        reader.readAsDataURL(blob);
+      } catch {
+        if (alive) setSrc(url); // fall back to the direct URL for on-screen preview
+      }
+    })();
+    return () => { alive = false; };
+  }, [url]);
+  return src;
+}
+
 /** Renders an exact A4 sheet, scaled down to fit narrow screens (mobile/tablet). */
 function A4Sheet({ children }: { children: React.ReactNode }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -75,12 +99,13 @@ function A4Sheet({ children }: { children: React.ReactNode }) {
 export function QuotationPrint({ doc, items, settings, letterhead = false }: { doc: Doc; items: Item[]; settings: Settings; letterhead?: boolean }) {
   const c = doc.customer_snapshot || {};
   const company = settings.company_name || "Evertech Corporation";
+  const letterheadSrc = useInlineImage(letterheadAsset.url);
   return (
     <A4Sheet>
     <div className="print-doc bg-white text-slate-900 p-10 text-[13px]">
       {letterhead ? (
         <div className="pdf-block -mx-10 -mt-10">
-          <img src={letterheadAsset.url} alt="Evertech Corporation letterhead" className="w-full object-contain" />
+          <img src={letterheadSrc} alt="Evertech Corporation letterhead" className="w-full object-contain" />
         </div>
       ) : (
       <>
@@ -183,12 +208,15 @@ export function QuotationPrint({ doc, items, settings, letterhead = false }: { d
 export function InvoicePrint({ doc, items, settings, letterhead = false, proforma = false }: { doc: Doc; items: Item[]; settings: Settings; letterhead?: boolean; proforma?: boolean }) {
   const c = doc.customer_snapshot || {};
   const company = settings.company_name || "Evertech Corporation";
+  const letterheadSrc = useInlineImage(letterheadAsset.url);
+  const signSrc = useInlineImage(signAsset.url);
+  const stampSrc = useInlineImage(stampAsset.url);
   return (
     <A4Sheet>
     <div className="print-doc bg-white text-slate-900 p-10 text-[13px] flex flex-col" style={{ minHeight: A4_H }}>
       {letterhead && (
         <div className="pdf-block -mx-10 -mt-10 mb-4">
-          <img src={letterheadAsset.url} alt="Evertech Corporation letterhead" className="w-full object-contain" />
+          <img src={letterheadSrc} alt="Evertech Corporation letterhead" className="w-full object-contain" />
         </div>
       )}
       <div className="pdf-block text-center text-black">
@@ -285,10 +313,10 @@ export function InvoicePrint({ doc, items, settings, letterhead = false, proform
 
       <div className="pdf-block mt-8 flex items-end gap-3 text-[12px]">
           <div className="text-center">
-            <img src={signAsset.url} crossOrigin="anonymous" alt="Authorised signature" className="h-16 object-contain" />
+            {signSrc && <img src={signSrc} alt="Authorised signature" className="h-16 object-contain" />}
             <div className="mt-1 border-t border-slate-400 pt-1 text-[11px]">Authorised Signatory</div>
           </div>
-          <img src={stampAsset.url} crossOrigin="anonymous" alt="Evertech Corporation partner stamp" className="h-24 w-24 object-contain" />
+          {stampSrc && <img src={stampSrc} alt="Evertech Corporation partner stamp" className="h-24 w-24 object-contain" />}
       </div>
       <div className="pdf-block mt-auto pt-10 text-center text-[10.5px] text-slate-700 whitespace-nowrap">
         This is a computer-generated Sales Tax Invoice. It is valid without a handwritten signature or physical company stamp.
