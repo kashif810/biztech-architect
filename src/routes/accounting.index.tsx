@@ -22,10 +22,10 @@ function DashboardPage() {
   useEffect(() => {
     (async () => {
       const [inv, quo, cust, bills, pays] = await Promise.all([
-        (supabase as any).from("invoices").select("id,number,date,subtotal,total,paid_amount,balance,customer_snapshot,status").order("created_at", { ascending: false }),
+        (supabase as any).from("invoices").select("id,number,date,subtotal,tax_amount,total,paid_amount,balance,customer_snapshot,status").order("created_at", { ascending: false }),
         (supabase as any).from("quotations").select("id,number,date,total,status,customer_snapshot").order("created_at", { ascending: false }).limit(5),
         (supabase as any).from("customers").select("id", { count: "exact", head: true }),
-        (supabase as any).from("supplier_bills").select("id,subtotal,total,balance,paid_amount"),
+        (supabase as any).from("supplier_bills").select("id,date,subtotal,tax_amount,total,balance,paid_amount"),
         (supabase as any).from("payments").select("date,wht_amount").gt("wht_amount", 0),
       ]);
       const invoices = inv.data ?? [];
@@ -37,6 +37,10 @@ function DashboardPage() {
       const expense = supplierBills.reduce((s: number, b: any) => s + Number(b.subtotal || b.total || 0), 0);
       const profit = revenue - expense;
       const sumWht = (f: (d: Date) => boolean) => whtRows.filter((p: any) => f(new Date(p.date))).reduce((s: number, p: any) => s + Number(p.wht_amount || 0), 0);
+      // GST / PRA: output tax charged on invoices, input tax paid on supplier bills
+      const sumGst = (rows: any[], f: (d: Date) => boolean) => rows.filter((r) => f(new Date(r.date))).reduce((s, r) => s + Number(r.tax_amount || 0), 0);
+      const thisYear = (d: Date) => d.getFullYear() === now.getFullYear();
+      const thisMonth = (d: Date) => thisYear(d) && d.getMonth() === now.getMonth();
       setStats({
         invoicesTotal: invoices.reduce((s: number, i: any) => s + Number(i.total || 0), 0),
         invoicesPaid: invoices.reduce((s: number, i: any) => s + Number(i.paid_amount || 0), 0),
@@ -54,6 +58,10 @@ function DashboardPage() {
         whtTotal: sumWht(() => true),
         whtYear: sumWht((d) => d.getFullYear() === now.getFullYear()),
         whtMonth: sumWht((d) => d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()),
+        gstOutput: sumGst(invoices, () => true),
+        gstInput: sumGst(supplierBills, () => true),
+        gstYear: sumGst(invoices, thisYear),
+        gstMonth: sumGst(invoices, thisMonth),
       });
       setRecentInvoices(invoices.slice(0, 5));
       setRecentQuotes(quo.data ?? []);
