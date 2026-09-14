@@ -295,8 +295,8 @@ export function ItemForm(p: {
                 <input placeholder="Item name" value={it.description} onChange={(e) => p.updItem(i, { description: e.target.value })} className="w-full px-2 py-1.5 rounded border border-slate-300 text-sm" />
                 <textarea placeholder="Specs / detail (optional)" value={it.detail} onChange={(e) => p.updItem(i, { detail: e.target.value })} rows={2} className="mt-1 w-full px-2 py-1.5 rounded border border-slate-300 text-xs" />
               </div>
-              <input type="number" placeholder="Qty" value={it.quantity} onChange={(e) => p.updItem(i, { quantity: Number(e.target.value) })} className="col-span-1 px-2 py-1.5 rounded border border-slate-300 text-sm" />
-              <input type="number" placeholder="Unit price" value={it.unit_price} onChange={(e) => p.updItem(i, { unit_price: Number(e.target.value) })} className="col-span-2 px-2 py-1.5 rounded border border-slate-300 text-sm" />
+              <input type="number" placeholder="Qty" value={it.quantity === 0 ? "" : it.quantity} onChange={(e) => p.updItem(i, { quantity: Number(e.target.value) })} className="col-span-1 px-2 py-1.5 rounded border border-slate-300 text-sm" />
+              <input type="number" placeholder="Unit price" value={it.unit_price === 0 ? "" : it.unit_price} onChange={(e) => p.updItem(i, { unit_price: Number(e.target.value) })} className="col-span-2 px-2 py-1.5 rounded border border-slate-300 text-sm" />
               <div className="col-span-1">
                 <select
                   value={it.tax_rate === null || it.tax_rate === undefined ? "doc" : String(it.tax_rate)}

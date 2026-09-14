@@ -24,9 +24,13 @@ function InvoicesPage() {
   useEffect(() => { load(); }, []);
 
   async function del(id: string) {
-    if (!confirm("Delete invoice?")) return;
+    if (!confirm("Delete this invoice? Its recorded payments will be removed too.")) return;
+    // Remove payments and line items first so no orphan cash / WHT lingers in reports
+    await (supabase as any).from("payments").delete().eq("invoice_id", id);
+    await (supabase as any).from("invoice_items").delete().eq("invoice_id", id);
     const { error } = await (supabase as any).from("invoices").delete().eq("id", id);
     if (error) return toast.error(error.message);
+    toast.success("Invoice and its payments deleted");
     load();
   }
 
