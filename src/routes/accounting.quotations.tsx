@@ -447,24 +447,49 @@ export function PrintModal({ doc, kind, onClose, onEdit, proforma = false }: { d
     window.open(waLink(phone, msg), "_blank");
   }
 
+  const label = kind === "quotation" ? "Quotation" : "Invoice";
+
+  /** Shares an already-built file inside the current click gesture. */
+  function shareFile(file: File) {
+    const nav: any = navigator;
+    return nav.share({ files: [file], title: file.name, text: `${label} ${doc.number}` });
+  }
+
+  function desktopFallback(file: File) {
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.href = url; a.download = file.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    const phone = doc.customer_snapshot?.phone || "";
+    if (phone) window.open(waLink(phone, `${label} ${doc.number} — PDF attached.`), "_blank");
+    toast.success("PDF downloaded — attach it in the WhatsApp chat that just opened");
+  }
+
   async function sendPdfWhatsApp() {
+    const nav: any = navigator;
+    // A file prepared earlier can be shared straight away, keeping the user gesture intact
+    if (readyFile && nav.canShare?.({ files: [readyFile] })) {
+      try { await shareFile(readyFile); }
+      catch (e: any) { if (e?.name !== "AbortError" && e?.name !== "NotAllowedError") toast.error(e?.message || "Could not share PDF"); }
+      return;
+    }
     setDownloading(true);
     try {
       const { pdf, filename } = await buildPdf();
-      const blob = pdf.output("blob") as Blob;
-      const file = new File([blob], filename, { type: "application/pdf" });
-      const nav: any = navigator;
-      if (nav.canShare?.({ files: [file] })) {
-        await nav.share({ files: [file], title: filename, text: `${kind === "quotation" ? "Quotation" : "Invoice"} ${doc.number}` });
-        return;
+      const file = new File([pdf.output("blob") as Blob], filename, { type: "application/pdf" });
+      setReadyFile(file);
+      if (!nav.canShare?.({ files: [file] })) return desktopFallback(file);
+      try {
+        await shareFile(file);
+      } catch (e: any) {
+        if (e?.name === "NotAllowedError") {
+          toast.info("PDF is ready — tap “Send PDF now” to share it on WhatsApp");
+        } else if (e?.name !== "AbortError") {
+          toast.error(e?.message || "Could not share PDF");
+        }
       }
-      // Desktop fallback: save the PDF, then open the WhatsApp chat to attach it
-      pdf.save(filename);
-      const phone = doc.customer_snapshot?.phone || "";
-      if (phone) window.open(waLink(phone, `${kind === "quotation" ? "Quotation" : "Invoice"} ${doc.number} — PDF attached.`), "_blank");
-      toast.success("PDF downloaded — attach it in the WhatsApp chat that just opened");
     } catch (e: any) {
-      if (e?.name !== "AbortError") toast.error(e?.message || "Could not share PDF");
+      toast.error(e?.message || "Could not generate PDF");
     } finally { setDownloading(false); }
   }
 
