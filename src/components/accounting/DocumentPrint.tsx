@@ -28,6 +28,7 @@ type Doc = {
   tax_rate: number;
   tax_amount: number;
   total: number;
+  currency?: string;
   notes?: string;
   terms?: string;
 };
@@ -100,6 +101,7 @@ export function QuotationPrint({ doc, items, settings, letterhead = false }: { d
   const c = doc.customer_snapshot || {};
   const company = settings.company_name || "Evertech Corporation";
   const letterheadSrc = useInlineImage(letterheadAsset.url);
+  const cur = doc.currency || "PKR";
   return (
     <A4Sheet>
     <div className="print-doc bg-white text-slate-900 p-10 text-[13px]">
@@ -155,8 +157,8 @@ export function QuotationPrint({ doc, items, settings, letterhead = false }: { d
                 <span className="text-left">{fmtDate(doc.valid_until)}</span>
               </>
             )}
-            <span className="text-right font-bold text-slate-700 bg-slate-100 py-1.5 pl-2">Grand Total (PKR):</span>
-            <span className="text-left font-bold bg-slate-100 py-1.5 pr-2">{fmtMoney(doc.total)}</span>
+            <span className="text-right font-bold text-slate-700 bg-slate-100 py-1.5 pl-2">Grand Total ({cur}):</span>
+            <span className="text-left font-bold bg-slate-100 py-1.5 pr-2">{fmtMoney(doc.total, cur)}</span>
           </div>
         </div>
       </div>
@@ -177,8 +179,8 @@ export function QuotationPrint({ doc, items, settings, letterhead = false }: { d
               <td className="px-3 py-3 font-bold">{it.description}</td>
               <td className="px-3 py-3 text-[12px] text-slate-600 whitespace-pre-wrap">{it.detail || "—"}</td>
               <td className="px-3 py-3 text-center">{it.quantity}</td>
-              <td className="px-3 py-3 text-right">{fmtMoney(it.unit_price)}</td>
-              <td className="px-3 py-3 text-right">{fmtMoney(it.amount)}</td>
+              <td className="px-3 py-3 text-right">{fmtMoney(it.unit_price, cur)}</td>
+              <td className="px-3 py-3 text-right">{fmtMoney(it.amount, cur)}</td>
             </tr>
           ))}
         </tbody>
@@ -186,10 +188,10 @@ export function QuotationPrint({ doc, items, settings, letterhead = false }: { d
 
       <div className="pdf-block mt-6 flex justify-end">
         <div className="w-72 text-sm">
-          <div className="flex justify-between py-1"><span>Subtotal:</span><span className="font-semibold">{fmtMoney(doc.subtotal)}</span></div>
-          {doc.tax_rate > 0 && <div className="flex justify-between py-1"><span>{taxLabel(doc.tax_rate)}:</span><span className="font-semibold">{fmtMoney(doc.tax_amount)}</span></div>}
+          <div className="flex justify-between py-1"><span>Subtotal:</span><span className="font-semibold">{fmtMoney(doc.subtotal, cur)}</span></div>
+          {doc.tax_rate > 0 && <div className="flex justify-between py-1"><span>{taxLabel(doc.tax_rate)}:</span><span className="font-semibold">{fmtMoney(doc.tax_amount, cur)}</span></div>}
           <div className="flex justify-between py-2 mt-1 border-t border-slate-700">
-            <span className="font-bold">Grand Total (PKR):</span><span className="font-bold">{fmtMoney(doc.total)}</span>
+            <span className="font-bold">Grand Total ({cur}):</span><span className="font-bold">{fmtMoney(doc.total, cur)}</span>
           </div>
         </div>
       </div>
@@ -211,6 +213,7 @@ export function InvoicePrint({ doc, items, settings, letterhead = false, proform
   const letterheadSrc = useInlineImage(letterheadAsset.url);
   const signSrc = useInlineImage(signAsset.url);
   const stampSrc = useInlineImage(stampAsset.url);
+  const cur = doc.currency || "PKR";
   return (
     <A4Sheet>
     <div className="print-doc bg-white text-slate-900 p-10 text-[13px] flex flex-col" style={{ minHeight: A4_H }}>
@@ -264,10 +267,10 @@ export function InvoicePrint({ doc, items, settings, letterhead = false, proform
             <th className="border border-slate-800 p-2 w-12">Sr. No.</th>
             <th className="border border-slate-800 p-2 text-center">Description</th>
             <th className="border border-slate-800 p-2 w-16">Qty</th>
-            <th className="border border-slate-800 p-2 w-24">Unit Price</th>
-            <th className="border border-slate-800 p-2 w-24">Taxable Value</th>
+            <th className="border border-slate-800 p-2 w-24">Unit Price ({cur})</th>
+            <th className="border border-slate-800 p-2 w-24">Taxable Value ({cur})</th>
             <th className="border border-slate-800 p-2 w-24">{taxName(Number(doc.tax_rate))}</th>
-            <th className="border border-slate-800 p-2 w-28">Total Amount</th>
+            <th className="border border-slate-800 p-2 w-28">Total Amount ({cur})</th>
           </tr>
         </thead>
         <tbody>

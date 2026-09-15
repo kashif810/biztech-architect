@@ -9,7 +9,7 @@ import { computeTotals, emptyCustomer, fmtDate, fmtMoney, nextDocNumber, addDays
 
 export const Route = createFileRoute("/accounting/invoices")({ component: InvoicesPage });
 
-type Inv = { id: string; number: string; date: string; due_date: string | null; po_number: string; status: string; subtotal: number; tax_rate: number; tax_amount: number; total: number; paid_amount: number; balance: number; wht_rate?: number; wht_amount?: number; notes: string; terms: string; customer_id: string | null; customer_snapshot: CustomerSnapshot; quotation_id: string | null };
+type Inv = { id: string; number: string; currency?: string; date: string; due_date: string | null; po_number: string; status: string; subtotal: number; tax_rate: number; tax_amount: number; total: number; paid_amount: number; balance: number; wht_rate?: number; wht_amount?: number; notes: string; terms: string; customer_id: string | null; customer_snapshot: CustomerSnapshot; quotation_id: string | null };
 
 function InvoicesPage() {
   const [rows, setRows] = useState<Inv[]>([]);
@@ -53,10 +53,10 @@ function InvoicesPage() {
                 <td className="p-3">{r.customer_snapshot?.company || r.customer_snapshot?.name || "-"}</td>
                 <td className="p-3 text-xs">{fmtDate(r.date)}</td>
                 <td className="p-3 text-xs">{r.due_date ? fmtDate(r.due_date) : "-"}</td>
-                <td className="p-3 text-right font-semibold">{fmtMoney(Number(r.total))}</td>
-                <td className="p-3 text-right text-emerald-700">{fmtMoney(Number(r.paid_amount))}</td>
+                <td className="p-3 text-right font-semibold">{fmtMoney(Number(r.total), (r as any).currency || "PKR")}</td>
+                <td className="p-3 text-right text-emerald-700">{fmtMoney(Number(r.paid_amount), (r as any).currency || "PKR")}</td>
                 <td className="p-3 text-right text-amber-700">{Number((r as any).wht_amount || 0) > 0 ? fmtMoney(Number((r as any).wht_amount)) : "-"}</td>
-                <td className="p-3 text-right font-semibold">{fmtMoney(Number(r.balance))}</td>
+                <td className="p-3 text-right font-semibold">{fmtMoney(Number(r.balance), (r as any).currency || "PKR")}</td>
                 <td className="p-3"><StatusPill s={r.status} /></td>
                 <td className="p-3 text-right">
                   <button onClick={() => setViewing(r)} className="p-2 text-slate-500 hover:text-blue-600" title="View / Print"><Eye className="h-4 w-4"/></button>
@@ -92,6 +92,7 @@ function InvoiceEditor({ existing, onClose, onSaved }: { existing: Inv | null; o
   const [dueDate, setDueDate] = useState(existing?.due_date ?? addDays(new Date().toISOString().slice(0, 10), 30));
   const [poNumber, setPoNumber] = useState(existing?.po_number ?? "");
   const [taxRate, setTaxRate] = useState<number>(existing?.tax_rate ?? 18);
+  const [currency, setCurrency] = useState<string>((existing as any)?.currency ?? "PKR");
   const [notes, setNotes] = useState(existing?.notes ?? "");
   const [terms, setTerms] = useState(existing?.terms ?? "");
   const [items, setItems] = useState<Item[]>([{ description: "", detail: "", quantity: 1, unit_price: 0, amount: 0, sort_order: 0 }]);
@@ -135,7 +136,7 @@ function InvoiceEditor({ existing, onClose, onSaved }: { existing: Inv | null; o
         const balance = +(totals.total - paid).toFixed(2);
         const status = paid <= 0 ? "unpaid" : (balance <= 0 ? "paid" : "partial");
         const { error } = await (supabase as any).from("invoices").update({
-          customer_id: customerId || null, customer_snapshot: snap, date, due_date: dueDate, po_number: poNumber,
+          customer_id: customerId || null, customer_snapshot: snap, date, due_date: dueDate, po_number: poNumber, currency,
           subtotal: totals.subtotal, tax_rate: taxRate, tax_amount: totals.tax_amount, total: totals.total, balance, status,
           notes, terms,
         }).eq("id", existing.id);
@@ -146,7 +147,7 @@ function InvoiceEditor({ existing, onClose, onSaved }: { existing: Inv | null; o
       } else {
         const number = await nextDocNumber("invoice");
         const { data: inv, error } = await (supabase as any).from("invoices").insert({
-          number, customer_id: customerId || null, customer_snapshot: snap, date, due_date: dueDate, po_number: poNumber,
+          number, customer_id: customerId || null, customer_snapshot: snap, date, due_date: dueDate, po_number: poNumber, currency,
           subtotal: totals.subtotal, tax_rate: taxRate, tax_amount: totals.tax_amount, total: totals.total, balance: totals.total,
           notes, terms, status: "unpaid",
         }).select().single();
@@ -165,7 +166,7 @@ function InvoiceEditor({ existing, onClose, onSaved }: { existing: Inv | null; o
         snap={snap} setSnap={setSnap}
         date={date} setDate={setDate}
         secondDateLabel="Due Date" secondDate={dueDate} setSecondDate={setDueDate}
-        taxRate={taxRate} setTaxRate={setTaxRate}
+        taxRate={taxRate} setTaxRate={setTaxRate} currency={currency} setCurrency={setCurrency}
         items={items} setItems={setItems} updItem={updItem}
         totals={totals} notes={notes} setNotes={setNotes} terms={terms} setTerms={setTerms}
         extra={<Fld label="P.O. Number" value={poNumber} onChange={setPoNumber} />}
