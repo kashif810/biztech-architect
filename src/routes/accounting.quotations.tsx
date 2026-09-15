@@ -4,12 +4,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Plus, Trash2, Printer, Eye, X, Pencil, Download, MessageCircle, CheckCircle2, FileText, FileSignature } from "lucide-react";
 import { Fld, Modal } from "./accounting.customers";
-import { computeTotals, emptyCustomer, fmtDate, fmtMoney, nextDocNumber, addDays, TAX_PRESETS, TAX_OPTIONS, taxLabel, itemTaxRate, itemTax, waLink, docMessage, type Item, type CustomerSnapshot } from "@/lib/accounting";
+import { computeTotals, emptyCustomer, fmtDate, fmtMoney, nextDocNumber, addDays, TAX_PRESETS, TAX_OPTIONS, CURRENCIES, taxLabel, itemTaxRate, itemTax, waLink, docMessage, type Item, type CustomerSnapshot } from "@/lib/accounting";
 import { QuotationPrint, InvoicePrint } from "@/components/accounting/DocumentPrint";
 
 export const Route = createFileRoute("/accounting/quotations")({ component: QuotationsPage });
 
-type Q = { id: string; number: string; date: string; valid_until: string | null; status: string; subtotal: number; tax_rate: number; tax_amount: number; total: number; notes: string; terms: string; customer_id: string | null; customer_snapshot: CustomerSnapshot };
+type Q = { id: string; number: string; currency?: string; date: string; valid_until: string | null; status: string; subtotal: number; tax_rate: number; tax_amount: number; total: number; notes: string; terms: string; customer_id: string | null; customer_snapshot: CustomerSnapshot };
 
 function QuotationsPage() {
   const [rows, setRows] = useState<Q[]>([]);
@@ -46,7 +46,7 @@ function QuotationsPage() {
       const invNumber = await nextDocNumber("invoice");
       const dueDate = addDays(r.date, Number(settings?.default_credit_days || 30));
       const { data: inv, error } = await (supabase as any).from("invoices").insert({
-        number: invNumber, customer_id: r.customer_id, customer_snapshot: r.customer_snapshot, quotation_id: r.id,
+        number: invNumber, customer_id: r.customer_id, customer_snapshot: r.customer_snapshot, quotation_id: r.id, currency: r.currency || "PKR",
         date: r.date, due_date: dueDate, status: "unpaid",
         subtotal: r.subtotal, tax_rate: r.tax_rate, tax_amount: r.tax_amount, total: r.total, balance: r.total,
         notes: r.notes, terms: r.terms,
@@ -83,7 +83,7 @@ function QuotationsPage() {
                 <td className="p-3">{r.customer_snapshot?.company || r.customer_snapshot?.name || "-"}</td>
                 <td className="p-3 text-xs">{fmtDate(r.date)}</td>
                 <td className="p-3 text-xs">{r.valid_until ? fmtDate(r.valid_until) : "-"}</td>
-                <td className="p-3 text-right font-semibold">{fmtMoney(Number(r.total))}</td>
+                <td className="p-3 text-right font-semibold">{fmtMoney(Number(r.total), r.currency || "PKR")}</td>
                 <td className="p-3"><span className={`text-[10px] uppercase tracking-wider px-2 py-1 rounded ${r.status === "invoiced" ? "bg-emerald-50 text-emerald-700" : r.status === "approved" ? "bg-blue-50 text-blue-700" : "bg-slate-100 text-slate-600"}`}>{r.status}</span></td>
                 <td className="p-3 text-right whitespace-nowrap">
                   {r.status !== "approved" && r.status !== "invoiced" && (
@@ -119,6 +119,7 @@ function QuoteEditor({ existing, onClose, onSaved }: { existing: Q | null; onClo
   const [date, setDate] = useState(existing?.date ?? new Date().toISOString().slice(0, 10));
   const [validUntil, setValidUntil] = useState<string>(existing?.valid_until ?? (() => { const d = new Date(); d.setDate(d.getDate() + 7); return d.toISOString().slice(0, 10); })());
   const [taxRate, setTaxRate] = useState<number>(existing?.tax_rate ?? 0);
+  const [currency, setCurrency] = useState<string>(existing?.currency ?? "PKR");
   const [notes, setNotes] = useState(existing?.notes ?? "");
   const [terms, setTerms] = useState(existing?.terms ?? "");
   const [items, setItems] = useState<Item[]>([{ description: "", detail: "", quantity: 1, unit_price: 0, amount: 0, sort_order: 0 }]);
@@ -166,7 +167,7 @@ function QuoteEditor({ existing, onClose, onSaved }: { existing: Q | null; onClo
       let q: any;
       if (existing) {
         const { data, error } = await (supabase as any).from("quotations").update({
-          customer_id: customerId || null, customer_snapshot: snap, date, valid_until: validUntil,
+          customer_id: customerId || null, customer_snapshot: snap, date, valid_until: validUntil, currency,
           subtotal: totals.subtotal, tax_rate: taxRate, tax_amount: totals.tax_amount, total: totals.total, notes, terms,
         }).eq("id", existing.id).select().single();
         if (error) throw error;
@@ -178,7 +179,7 @@ function QuoteEditor({ existing, onClose, onSaved }: { existing: Q | null; onClo
         const { data: linked } = await (supabase as any).from("invoices").select("id,paid_amount").eq("quotation_id", existing.id).maybeSingle();
         if (linked && Number(linked.paid_amount || 0) === 0) {
           await (supabase as any).from("invoices").update({
-            customer_id: customerId || null, customer_snapshot: snap,
+            customer_id: customerId || null, customer_snapshot: snap, currency,
             subtotal: totals.subtotal, tax_rate: taxRate, tax_amount: totals.tax_amount, total: totals.total, balance: totals.total,
           }).eq("id", linked.id);
           await (supabase as any).from("invoice_items").delete().eq("invoice_id", linked.id);
@@ -188,7 +189,7 @@ function QuoteEditor({ existing, onClose, onSaved }: { existing: Q | null; onClo
       } else {
         const number = await nextDocNumber("quotation");
         const { data, error } = await (supabase as any).from("quotations").insert({
-          number, customer_id: customerId || null, customer_snapshot: snap, date, valid_until: validUntil,
+          number, customer_id: customerId || null, customer_snapshot: snap, date, valid_until: validUntil, currency,
           subtotal: totals.subtotal, tax_rate: taxRate, tax_amount: totals.tax_amount, total: totals.total, notes, terms,
         }).select().single();
         if (error) throw error;
@@ -208,7 +209,8 @@ function QuoteEditor({ existing, onClose, onSaved }: { existing: Q | null; onClo
         customers={customers} customerId={customerId} setCustomerId={setCustomerId}
         snap={snap} setSnap={setSnap} date={date} setDate={setDate}
         secondDateLabel="Valid Until" secondDate={validUntil} setSecondDate={setValidUntil}
-        taxRate={taxRate} setTaxRate={setTaxRate} items={items} setItems={setItems} updItem={updItem}
+        taxRate={taxRate} setTaxRate={setTaxRate} currency={currency} setCurrency={setCurrency}
+        items={items} setItems={setItems} updItem={updItem}
         totals={totals} notes={notes} setNotes={setNotes} terms={terms} setTerms={setTerms}
       />
       <div className="flex items-center justify-between gap-2 mt-6">
@@ -231,6 +233,7 @@ export function ItemForm(p: {
   date: string; setDate: (v: string) => void;
   secondDateLabel: string; secondDate: string; setSecondDate: (v: string) => void;
   taxRate: number; setTaxRate: (v: number) => void;
+  currency?: string; setCurrency?: (v: string) => void;
   items: Item[]; setItems: (v: Item[]) => void; updItem: (i: number, patch: Partial<Item>) => void;
   totals: { subtotal: number; tax_amount: number; total: number };
   notes: string; setNotes: (v: string) => void;
@@ -257,7 +260,7 @@ export function ItemForm(p: {
         <Fld label="Country" value={p.snap.country} onChange={(v) => p.setSnap({ ...p.snap, country: v })} />
       </div>
 
-      <div className="grid grid-cols-4 gap-4 pt-4 border-t border-slate-200">
+      <div className="grid grid-cols-5 gap-4 pt-4 border-t border-slate-200">
         <Fld label="Date" type="date" value={p.date} onChange={p.setDate} />
         <Fld label={p.secondDateLabel} type="date" value={p.secondDate} onChange={p.setSecondDate} />
         <div>
@@ -280,6 +283,14 @@ export function ItemForm(p: {
             />
           </div>
         </div>
+        {p.setCurrency && (
+          <div>
+            <label className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Currency</label>
+            <select value={p.currency ?? "PKR"} onChange={(e) => p.setCurrency!(e.target.value)} className="mt-1 w-full px-2 py-2 rounded-md border border-slate-300 text-sm">
+              {CURRENCIES.map((c) => <option key={c.code} value={c.code}>{c.label}</option>)}
+            </select>
+          </div>
+        )}
         {p.extra}
       </div>
 
@@ -307,18 +318,18 @@ export function ItemForm(p: {
                   <option value="doc">Default ({p.taxRate}%)</option>
                   {TAX_PRESETS.map((r) => <option key={r} value={r}>{r}%</option>)}
                 </select>
-                <div className="text-[10px] text-slate-500 mt-1 text-center">{fmtMoney(itemTax(it, p.taxRate))}</div>
+                <div className="text-[10px] text-slate-500 mt-1 text-center">{fmtMoney(itemTax(it, p.taxRate), p.currency ?? "PKR")}</div>
               </div>
-              <div className="col-span-2 text-right py-1.5 text-sm font-semibold">{fmtMoney(it.amount)}</div>
+              <div className="col-span-2 text-right py-1.5 text-sm font-semibold">{fmtMoney(it.amount, p.currency ?? "PKR")}</div>
               <button type="button" onClick={() => p.setItems(p.items.filter((_, idx) => idx !== i))} className="col-span-1 text-slate-400 hover:text-red-600 flex justify-center py-1.5"><Trash2 className="h-4 w-4"/></button>
             </div>
           ))}
         </div>
         <div className="mt-4 flex justify-end">
           <div className="w-72 text-sm space-y-1">
-            <div className="flex justify-between"><span>Subtotal</span><span className="font-semibold">{fmtMoney(p.totals.subtotal)}</span></div>
-            <div className="flex justify-between"><span>Tax</span><span className="font-semibold">{fmtMoney(p.totals.tax_amount)}</span></div>
-            <div className="flex justify-between pt-2 border-t border-slate-300"><span className="font-bold">Total</span><span className="font-bold">{fmtMoney(p.totals.total)}</span></div>
+            <div className="flex justify-between"><span>Subtotal</span><span className="font-semibold">{fmtMoney(p.totals.subtotal, p.currency ?? "PKR")}</span></div>
+            <div className="flex justify-between"><span>Tax</span><span className="font-semibold">{fmtMoney(p.totals.tax_amount, p.currency ?? "PKR")}</span></div>
+            <div className="flex justify-between pt-2 border-t border-slate-300"><span className="font-bold">Total</span><span className="font-bold">{fmtMoney(p.totals.total, p.currency ?? "PKR")}</span></div>
           </div>
         </div>
       </div>
