@@ -104,8 +104,9 @@ export function waLink(phone: string, text: string): string {
 
 export function docMessage(kind: "quotation" | "invoice", doc: any, items: any[], company = "EverTech Corporation"): string {
   const c = doc.customer_snapshot || {};
+  const cur = doc.currency || "PKR";
   const title = kind === "quotation" ? "Quotation" : "Sales Tax Invoice";
-  const lines = items.map((it, i) => `${i + 1}. ${it.description} — ${it.quantity} x ${fmtMoney(Number(it.unit_price))} = ${fmtMoney(Number(it.amount))}`);
+  const lines = items.map((it, i) => `${i + 1}. ${it.description} — ${it.quantity} x ${fmtMoney(Number(it.unit_price), cur)} = ${fmtMoney(Number(it.amount), cur)}`);
   return [
     `*${company}*`,
     `${title}: ${doc.number}`,
@@ -114,9 +115,9 @@ export function docMessage(kind: "quotation" | "invoice", doc: any, items: any[]
     "",
     ...lines,
     "",
-    `Subtotal: ${fmtMoney(Number(doc.subtotal))}`,
-    Number(doc.tax_rate) > 0 ? `${taxLabel(Number(doc.tax_rate))}: ${fmtMoney(Number(doc.tax_amount))}` : "",
-    `*Grand Total: ${fmtMoney(Number(doc.total))}*`,
+    `Subtotal: ${fmtMoney(Number(doc.subtotal), cur)}`,
+    Number(doc.tax_rate) > 0 ? `${taxLabel(Number(doc.tax_rate))}: ${fmtMoney(Number(doc.tax_amount), cur)}` : "",
+    `*Grand Total: ${fmtMoney(Number(doc.total), cur)}*`,
     kind === "invoice" && doc.due_date ? `Due Date: ${fmtDate(doc.due_date)}` : "",
   ].filter(Boolean).join("\n");
 }
