@@ -28,9 +28,18 @@ export function emptyCustomer(): CustomerSnapshot {
   return { name: "", company: "", address: "", city: "", country: "Pakistan", ntn: "", strn: "", email: "", phone: "" };
 }
 
+export const CURRENCIES = [
+  { code: "PKR", symbol: "₨", label: "PKR — Rs. (default)" },
+  { code: "USD", symbol: "$", label: "USD — $ (US Dollar)" },
+];
+
+export function currencySymbol(currency = "PKR"): string {
+  return CURRENCIES.find((c) => c.code === currency)?.symbol ?? currency + " ";
+}
+
 export function fmtMoney(n: number, currency = "PKR"): string {
   const v = Number.isFinite(n) ? n : 0;
-  return `${currency === "PKR" ? "₨" : currency + " "}${v.toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  return `${currencySymbol(currency)}${v.toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 export function fmtDate(d: string | null | undefined): string {
