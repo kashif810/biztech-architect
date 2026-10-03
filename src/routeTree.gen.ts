@@ -9,11 +9,13 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SetupAdminRouteImport } from './routes/setup-admin'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as CybersecurityServicesRouteImport } from './routes/cybersecurity-services'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AccountingRouteImport } from './routes/accounting'
 import { Route as IndexRouteImport } from './routes/index'
@@ -35,6 +37,11 @@ import { Route as AccountingExpensesRouteImport } from './routes/accounting.expe
 import { Route as AccountingCustomersRouteImport } from './routes/accounting.customers'
 import { Route as AccountingBillsRouteImport } from './routes/accounting.bills'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SetupAdminRoute = SetupAdminRouteImport.update({
   id: '/setup-admin',
   path: '/setup-admin',
@@ -58,6 +65,11 @@ const ProductsRoute = ProductsRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CybersecurityServicesRoute = CybersecurityServicesRouteImport.update({
+  id: '/cybersecurity-services',
+  path: '/cybersecurity-services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -165,11 +177,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/accounting': typeof AccountingRouteWithChildren
   '/admin': typeof AdminRoute
+  '/cybersecurity-services': typeof CybersecurityServicesRoute
   '/login': typeof LoginRoute
   '/products': typeof ProductsRouteWithChildren
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRouteWithChildren
   '/setup-admin': typeof SetupAdminRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/accounting/bills': typeof AccountingBillsRoute
   '/accounting/customers': typeof AccountingCustomersRoute
   '/accounting/expenses': typeof AccountingExpensesRoute
@@ -191,9 +205,11 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/cybersecurity-services': typeof CybersecurityServicesRoute
   '/login': typeof LoginRoute
   '/quote': typeof QuoteRoute
   '/setup-admin': typeof SetupAdminRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/accounting/bills': typeof AccountingBillsRoute
   '/accounting/customers': typeof AccountingCustomersRoute
   '/accounting/expenses': typeof AccountingExpensesRoute
@@ -217,11 +233,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/accounting': typeof AccountingRouteWithChildren
   '/admin': typeof AdminRoute
+  '/cybersecurity-services': typeof CybersecurityServicesRoute
   '/login': typeof LoginRoute
   '/products': typeof ProductsRouteWithChildren
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRouteWithChildren
   '/setup-admin': typeof SetupAdminRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/accounting/bills': typeof AccountingBillsRoute
   '/accounting/customers': typeof AccountingCustomersRoute
   '/accounting/expenses': typeof AccountingExpensesRoute
@@ -246,11 +264,13 @@ export interface FileRouteTypes {
     | '/'
     | '/accounting'
     | '/admin'
+    | '/cybersecurity-services'
     | '/login'
     | '/products'
     | '/quote'
     | '/services'
     | '/setup-admin'
+    | '/sitemap.xml'
     | '/accounting/bills'
     | '/accounting/customers'
     | '/accounting/expenses'
@@ -272,9 +292,11 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/cybersecurity-services'
     | '/login'
     | '/quote'
     | '/setup-admin'
+    | '/sitemap.xml'
     | '/accounting/bills'
     | '/accounting/customers'
     | '/accounting/expenses'
@@ -297,11 +319,13 @@ export interface FileRouteTypes {
     | '/'
     | '/accounting'
     | '/admin'
+    | '/cybersecurity-services'
     | '/login'
     | '/products'
     | '/quote'
     | '/services'
     | '/setup-admin'
+    | '/sitemap.xml'
     | '/accounting/bills'
     | '/accounting/customers'
     | '/accounting/expenses'
@@ -325,15 +349,24 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountingRoute: typeof AccountingRouteWithChildren
   AdminRoute: typeof AdminRoute
+  CybersecurityServicesRoute: typeof CybersecurityServicesRoute
   LoginRoute: typeof LoginRoute
   ProductsRoute: typeof ProductsRouteWithChildren
   QuoteRoute: typeof QuoteRoute
   ServicesRoute: typeof ServicesRouteWithChildren
   SetupAdminRoute: typeof SetupAdminRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/setup-admin': {
       id: '/setup-admin'
       path: '/setup-admin'
@@ -367,6 +400,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cybersecurity-services': {
+      id: '/cybersecurity-services'
+      path: '/cybersecurity-services'
+      fullPath: '/cybersecurity-services'
+      preLoaderRoute: typeof CybersecurityServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -580,11 +620,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountingRoute: AccountingRouteWithChildren,
   AdminRoute: AdminRoute,
+  CybersecurityServicesRoute: CybersecurityServicesRoute,
   LoginRoute: LoginRoute,
   ProductsRoute: ProductsRouteWithChildren,
   QuoteRoute: QuoteRoute,
   ServicesRoute: ServicesRouteWithChildren,
   SetupAdminRoute: SetupAdminRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
