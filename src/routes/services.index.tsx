@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Shield } from "lucide-react";
+import cyberImg from "@/assets/services/cybersecurity.jpg";
 import { PageShell } from "@/components/site/PageShell";
 import { CategoryHero } from "@/components/site/CategoryHero";
 import { useServices, FALLBACK_SERVICE_IMAGE } from "@/data/live-catalog";
@@ -82,6 +83,25 @@ function ServicesIndex() {
                 </div>
               </Link>
             ))}
+            <Link
+              to="/cybersecurity-services"
+              className="group flex flex-col md:flex-row bg-white border border-border hover:border-[var(--steel)] transition-colors"
+            >
+              <div className="md:w-2/5 aspect-[4/3] md:aspect-auto overflow-hidden bg-[var(--navy-deep)]">
+                <img src={cyberImg} alt="Cybersecurity services — firewall and network security" loading="lazy" className="h-full w-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" />
+              </div>
+              <div className="flex-1 p-7 flex flex-col">
+                <div className="flex items-start justify-between">
+                  <div className="h-10 w-10 rounded-sm bg-[var(--navy-deep)] text-white flex items-center justify-center">
+                    <Shield className="h-5 w-5" />
+                  </div>
+                  <ArrowUpRight className="h-5 w-5 text-muted-foreground group-hover:text-[var(--steel)] transition-colors" />
+                </div>
+                <h2 className="mt-5 text-xl font-bold text-[var(--navy-deep)]">Cybersecurity Services</h2>
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed flex-1">Security assessments, firewall & network security, VAPT, endpoint security and ongoing support.</p>
+                <div className="mt-5 text-xs text-[var(--steel)] font-semibold uppercase tracking-wider">View details →</div>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
