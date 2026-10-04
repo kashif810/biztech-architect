@@ -9,72 +9,37 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AccountingRouteImport } from './routes/accounting'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as CybersecurityServicesRouteImport } from './routes/cybersecurity-services'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as ProductsRouteImport } from './routes/products'
-import { Route as QuoteRouteImport } from './routes/quote'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as SetupAdminRouteImport } from './routes/setup-admin'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as AccountingIndexRouteImport } from './routes/accounting.index'
-import { Route as AccountingBillsRouteImport } from './routes/accounting.bills'
-import { Route as AccountingCustomersRouteImport } from './routes/accounting.customers'
-import { Route as AccountingExpensesRouteImport } from './routes/accounting.expenses'
-import { Route as AccountingGstRouteImport } from './routes/accounting.gst'
-import { Route as AccountingInvoicesRouteImport } from './routes/accounting.invoices'
-import { Route as AccountingLedgersRouteImport } from './routes/accounting.ledgers'
-import { Route as AccountingMonthlyRouteImport } from './routes/accounting.monthly'
-import { Route as AccountingPaymentsRouteImport } from './routes/accounting.payments'
-import { Route as AccountingQuotationsRouteImport } from './routes/accounting.quotations'
-import { Route as AccountingSettingsRouteImport } from './routes/accounting.settings'
-import { Route as AccountingSuppliersRouteImport } from './routes/accounting.suppliers'
-import { Route as AccountingWhtRouteImport } from './routes/accounting.wht'
-import { Route as ProductsIndexRouteImport } from './routes/products.index'
-import { Route as ProductsCategoryRouteImport } from './routes/products.$category'
+import { Route as SetupAdminRouteImport } from './routes/setup-admin'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as QuoteRouteImport } from './routes/quote'
+import { Route as ProductsRouteImport } from './routes/products'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as CybersecurityServicesRouteImport } from './routes/cybersecurity-services'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AccountingRouteImport } from './routes/accounting'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ProductsIndexRouteImport } from './routes/products.index'
+import { Route as AccountingIndexRouteImport } from './routes/accounting.index'
 import { Route as ServicesServiceRouteImport } from './routes/services.$service'
+import { Route as ProductsCategoryRouteImport } from './routes/products.$category'
+import { Route as AccountingWhtRouteImport } from './routes/accounting.wht'
+import { Route as AccountingSuppliersRouteImport } from './routes/accounting.suppliers'
+import { Route as AccountingSettingsRouteImport } from './routes/accounting.settings'
+import { Route as AccountingQuotationsRouteImport } from './routes/accounting.quotations'
+import { Route as AccountingPaymentsRouteImport } from './routes/accounting.payments'
+import { Route as AccountingMonthlyRouteImport } from './routes/accounting.monthly'
+import { Route as AccountingLedgersRouteImport } from './routes/accounting.ledgers'
+import { Route as AccountingInvoicesRouteImport } from './routes/accounting.invoices'
+import { Route as AccountingGstRouteImport } from './routes/accounting.gst'
+import { Route as AccountingExpensesRouteImport } from './routes/accounting.expenses'
+import { Route as AccountingCustomersRouteImport } from './routes/accounting.customers'
+import { Route as AccountingBillsRouteImport } from './routes/accounting.bills'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountingRoute = AccountingRouteImport.update({
-  id: '/accounting',
-  path: '/accounting',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CybersecurityServicesRoute = CybersecurityServicesRouteImport.update({
-  id: '/cybersecurity-services',
-  path: '/cybersecurity-services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProductsRoute = ProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const QuoteRoute = QuoteRouteImport.update({
-  id: '/quote',
-  path: '/quote',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SetupAdminRoute = SetupAdminRouteImport.update({
@@ -82,64 +47,74 @@ const SetupAdminRoute = SetupAdminRouteImport.update({
   path: '/setup-admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
   getParentRoute: () => rootRouteImport,
+} as any)
+const QuoteRoute = QuoteRouteImport.update({
+  id: '/quote',
+  path: '/quote',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CybersecurityServicesRoute = CybersecurityServicesRouteImport.update({
+  id: '/cybersecurity-services',
+  path: '/cybersecurity-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountingRoute = AccountingRouteImport.update({
+  id: '/accounting',
+  path: '/accounting',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ProductsIndexRoute = ProductsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProductsRoute,
 } as any)
 const AccountingIndexRoute = AccountingIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AccountingRoute,
 } as any)
-const AccountingBillsRoute = AccountingBillsRouteImport.update({
-  id: '/bills',
-  path: '/bills',
-  getParentRoute: () => AccountingRoute,
+const ServicesServiceRoute = ServicesServiceRouteImport.update({
+  id: '/$service',
+  path: '/$service',
+  getParentRoute: () => ServicesRoute,
 } as any)
-const AccountingCustomersRoute = AccountingCustomersRouteImport.update({
-  id: '/customers',
-  path: '/customers',
-  getParentRoute: () => AccountingRoute,
+const ProductsCategoryRoute = ProductsCategoryRouteImport.update({
+  id: '/$category',
+  path: '/$category',
+  getParentRoute: () => ProductsRoute,
 } as any)
-const AccountingExpensesRoute = AccountingExpensesRouteImport.update({
-  id: '/expenses',
-  path: '/expenses',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingGstRoute = AccountingGstRouteImport.update({
-  id: '/gst',
-  path: '/gst',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingInvoicesRoute = AccountingInvoicesRouteImport.update({
-  id: '/invoices',
-  path: '/invoices',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingLedgersRoute = AccountingLedgersRouteImport.update({
-  id: '/ledgers',
-  path: '/ledgers',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingMonthlyRoute = AccountingMonthlyRouteImport.update({
-  id: '/monthly',
-  path: '/monthly',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingPaymentsRoute = AccountingPaymentsRouteImport.update({
-  id: '/payments',
-  path: '/payments',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingQuotationsRoute = AccountingQuotationsRouteImport.update({
-  id: '/quotations',
-  path: '/quotations',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingSettingsRoute = AccountingSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
+const AccountingWhtRoute = AccountingWhtRouteImport.update({
+  id: '/wht',
+  path: '/wht',
   getParentRoute: () => AccountingRoute,
 } as any)
 const AccountingSuppliersRoute = AccountingSuppliersRouteImport.update({
@@ -147,30 +122,55 @@ const AccountingSuppliersRoute = AccountingSuppliersRouteImport.update({
   path: '/suppliers',
   getParentRoute: () => AccountingRoute,
 } as any)
-const AccountingWhtRoute = AccountingWhtRouteImport.update({
-  id: '/wht',
-  path: '/wht',
+const AccountingSettingsRoute = AccountingSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => AccountingRoute,
 } as any)
-const ProductsIndexRoute = ProductsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ProductsRoute,
+const AccountingQuotationsRoute = AccountingQuotationsRouteImport.update({
+  id: '/quotations',
+  path: '/quotations',
+  getParentRoute: () => AccountingRoute,
 } as any)
-const ProductsCategoryRoute = ProductsCategoryRouteImport.update({
-  id: '/$category',
-  path: '/$category',
-  getParentRoute: () => ProductsRoute,
+const AccountingPaymentsRoute = AccountingPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AccountingRoute,
 } as any)
-const ServicesIndexRoute = ServicesIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ServicesRoute,
+const AccountingMonthlyRoute = AccountingMonthlyRouteImport.update({
+  id: '/monthly',
+  path: '/monthly',
+  getParentRoute: () => AccountingRoute,
 } as any)
-const ServicesServiceRoute = ServicesServiceRouteImport.update({
-  id: '/$service',
-  path: '/$service',
-  getParentRoute: () => ServicesRoute,
+const AccountingLedgersRoute = AccountingLedgersRouteImport.update({
+  id: '/ledgers',
+  path: '/ledgers',
+  getParentRoute: () => AccountingRoute,
+} as any)
+const AccountingInvoicesRoute = AccountingInvoicesRouteImport.update({
+  id: '/invoices',
+  path: '/invoices',
+  getParentRoute: () => AccountingRoute,
+} as any)
+const AccountingGstRoute = AccountingGstRouteImport.update({
+  id: '/gst',
+  path: '/gst',
+  getParentRoute: () => AccountingRoute,
+} as any)
+const AccountingExpensesRoute = AccountingExpensesRouteImport.update({
+  id: '/expenses',
+  path: '/expenses',
+  getParentRoute: () => AccountingRoute,
+} as any)
+const AccountingCustomersRoute = AccountingCustomersRouteImport.update({
+  id: '/customers',
+  path: '/customers',
+  getParentRoute: () => AccountingRoute,
+} as any)
+const AccountingBillsRoute = AccountingBillsRouteImport.update({
+  id: '/bills',
+  path: '/bills',
+  getParentRoute: () => AccountingRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -360,60 +360,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/accounting': {
-      id: '/accounting'
-      path: '/accounting'
-      fullPath: '/accounting'
-      preLoaderRoute: typeof AccountingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cybersecurity-services': {
-      id: '/cybersecurity-services'
-      path: '/cybersecurity-services'
-      fullPath: '/cybersecurity-services'
-      preLoaderRoute: typeof CybersecurityServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/products': {
-      id: '/products'
-      path: '/products'
-      fullPath: '/products'
-      preLoaderRoute: typeof ProductsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/quote': {
-      id: '/quote'
-      path: '/quote'
-      fullPath: '/quote'
-      preLoaderRoute: typeof QuoteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/setup-admin': {
@@ -423,12 +374,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SetupAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/quote': {
+      id: '/quote'
+      path: '/quote'
+      fullPath: '/quote'
+      preLoaderRoute: typeof QuoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cybersecurity-services': {
+      id: '/cybersecurity-services'
+      path: '/cybersecurity-services'
+      fullPath: '/cybersecurity-services'
+      preLoaderRoute: typeof CybersecurityServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accounting': {
+      id: '/accounting'
+      path: '/accounting'
+      fullPath: '/accounting'
+      preLoaderRoute: typeof AccountingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/products/': {
+      id: '/products/'
+      path: '/'
+      fullPath: '/products/'
+      preLoaderRoute: typeof ProductsIndexRouteImport
+      parentRoute: typeof ProductsRoute
     }
     '/accounting/': {
       id: '/accounting/'
@@ -437,74 +451,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountingIndexRouteImport
       parentRoute: typeof AccountingRoute
     }
-    '/accounting/bills': {
-      id: '/accounting/bills'
-      path: '/bills'
-      fullPath: '/accounting/bills'
-      preLoaderRoute: typeof AccountingBillsRouteImport
-      parentRoute: typeof AccountingRoute
+    '/services/$service': {
+      id: '/services/$service'
+      path: '/$service'
+      fullPath: '/services/$service'
+      preLoaderRoute: typeof ServicesServiceRouteImport
+      parentRoute: typeof ServicesRoute
     }
-    '/accounting/customers': {
-      id: '/accounting/customers'
-      path: '/customers'
-      fullPath: '/accounting/customers'
-      preLoaderRoute: typeof AccountingCustomersRouteImport
-      parentRoute: typeof AccountingRoute
+    '/products/$category': {
+      id: '/products/$category'
+      path: '/$category'
+      fullPath: '/products/$category'
+      preLoaderRoute: typeof ProductsCategoryRouteImport
+      parentRoute: typeof ProductsRoute
     }
-    '/accounting/expenses': {
-      id: '/accounting/expenses'
-      path: '/expenses'
-      fullPath: '/accounting/expenses'
-      preLoaderRoute: typeof AccountingExpensesRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/gst': {
-      id: '/accounting/gst'
-      path: '/gst'
-      fullPath: '/accounting/gst'
-      preLoaderRoute: typeof AccountingGstRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/invoices': {
-      id: '/accounting/invoices'
-      path: '/invoices'
-      fullPath: '/accounting/invoices'
-      preLoaderRoute: typeof AccountingInvoicesRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/ledgers': {
-      id: '/accounting/ledgers'
-      path: '/ledgers'
-      fullPath: '/accounting/ledgers'
-      preLoaderRoute: typeof AccountingLedgersRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/monthly': {
-      id: '/accounting/monthly'
-      path: '/monthly'
-      fullPath: '/accounting/monthly'
-      preLoaderRoute: typeof AccountingMonthlyRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/payments': {
-      id: '/accounting/payments'
-      path: '/payments'
-      fullPath: '/accounting/payments'
-      preLoaderRoute: typeof AccountingPaymentsRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/quotations': {
-      id: '/accounting/quotations'
-      path: '/quotations'
-      fullPath: '/accounting/quotations'
-      preLoaderRoute: typeof AccountingQuotationsRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/settings': {
-      id: '/accounting/settings'
-      path: '/settings'
-      fullPath: '/accounting/settings'
-      preLoaderRoute: typeof AccountingSettingsRouteImport
+    '/accounting/wht': {
+      id: '/accounting/wht'
+      path: '/wht'
+      fullPath: '/accounting/wht'
+      preLoaderRoute: typeof AccountingWhtRouteImport
       parentRoute: typeof AccountingRoute
     }
     '/accounting/suppliers': {
@@ -514,40 +479,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountingSuppliersRouteImport
       parentRoute: typeof AccountingRoute
     }
-    '/accounting/wht': {
-      id: '/accounting/wht'
-      path: '/wht'
-      fullPath: '/accounting/wht'
-      preLoaderRoute: typeof AccountingWhtRouteImport
+    '/accounting/settings': {
+      id: '/accounting/settings'
+      path: '/settings'
+      fullPath: '/accounting/settings'
+      preLoaderRoute: typeof AccountingSettingsRouteImport
       parentRoute: typeof AccountingRoute
     }
-    '/products/': {
-      id: '/products/'
-      path: '/'
-      fullPath: '/products/'
-      preLoaderRoute: typeof ProductsIndexRouteImport
-      parentRoute: typeof ProductsRoute
+    '/accounting/quotations': {
+      id: '/accounting/quotations'
+      path: '/quotations'
+      fullPath: '/accounting/quotations'
+      preLoaderRoute: typeof AccountingQuotationsRouteImport
+      parentRoute: typeof AccountingRoute
     }
-    '/products/$category': {
-      id: '/products/$category'
-      path: '/$category'
-      fullPath: '/products/$category'
-      preLoaderRoute: typeof ProductsCategoryRouteImport
-      parentRoute: typeof ProductsRoute
+    '/accounting/payments': {
+      id: '/accounting/payments'
+      path: '/payments'
+      fullPath: '/accounting/payments'
+      preLoaderRoute: typeof AccountingPaymentsRouteImport
+      parentRoute: typeof AccountingRoute
     }
-    '/services/': {
-      id: '/services/'
-      path: '/'
-      fullPath: '/services/'
-      preLoaderRoute: typeof ServicesIndexRouteImport
-      parentRoute: typeof ServicesRoute
+    '/accounting/monthly': {
+      id: '/accounting/monthly'
+      path: '/monthly'
+      fullPath: '/accounting/monthly'
+      preLoaderRoute: typeof AccountingMonthlyRouteImport
+      parentRoute: typeof AccountingRoute
     }
-    '/services/$service': {
-      id: '/services/$service'
-      path: '/$service'
-      fullPath: '/services/$service'
-      preLoaderRoute: typeof ServicesServiceRouteImport
-      parentRoute: typeof ServicesRoute
+    '/accounting/ledgers': {
+      id: '/accounting/ledgers'
+      path: '/ledgers'
+      fullPath: '/accounting/ledgers'
+      preLoaderRoute: typeof AccountingLedgersRouteImport
+      parentRoute: typeof AccountingRoute
+    }
+    '/accounting/invoices': {
+      id: '/accounting/invoices'
+      path: '/invoices'
+      fullPath: '/accounting/invoices'
+      preLoaderRoute: typeof AccountingInvoicesRouteImport
+      parentRoute: typeof AccountingRoute
+    }
+    '/accounting/gst': {
+      id: '/accounting/gst'
+      path: '/gst'
+      fullPath: '/accounting/gst'
+      preLoaderRoute: typeof AccountingGstRouteImport
+      parentRoute: typeof AccountingRoute
+    }
+    '/accounting/expenses': {
+      id: '/accounting/expenses'
+      path: '/expenses'
+      fullPath: '/accounting/expenses'
+      preLoaderRoute: typeof AccountingExpensesRouteImport
+      parentRoute: typeof AccountingRoute
+    }
+    '/accounting/customers': {
+      id: '/accounting/customers'
+      path: '/customers'
+      fullPath: '/accounting/customers'
+      preLoaderRoute: typeof AccountingCustomersRouteImport
+      parentRoute: typeof AccountingRoute
+    }
+    '/accounting/bills': {
+      id: '/accounting/bills'
+      path: '/bills'
+      fullPath: '/accounting/bills'
+      preLoaderRoute: typeof AccountingBillsRouteImport
+      parentRoute: typeof AccountingRoute
     }
   }
 }
