@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Shield } from "lucide-react";
 import logo from "@/assets/evertech-logo.png";
 import { useCategories, useServices } from "@/data/live-catalog";
 
@@ -138,6 +138,19 @@ export function Header() {
                     </div>
                   </Link>
                 ))}
+                <Link
+                  to="/cybersecurity-services"
+                  onClick={() => setMenu(null)}
+                  className="group flex items-start gap-4 p-4 hover:bg-white/5 transition-colors border-l-2 border-transparent hover:border-[var(--steel)]"
+                >
+                  <div className="h-10 w-10 rounded-sm bg-white/5 group-hover:bg-[var(--steel)]/20 flex items-center justify-center shrink-0">
+                    <Shield className="h-5 w-5 text-white" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-white">Cybersecurity Services</div>
+                    <div className="mt-1 text-xs text-white/60 line-clamp-2">Security assessments, VAPT, firewalls, endpoint protection and hardening.</div>
+                  </div>
+                </Link>
                 <div className="col-span-2 mt-2 pt-4 border-t border-white/10">
                   <Link to="/services" onClick={() => setMenu(null)} className="text-xs font-semibold uppercase tracking-wider text-[var(--steel)] hover:text-white transition-colors">
                     View all services →
@@ -167,6 +180,9 @@ export function Header() {
                       <s.icon className="h-4 w-4" /> {s.name}
                     </Link>
                   ))}
+                  <Link to="/cybersecurity-services" onClick={() => setOpen(false)} className="py-2 text-sm text-white/70 hover:text-white flex items-center gap-2">
+                    <Shield className="h-4 w-4" /> Cybersecurity Services
+                  </Link>
                 </div>
               )}
             </div>

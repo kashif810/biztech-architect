@@ -3,7 +3,7 @@ import { Mail, MessageCircle, MapPin, Phone, Send, CheckCircle2, User } from "lu
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
-const reqTypes = ["IT Hardware Supply", "Networking & Infrastructure", "CCTV / Surveillance", "IT Support / AMC", "Corporate Bulk Procurement", "Other"];
+const reqTypes = ["IT Hardware Supply", "Networking & Infrastructure", "CCTV / Surveillance", "Cybersecurity Services", "IT Support / AMC", "Corporate Bulk Procurement", "Other"];
 
 const PHONE = "+923255024236";
 const EMAIL = "sales@evertechcorp.com";

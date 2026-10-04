@@ -1,4 +1,5 @@
-import { Video, Network, Wrench, Building2 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Video, Network, Wrench, Building2, Shield, ArrowUpRight } from "lucide-react";
 
 const groups = [
   {
@@ -20,6 +21,12 @@ const groups = [
     icon: Building2,
     name: "Corporate Supply",
     items: ["Bulk laptop, desktop & server supply", "Government & enterprise procurement", "Custom configuration & asset tagging", "Staged delivery and rollout"],
+  },
+  {
+    icon: Shield,
+    name: "Cybersecurity Services",
+    items: ["Cybersecurity assessments", "Firewall & network security", "Vulnerability assessment & VAPT", "Endpoint security & hardening"],
+    to: "/cybersecurity-services" as const,
   },
 ];
 
@@ -47,6 +54,11 @@ export function Services() {
                   <g.icon className="h-5 w-5" />
                 </div>
                 <h3 className="text-xl font-bold text-[var(--navy-deep)]">{g.name}</h3>
+                {g.to && (
+                  <Link to={g.to} aria-label={`View ${g.name}`} className="ml-auto text-[var(--steel)] hover:text-[var(--navy-deep)] transition-colors">
+                    <ArrowUpRight className="h-5 w-5" />
+                  </Link>
+                )}
               </div>
               <ul className="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-3">
                 {g.items.map((i) => (
