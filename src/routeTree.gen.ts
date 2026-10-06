@@ -10,51 +10,47 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AccountingRouteImport } from './routes/accounting'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CybersecurityServicesRouteImport } from './routes/cybersecurity-services'
+import { Route as GrandDadaMindaRouteImport } from './routes/grand-dada-minda'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SetupAdminRouteImport } from './routes/setup-admin'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as AccountingIndexRouteImport } from './routes/accounting.index'
-import { Route as AccountingBillsRouteImport } from './routes/accounting.bills'
-import { Route as AccountingCustomersRouteImport } from './routes/accounting.customers'
-import { Route as AccountingExpensesRouteImport } from './routes/accounting.expenses'
-import { Route as AccountingGstRouteImport } from './routes/accounting.gst'
-import { Route as AccountingInvoicesRouteImport } from './routes/accounting.invoices'
-import { Route as AccountingLedgersRouteImport } from './routes/accounting.ledgers'
-import { Route as AccountingMonthlyRouteImport } from './routes/accounting.monthly'
-import { Route as AccountingPaymentsRouteImport } from './routes/accounting.payments'
-import { Route as AccountingQuotationsRouteImport } from './routes/accounting.quotations'
-import { Route as AccountingSettingsRouteImport } from './routes/accounting.settings'
-import { Route as AccountingSuppliersRouteImport } from './routes/accounting.suppliers'
-import { Route as AccountingWhtRouteImport } from './routes/accounting.wht'
+import { Route as GrandDadaMindaIndexRouteImport } from './routes/grand-dada-minda.index'
+import { Route as GrandDadaMindaAccountingRouteImport } from './routes/grand-dada-minda.accounting'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsCategoryRouteImport } from './routes/products.$category'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesServiceRouteImport } from './routes/services.$service'
+import { Route as GrandDadaMindaAccountingIndexRouteImport } from './routes/grand-dada-minda.accounting.index'
+import { Route as GrandDadaMindaAccountingBillsRouteImport } from './routes/grand-dada-minda.accounting.bills'
+import { Route as GrandDadaMindaAccountingCustomersRouteImport } from './routes/grand-dada-minda.accounting.customers'
+import { Route as GrandDadaMindaAccountingExpensesRouteImport } from './routes/grand-dada-minda.accounting.expenses'
+import { Route as GrandDadaMindaAccountingGstRouteImport } from './routes/grand-dada-minda.accounting.gst'
+import { Route as GrandDadaMindaAccountingInvoicesRouteImport } from './routes/grand-dada-minda.accounting.invoices'
+import { Route as GrandDadaMindaAccountingLedgersRouteImport } from './routes/grand-dada-minda.accounting.ledgers'
+import { Route as GrandDadaMindaAccountingMonthlyRouteImport } from './routes/grand-dada-minda.accounting.monthly'
+import { Route as GrandDadaMindaAccountingPaymentsRouteImport } from './routes/grand-dada-minda.accounting.payments'
+import { Route as GrandDadaMindaAccountingQuotationsRouteImport } from './routes/grand-dada-minda.accounting.quotations'
+import { Route as GrandDadaMindaAccountingSettingsRouteImport } from './routes/grand-dada-minda.accounting.settings'
+import { Route as GrandDadaMindaAccountingSuppliersRouteImport } from './routes/grand-dada-minda.accounting.suppliers'
+import { Route as GrandDadaMindaAccountingWhtRouteImport } from './routes/grand-dada-minda.accounting.wht'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AccountingRoute = AccountingRouteImport.update({
-  id: '/accounting',
-  path: '/accounting',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CybersecurityServicesRoute = CybersecurityServicesRouteImport.update({
   id: '/cybersecurity-services',
   path: '/cybersecurity-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GrandDadaMindaRoute = GrandDadaMindaRouteImport.update({
+  id: '/grand-dada-minda',
+  path: '/grand-dada-minda',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -87,71 +83,17 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AccountingIndexRoute = AccountingIndexRouteImport.update({
+const GrandDadaMindaIndexRoute = GrandDadaMindaIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AccountingRoute,
+  getParentRoute: () => GrandDadaMindaRoute,
 } as any)
-const AccountingBillsRoute = AccountingBillsRouteImport.update({
-  id: '/bills',
-  path: '/bills',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingCustomersRoute = AccountingCustomersRouteImport.update({
-  id: '/customers',
-  path: '/customers',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingExpensesRoute = AccountingExpensesRouteImport.update({
-  id: '/expenses',
-  path: '/expenses',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingGstRoute = AccountingGstRouteImport.update({
-  id: '/gst',
-  path: '/gst',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingInvoicesRoute = AccountingInvoicesRouteImport.update({
-  id: '/invoices',
-  path: '/invoices',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingLedgersRoute = AccountingLedgersRouteImport.update({
-  id: '/ledgers',
-  path: '/ledgers',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingMonthlyRoute = AccountingMonthlyRouteImport.update({
-  id: '/monthly',
-  path: '/monthly',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingPaymentsRoute = AccountingPaymentsRouteImport.update({
-  id: '/payments',
-  path: '/payments',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingQuotationsRoute = AccountingQuotationsRouteImport.update({
-  id: '/quotations',
-  path: '/quotations',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingSettingsRoute = AccountingSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingSuppliersRoute = AccountingSuppliersRouteImport.update({
-  id: '/suppliers',
-  path: '/suppliers',
-  getParentRoute: () => AccountingRoute,
-} as any)
-const AccountingWhtRoute = AccountingWhtRouteImport.update({
-  id: '/wht',
-  path: '/wht',
-  getParentRoute: () => AccountingRoute,
-} as any)
+const GrandDadaMindaAccountingRoute =
+  GrandDadaMindaAccountingRouteImport.update({
+    id: '/accounting',
+    path: '/accounting',
+    getParentRoute: () => GrandDadaMindaRoute,
+  } as any)
 const ProductsIndexRoute = ProductsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -172,184 +114,265 @@ const ServicesServiceRoute = ServicesServiceRouteImport.update({
   path: '/$service',
   getParentRoute: () => ServicesRoute,
 } as any)
+const GrandDadaMindaAccountingIndexRoute =
+  GrandDadaMindaAccountingIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => GrandDadaMindaAccountingRoute,
+  } as any)
+const GrandDadaMindaAccountingBillsRoute =
+  GrandDadaMindaAccountingBillsRouteImport.update({
+    id: '/bills',
+    path: '/bills',
+    getParentRoute: () => GrandDadaMindaAccountingRoute,
+  } as any)
+const GrandDadaMindaAccountingCustomersRoute =
+  GrandDadaMindaAccountingCustomersRouteImport.update({
+    id: '/customers',
+    path: '/customers',
+    getParentRoute: () => GrandDadaMindaAccountingRoute,
+  } as any)
+const GrandDadaMindaAccountingExpensesRoute =
+  GrandDadaMindaAccountingExpensesRouteImport.update({
+    id: '/expenses',
+    path: '/expenses',
+    getParentRoute: () => GrandDadaMindaAccountingRoute,
+  } as any)
+const GrandDadaMindaAccountingGstRoute =
+  GrandDadaMindaAccountingGstRouteImport.update({
+    id: '/gst',
+    path: '/gst',
+    getParentRoute: () => GrandDadaMindaAccountingRoute,
+  } as any)
+const GrandDadaMindaAccountingInvoicesRoute =
+  GrandDadaMindaAccountingInvoicesRouteImport.update({
+    id: '/invoices',
+    path: '/invoices',
+    getParentRoute: () => GrandDadaMindaAccountingRoute,
+  } as any)
+const GrandDadaMindaAccountingLedgersRoute =
+  GrandDadaMindaAccountingLedgersRouteImport.update({
+    id: '/ledgers',
+    path: '/ledgers',
+    getParentRoute: () => GrandDadaMindaAccountingRoute,
+  } as any)
+const GrandDadaMindaAccountingMonthlyRoute =
+  GrandDadaMindaAccountingMonthlyRouteImport.update({
+    id: '/monthly',
+    path: '/monthly',
+    getParentRoute: () => GrandDadaMindaAccountingRoute,
+  } as any)
+const GrandDadaMindaAccountingPaymentsRoute =
+  GrandDadaMindaAccountingPaymentsRouteImport.update({
+    id: '/payments',
+    path: '/payments',
+    getParentRoute: () => GrandDadaMindaAccountingRoute,
+  } as any)
+const GrandDadaMindaAccountingQuotationsRoute =
+  GrandDadaMindaAccountingQuotationsRouteImport.update({
+    id: '/quotations',
+    path: '/quotations',
+    getParentRoute: () => GrandDadaMindaAccountingRoute,
+  } as any)
+const GrandDadaMindaAccountingSettingsRoute =
+  GrandDadaMindaAccountingSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => GrandDadaMindaAccountingRoute,
+  } as any)
+const GrandDadaMindaAccountingSuppliersRoute =
+  GrandDadaMindaAccountingSuppliersRouteImport.update({
+    id: '/suppliers',
+    path: '/suppliers',
+    getParentRoute: () => GrandDadaMindaAccountingRoute,
+  } as any)
+const GrandDadaMindaAccountingWhtRoute =
+  GrandDadaMindaAccountingWhtRouteImport.update({
+    id: '/wht',
+    path: '/wht',
+    getParentRoute: () => GrandDadaMindaAccountingRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/accounting': typeof AccountingRouteWithChildren
-  '/admin': typeof AdminRoute
   '/cybersecurity-services': typeof CybersecurityServicesRoute
+  '/grand-dada-minda': typeof GrandDadaMindaRouteWithChildren
   '/login': typeof LoginRoute
   '/products': typeof ProductsRouteWithChildren
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRouteWithChildren
   '/setup-admin': typeof SetupAdminRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/accounting/bills': typeof AccountingBillsRoute
-  '/accounting/customers': typeof AccountingCustomersRoute
-  '/accounting/expenses': typeof AccountingExpensesRoute
-  '/accounting/gst': typeof AccountingGstRoute
-  '/accounting/invoices': typeof AccountingInvoicesRoute
-  '/accounting/ledgers': typeof AccountingLedgersRoute
-  '/accounting/monthly': typeof AccountingMonthlyRoute
-  '/accounting/payments': typeof AccountingPaymentsRoute
-  '/accounting/quotations': typeof AccountingQuotationsRoute
-  '/accounting/settings': typeof AccountingSettingsRoute
-  '/accounting/suppliers': typeof AccountingSuppliersRoute
-  '/accounting/wht': typeof AccountingWhtRoute
+  '/grand-dada-minda/accounting': typeof GrandDadaMindaAccountingRouteWithChildren
   '/products/$category': typeof ProductsCategoryRoute
   '/services/$service': typeof ServicesServiceRoute
-  '/accounting/': typeof AccountingIndexRoute
+  '/grand-dada-minda/': typeof GrandDadaMindaIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/grand-dada-minda/accounting/bills': typeof GrandDadaMindaAccountingBillsRoute
+  '/grand-dada-minda/accounting/customers': typeof GrandDadaMindaAccountingCustomersRoute
+  '/grand-dada-minda/accounting/expenses': typeof GrandDadaMindaAccountingExpensesRoute
+  '/grand-dada-minda/accounting/gst': typeof GrandDadaMindaAccountingGstRoute
+  '/grand-dada-minda/accounting/invoices': typeof GrandDadaMindaAccountingInvoicesRoute
+  '/grand-dada-minda/accounting/ledgers': typeof GrandDadaMindaAccountingLedgersRoute
+  '/grand-dada-minda/accounting/monthly': typeof GrandDadaMindaAccountingMonthlyRoute
+  '/grand-dada-minda/accounting/payments': typeof GrandDadaMindaAccountingPaymentsRoute
+  '/grand-dada-minda/accounting/quotations': typeof GrandDadaMindaAccountingQuotationsRoute
+  '/grand-dada-minda/accounting/settings': typeof GrandDadaMindaAccountingSettingsRoute
+  '/grand-dada-minda/accounting/suppliers': typeof GrandDadaMindaAccountingSuppliersRoute
+  '/grand-dada-minda/accounting/wht': typeof GrandDadaMindaAccountingWhtRoute
+  '/grand-dada-minda/accounting/': typeof GrandDadaMindaAccountingIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
   '/cybersecurity-services': typeof CybersecurityServicesRoute
   '/login': typeof LoginRoute
   '/quote': typeof QuoteRoute
   '/setup-admin': typeof SetupAdminRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/accounting/bills': typeof AccountingBillsRoute
-  '/accounting/customers': typeof AccountingCustomersRoute
-  '/accounting/expenses': typeof AccountingExpensesRoute
-  '/accounting/gst': typeof AccountingGstRoute
-  '/accounting/invoices': typeof AccountingInvoicesRoute
-  '/accounting/ledgers': typeof AccountingLedgersRoute
-  '/accounting/monthly': typeof AccountingMonthlyRoute
-  '/accounting/payments': typeof AccountingPaymentsRoute
-  '/accounting/quotations': typeof AccountingQuotationsRoute
-  '/accounting/settings': typeof AccountingSettingsRoute
-  '/accounting/suppliers': typeof AccountingSuppliersRoute
-  '/accounting/wht': typeof AccountingWhtRoute
   '/products/$category': typeof ProductsCategoryRoute
   '/services/$service': typeof ServicesServiceRoute
-  '/accounting': typeof AccountingIndexRoute
+  '/grand-dada-minda': typeof GrandDadaMindaIndexRoute
   '/products': typeof ProductsIndexRoute
   '/services': typeof ServicesIndexRoute
+  '/grand-dada-minda/accounting/bills': typeof GrandDadaMindaAccountingBillsRoute
+  '/grand-dada-minda/accounting/customers': typeof GrandDadaMindaAccountingCustomersRoute
+  '/grand-dada-minda/accounting/expenses': typeof GrandDadaMindaAccountingExpensesRoute
+  '/grand-dada-minda/accounting/gst': typeof GrandDadaMindaAccountingGstRoute
+  '/grand-dada-minda/accounting/invoices': typeof GrandDadaMindaAccountingInvoicesRoute
+  '/grand-dada-minda/accounting/ledgers': typeof GrandDadaMindaAccountingLedgersRoute
+  '/grand-dada-minda/accounting/monthly': typeof GrandDadaMindaAccountingMonthlyRoute
+  '/grand-dada-minda/accounting/payments': typeof GrandDadaMindaAccountingPaymentsRoute
+  '/grand-dada-minda/accounting/quotations': typeof GrandDadaMindaAccountingQuotationsRoute
+  '/grand-dada-minda/accounting/settings': typeof GrandDadaMindaAccountingSettingsRoute
+  '/grand-dada-minda/accounting/suppliers': typeof GrandDadaMindaAccountingSuppliersRoute
+  '/grand-dada-minda/accounting/wht': typeof GrandDadaMindaAccountingWhtRoute
+  '/grand-dada-minda/accounting': typeof GrandDadaMindaAccountingIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/accounting': typeof AccountingRouteWithChildren
-  '/admin': typeof AdminRoute
   '/cybersecurity-services': typeof CybersecurityServicesRoute
+  '/grand-dada-minda': typeof GrandDadaMindaRouteWithChildren
   '/login': typeof LoginRoute
   '/products': typeof ProductsRouteWithChildren
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRouteWithChildren
   '/setup-admin': typeof SetupAdminRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/accounting/bills': typeof AccountingBillsRoute
-  '/accounting/customers': typeof AccountingCustomersRoute
-  '/accounting/expenses': typeof AccountingExpensesRoute
-  '/accounting/gst': typeof AccountingGstRoute
-  '/accounting/invoices': typeof AccountingInvoicesRoute
-  '/accounting/ledgers': typeof AccountingLedgersRoute
-  '/accounting/monthly': typeof AccountingMonthlyRoute
-  '/accounting/payments': typeof AccountingPaymentsRoute
-  '/accounting/quotations': typeof AccountingQuotationsRoute
-  '/accounting/settings': typeof AccountingSettingsRoute
-  '/accounting/suppliers': typeof AccountingSuppliersRoute
-  '/accounting/wht': typeof AccountingWhtRoute
+  '/grand-dada-minda/accounting': typeof GrandDadaMindaAccountingRouteWithChildren
   '/products/$category': typeof ProductsCategoryRoute
   '/services/$service': typeof ServicesServiceRoute
-  '/accounting/': typeof AccountingIndexRoute
+  '/grand-dada-minda/': typeof GrandDadaMindaIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/grand-dada-minda/accounting/bills': typeof GrandDadaMindaAccountingBillsRoute
+  '/grand-dada-minda/accounting/customers': typeof GrandDadaMindaAccountingCustomersRoute
+  '/grand-dada-minda/accounting/expenses': typeof GrandDadaMindaAccountingExpensesRoute
+  '/grand-dada-minda/accounting/gst': typeof GrandDadaMindaAccountingGstRoute
+  '/grand-dada-minda/accounting/invoices': typeof GrandDadaMindaAccountingInvoicesRoute
+  '/grand-dada-minda/accounting/ledgers': typeof GrandDadaMindaAccountingLedgersRoute
+  '/grand-dada-minda/accounting/monthly': typeof GrandDadaMindaAccountingMonthlyRoute
+  '/grand-dada-minda/accounting/payments': typeof GrandDadaMindaAccountingPaymentsRoute
+  '/grand-dada-minda/accounting/quotations': typeof GrandDadaMindaAccountingQuotationsRoute
+  '/grand-dada-minda/accounting/settings': typeof GrandDadaMindaAccountingSettingsRoute
+  '/grand-dada-minda/accounting/suppliers': typeof GrandDadaMindaAccountingSuppliersRoute
+  '/grand-dada-minda/accounting/wht': typeof GrandDadaMindaAccountingWhtRoute
+  '/grand-dada-minda/accounting/': typeof GrandDadaMindaAccountingIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/accounting'
-    | '/admin'
     | '/cybersecurity-services'
+    | '/grand-dada-minda'
     | '/login'
     | '/products'
     | '/quote'
     | '/services'
     | '/setup-admin'
     | '/sitemap.xml'
-    | '/accounting/bills'
-    | '/accounting/customers'
-    | '/accounting/expenses'
-    | '/accounting/gst'
-    | '/accounting/invoices'
-    | '/accounting/ledgers'
-    | '/accounting/monthly'
-    | '/accounting/payments'
-    | '/accounting/quotations'
-    | '/accounting/settings'
-    | '/accounting/suppliers'
-    | '/accounting/wht'
+    | '/grand-dada-minda/accounting'
     | '/products/$category'
     | '/services/$service'
-    | '/accounting/'
+    | '/grand-dada-minda/'
     | '/products/'
     | '/services/'
+    | '/grand-dada-minda/accounting/bills'
+    | '/grand-dada-minda/accounting/customers'
+    | '/grand-dada-minda/accounting/expenses'
+    | '/grand-dada-minda/accounting/gst'
+    | '/grand-dada-minda/accounting/invoices'
+    | '/grand-dada-minda/accounting/ledgers'
+    | '/grand-dada-minda/accounting/monthly'
+    | '/grand-dada-minda/accounting/payments'
+    | '/grand-dada-minda/accounting/quotations'
+    | '/grand-dada-minda/accounting/settings'
+    | '/grand-dada-minda/accounting/suppliers'
+    | '/grand-dada-minda/accounting/wht'
+    | '/grand-dada-minda/accounting/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/admin'
     | '/cybersecurity-services'
     | '/login'
     | '/quote'
     | '/setup-admin'
     | '/sitemap.xml'
-    | '/accounting/bills'
-    | '/accounting/customers'
-    | '/accounting/expenses'
-    | '/accounting/gst'
-    | '/accounting/invoices'
-    | '/accounting/ledgers'
-    | '/accounting/monthly'
-    | '/accounting/payments'
-    | '/accounting/quotations'
-    | '/accounting/settings'
-    | '/accounting/suppliers'
-    | '/accounting/wht'
     | '/products/$category'
     | '/services/$service'
-    | '/accounting'
+    | '/grand-dada-minda'
     | '/products'
     | '/services'
+    | '/grand-dada-minda/accounting/bills'
+    | '/grand-dada-minda/accounting/customers'
+    | '/grand-dada-minda/accounting/expenses'
+    | '/grand-dada-minda/accounting/gst'
+    | '/grand-dada-minda/accounting/invoices'
+    | '/grand-dada-minda/accounting/ledgers'
+    | '/grand-dada-minda/accounting/monthly'
+    | '/grand-dada-minda/accounting/payments'
+    | '/grand-dada-minda/accounting/quotations'
+    | '/grand-dada-minda/accounting/settings'
+    | '/grand-dada-minda/accounting/suppliers'
+    | '/grand-dada-minda/accounting/wht'
+    | '/grand-dada-minda/accounting'
   id:
     | '__root__'
     | '/'
-    | '/accounting'
-    | '/admin'
     | '/cybersecurity-services'
+    | '/grand-dada-minda'
     | '/login'
     | '/products'
     | '/quote'
     | '/services'
     | '/setup-admin'
     | '/sitemap.xml'
-    | '/accounting/bills'
-    | '/accounting/customers'
-    | '/accounting/expenses'
-    | '/accounting/gst'
-    | '/accounting/invoices'
-    | '/accounting/ledgers'
-    | '/accounting/monthly'
-    | '/accounting/payments'
-    | '/accounting/quotations'
-    | '/accounting/settings'
-    | '/accounting/suppliers'
-    | '/accounting/wht'
+    | '/grand-dada-minda/accounting'
     | '/products/$category'
     | '/services/$service'
-    | '/accounting/'
+    | '/grand-dada-minda/'
     | '/products/'
     | '/services/'
+    | '/grand-dada-minda/accounting/bills'
+    | '/grand-dada-minda/accounting/customers'
+    | '/grand-dada-minda/accounting/expenses'
+    | '/grand-dada-minda/accounting/gst'
+    | '/grand-dada-minda/accounting/invoices'
+    | '/grand-dada-minda/accounting/ledgers'
+    | '/grand-dada-minda/accounting/monthly'
+    | '/grand-dada-minda/accounting/payments'
+    | '/grand-dada-minda/accounting/quotations'
+    | '/grand-dada-minda/accounting/settings'
+    | '/grand-dada-minda/accounting/suppliers'
+    | '/grand-dada-minda/accounting/wht'
+    | '/grand-dada-minda/accounting/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AccountingRoute: typeof AccountingRouteWithChildren
-  AdminRoute: typeof AdminRoute
   CybersecurityServicesRoute: typeof CybersecurityServicesRoute
+  GrandDadaMindaRoute: typeof GrandDadaMindaRouteWithChildren
   LoginRoute: typeof LoginRoute
   ProductsRoute: typeof ProductsRouteWithChildren
   QuoteRoute: typeof QuoteRoute
@@ -367,25 +390,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/accounting': {
-      id: '/accounting'
-      path: '/accounting'
-      fullPath: '/accounting'
-      preLoaderRoute: typeof AccountingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/cybersecurity-services': {
       id: '/cybersecurity-services'
       path: '/cybersecurity-services'
       fullPath: '/cybersecurity-services'
       preLoaderRoute: typeof CybersecurityServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grand-dada-minda': {
+      id: '/grand-dada-minda'
+      path: '/grand-dada-minda'
+      fullPath: '/grand-dada-minda'
+      preLoaderRoute: typeof GrandDadaMindaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -430,96 +446,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/accounting/': {
-      id: '/accounting/'
+    '/grand-dada-minda/': {
+      id: '/grand-dada-minda/'
       path: '/'
-      fullPath: '/accounting/'
-      preLoaderRoute: typeof AccountingIndexRouteImport
-      parentRoute: typeof AccountingRoute
+      fullPath: '/grand-dada-minda/'
+      preLoaderRoute: typeof GrandDadaMindaIndexRouteImport
+      parentRoute: typeof GrandDadaMindaRoute
     }
-    '/accounting/bills': {
-      id: '/accounting/bills'
-      path: '/bills'
-      fullPath: '/accounting/bills'
-      preLoaderRoute: typeof AccountingBillsRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/customers': {
-      id: '/accounting/customers'
-      path: '/customers'
-      fullPath: '/accounting/customers'
-      preLoaderRoute: typeof AccountingCustomersRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/expenses': {
-      id: '/accounting/expenses'
-      path: '/expenses'
-      fullPath: '/accounting/expenses'
-      preLoaderRoute: typeof AccountingExpensesRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/gst': {
-      id: '/accounting/gst'
-      path: '/gst'
-      fullPath: '/accounting/gst'
-      preLoaderRoute: typeof AccountingGstRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/invoices': {
-      id: '/accounting/invoices'
-      path: '/invoices'
-      fullPath: '/accounting/invoices'
-      preLoaderRoute: typeof AccountingInvoicesRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/ledgers': {
-      id: '/accounting/ledgers'
-      path: '/ledgers'
-      fullPath: '/accounting/ledgers'
-      preLoaderRoute: typeof AccountingLedgersRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/monthly': {
-      id: '/accounting/monthly'
-      path: '/monthly'
-      fullPath: '/accounting/monthly'
-      preLoaderRoute: typeof AccountingMonthlyRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/payments': {
-      id: '/accounting/payments'
-      path: '/payments'
-      fullPath: '/accounting/payments'
-      preLoaderRoute: typeof AccountingPaymentsRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/quotations': {
-      id: '/accounting/quotations'
-      path: '/quotations'
-      fullPath: '/accounting/quotations'
-      preLoaderRoute: typeof AccountingQuotationsRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/settings': {
-      id: '/accounting/settings'
-      path: '/settings'
-      fullPath: '/accounting/settings'
-      preLoaderRoute: typeof AccountingSettingsRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/suppliers': {
-      id: '/accounting/suppliers'
-      path: '/suppliers'
-      fullPath: '/accounting/suppliers'
-      preLoaderRoute: typeof AccountingSuppliersRouteImport
-      parentRoute: typeof AccountingRoute
-    }
-    '/accounting/wht': {
-      id: '/accounting/wht'
-      path: '/wht'
-      fullPath: '/accounting/wht'
-      preLoaderRoute: typeof AccountingWhtRouteImport
-      parentRoute: typeof AccountingRoute
+    '/grand-dada-minda/accounting': {
+      id: '/grand-dada-minda/accounting'
+      path: '/accounting'
+      fullPath: '/grand-dada-minda/accounting'
+      preLoaderRoute: typeof GrandDadaMindaAccountingRouteImport
+      parentRoute: typeof GrandDadaMindaRoute
     }
     '/products/': {
       id: '/products/'
@@ -549,43 +488,157 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesServiceRouteImport
       parentRoute: typeof ServicesRoute
     }
+    '/grand-dada-minda/accounting/': {
+      id: '/grand-dada-minda/accounting/'
+      path: '/'
+      fullPath: '/grand-dada-minda/accounting/'
+      preLoaderRoute: typeof GrandDadaMindaAccountingIndexRouteImport
+      parentRoute: typeof GrandDadaMindaAccountingRoute
+    }
+    '/grand-dada-minda/accounting/bills': {
+      id: '/grand-dada-minda/accounting/bills'
+      path: '/bills'
+      fullPath: '/grand-dada-minda/accounting/bills'
+      preLoaderRoute: typeof GrandDadaMindaAccountingBillsRouteImport
+      parentRoute: typeof GrandDadaMindaAccountingRoute
+    }
+    '/grand-dada-minda/accounting/customers': {
+      id: '/grand-dada-minda/accounting/customers'
+      path: '/customers'
+      fullPath: '/grand-dada-minda/accounting/customers'
+      preLoaderRoute: typeof GrandDadaMindaAccountingCustomersRouteImport
+      parentRoute: typeof GrandDadaMindaAccountingRoute
+    }
+    '/grand-dada-minda/accounting/expenses': {
+      id: '/grand-dada-minda/accounting/expenses'
+      path: '/expenses'
+      fullPath: '/grand-dada-minda/accounting/expenses'
+      preLoaderRoute: typeof GrandDadaMindaAccountingExpensesRouteImport
+      parentRoute: typeof GrandDadaMindaAccountingRoute
+    }
+    '/grand-dada-minda/accounting/gst': {
+      id: '/grand-dada-minda/accounting/gst'
+      path: '/gst'
+      fullPath: '/grand-dada-minda/accounting/gst'
+      preLoaderRoute: typeof GrandDadaMindaAccountingGstRouteImport
+      parentRoute: typeof GrandDadaMindaAccountingRoute
+    }
+    '/grand-dada-minda/accounting/invoices': {
+      id: '/grand-dada-minda/accounting/invoices'
+      path: '/invoices'
+      fullPath: '/grand-dada-minda/accounting/invoices'
+      preLoaderRoute: typeof GrandDadaMindaAccountingInvoicesRouteImport
+      parentRoute: typeof GrandDadaMindaAccountingRoute
+    }
+    '/grand-dada-minda/accounting/ledgers': {
+      id: '/grand-dada-minda/accounting/ledgers'
+      path: '/ledgers'
+      fullPath: '/grand-dada-minda/accounting/ledgers'
+      preLoaderRoute: typeof GrandDadaMindaAccountingLedgersRouteImport
+      parentRoute: typeof GrandDadaMindaAccountingRoute
+    }
+    '/grand-dada-minda/accounting/monthly': {
+      id: '/grand-dada-minda/accounting/monthly'
+      path: '/monthly'
+      fullPath: '/grand-dada-minda/accounting/monthly'
+      preLoaderRoute: typeof GrandDadaMindaAccountingMonthlyRouteImport
+      parentRoute: typeof GrandDadaMindaAccountingRoute
+    }
+    '/grand-dada-minda/accounting/payments': {
+      id: '/grand-dada-minda/accounting/payments'
+      path: '/payments'
+      fullPath: '/grand-dada-minda/accounting/payments'
+      preLoaderRoute: typeof GrandDadaMindaAccountingPaymentsRouteImport
+      parentRoute: typeof GrandDadaMindaAccountingRoute
+    }
+    '/grand-dada-minda/accounting/quotations': {
+      id: '/grand-dada-minda/accounting/quotations'
+      path: '/quotations'
+      fullPath: '/grand-dada-minda/accounting/quotations'
+      preLoaderRoute: typeof GrandDadaMindaAccountingQuotationsRouteImport
+      parentRoute: typeof GrandDadaMindaAccountingRoute
+    }
+    '/grand-dada-minda/accounting/settings': {
+      id: '/grand-dada-minda/accounting/settings'
+      path: '/settings'
+      fullPath: '/grand-dada-minda/accounting/settings'
+      preLoaderRoute: typeof GrandDadaMindaAccountingSettingsRouteImport
+      parentRoute: typeof GrandDadaMindaAccountingRoute
+    }
+    '/grand-dada-minda/accounting/suppliers': {
+      id: '/grand-dada-minda/accounting/suppliers'
+      path: '/suppliers'
+      fullPath: '/grand-dada-minda/accounting/suppliers'
+      preLoaderRoute: typeof GrandDadaMindaAccountingSuppliersRouteImport
+      parentRoute: typeof GrandDadaMindaAccountingRoute
+    }
+    '/grand-dada-minda/accounting/wht': {
+      id: '/grand-dada-minda/accounting/wht'
+      path: '/wht'
+      fullPath: '/grand-dada-minda/accounting/wht'
+      preLoaderRoute: typeof GrandDadaMindaAccountingWhtRouteImport
+      parentRoute: typeof GrandDadaMindaAccountingRoute
+    }
   }
 }
 
-interface AccountingRouteChildren {
-  AccountingBillsRoute: typeof AccountingBillsRoute
-  AccountingCustomersRoute: typeof AccountingCustomersRoute
-  AccountingExpensesRoute: typeof AccountingExpensesRoute
-  AccountingGstRoute: typeof AccountingGstRoute
-  AccountingInvoicesRoute: typeof AccountingInvoicesRoute
-  AccountingLedgersRoute: typeof AccountingLedgersRoute
-  AccountingMonthlyRoute: typeof AccountingMonthlyRoute
-  AccountingPaymentsRoute: typeof AccountingPaymentsRoute
-  AccountingQuotationsRoute: typeof AccountingQuotationsRoute
-  AccountingSettingsRoute: typeof AccountingSettingsRoute
-  AccountingSuppliersRoute: typeof AccountingSuppliersRoute
-  AccountingWhtRoute: typeof AccountingWhtRoute
-  AccountingIndexRoute: typeof AccountingIndexRoute
+interface GrandDadaMindaAccountingRouteChildren {
+  GrandDadaMindaAccountingBillsRoute: typeof GrandDadaMindaAccountingBillsRoute
+  GrandDadaMindaAccountingCustomersRoute: typeof GrandDadaMindaAccountingCustomersRoute
+  GrandDadaMindaAccountingExpensesRoute: typeof GrandDadaMindaAccountingExpensesRoute
+  GrandDadaMindaAccountingGstRoute: typeof GrandDadaMindaAccountingGstRoute
+  GrandDadaMindaAccountingInvoicesRoute: typeof GrandDadaMindaAccountingInvoicesRoute
+  GrandDadaMindaAccountingLedgersRoute: typeof GrandDadaMindaAccountingLedgersRoute
+  GrandDadaMindaAccountingMonthlyRoute: typeof GrandDadaMindaAccountingMonthlyRoute
+  GrandDadaMindaAccountingPaymentsRoute: typeof GrandDadaMindaAccountingPaymentsRoute
+  GrandDadaMindaAccountingQuotationsRoute: typeof GrandDadaMindaAccountingQuotationsRoute
+  GrandDadaMindaAccountingSettingsRoute: typeof GrandDadaMindaAccountingSettingsRoute
+  GrandDadaMindaAccountingSuppliersRoute: typeof GrandDadaMindaAccountingSuppliersRoute
+  GrandDadaMindaAccountingWhtRoute: typeof GrandDadaMindaAccountingWhtRoute
+  GrandDadaMindaAccountingIndexRoute: typeof GrandDadaMindaAccountingIndexRoute
 }
 
-const AccountingRouteChildren: AccountingRouteChildren = {
-  AccountingBillsRoute: AccountingBillsRoute,
-  AccountingCustomersRoute: AccountingCustomersRoute,
-  AccountingExpensesRoute: AccountingExpensesRoute,
-  AccountingGstRoute: AccountingGstRoute,
-  AccountingInvoicesRoute: AccountingInvoicesRoute,
-  AccountingLedgersRoute: AccountingLedgersRoute,
-  AccountingMonthlyRoute: AccountingMonthlyRoute,
-  AccountingPaymentsRoute: AccountingPaymentsRoute,
-  AccountingQuotationsRoute: AccountingQuotationsRoute,
-  AccountingSettingsRoute: AccountingSettingsRoute,
-  AccountingSuppliersRoute: AccountingSuppliersRoute,
-  AccountingWhtRoute: AccountingWhtRoute,
-  AccountingIndexRoute: AccountingIndexRoute,
+const GrandDadaMindaAccountingRouteChildren: GrandDadaMindaAccountingRouteChildren =
+  {
+    GrandDadaMindaAccountingBillsRoute: GrandDadaMindaAccountingBillsRoute,
+    GrandDadaMindaAccountingCustomersRoute:
+      GrandDadaMindaAccountingCustomersRoute,
+    GrandDadaMindaAccountingExpensesRoute:
+      GrandDadaMindaAccountingExpensesRoute,
+    GrandDadaMindaAccountingGstRoute: GrandDadaMindaAccountingGstRoute,
+    GrandDadaMindaAccountingInvoicesRoute:
+      GrandDadaMindaAccountingInvoicesRoute,
+    GrandDadaMindaAccountingLedgersRoute: GrandDadaMindaAccountingLedgersRoute,
+    GrandDadaMindaAccountingMonthlyRoute: GrandDadaMindaAccountingMonthlyRoute,
+    GrandDadaMindaAccountingPaymentsRoute:
+      GrandDadaMindaAccountingPaymentsRoute,
+    GrandDadaMindaAccountingQuotationsRoute:
+      GrandDadaMindaAccountingQuotationsRoute,
+    GrandDadaMindaAccountingSettingsRoute:
+      GrandDadaMindaAccountingSettingsRoute,
+    GrandDadaMindaAccountingSuppliersRoute:
+      GrandDadaMindaAccountingSuppliersRoute,
+    GrandDadaMindaAccountingWhtRoute: GrandDadaMindaAccountingWhtRoute,
+    GrandDadaMindaAccountingIndexRoute: GrandDadaMindaAccountingIndexRoute,
+  }
+
+const GrandDadaMindaAccountingRouteWithChildren =
+  GrandDadaMindaAccountingRoute._addFileChildren(
+    GrandDadaMindaAccountingRouteChildren,
+  )
+
+interface GrandDadaMindaRouteChildren {
+  GrandDadaMindaAccountingRoute: typeof GrandDadaMindaAccountingRouteWithChildren
+  GrandDadaMindaIndexRoute: typeof GrandDadaMindaIndexRoute
 }
 
-const AccountingRouteWithChildren = AccountingRoute._addFileChildren(
-  AccountingRouteChildren,
+const GrandDadaMindaRouteChildren: GrandDadaMindaRouteChildren = {
+  GrandDadaMindaAccountingRoute: GrandDadaMindaAccountingRouteWithChildren,
+  GrandDadaMindaIndexRoute: GrandDadaMindaIndexRoute,
+}
+
+const GrandDadaMindaRouteWithChildren = GrandDadaMindaRoute._addFileChildren(
+  GrandDadaMindaRouteChildren,
 )
 
 interface ProductsRouteChildren {
@@ -618,9 +671,8 @@ const ServicesRouteWithChildren = ServicesRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AccountingRoute: AccountingRouteWithChildren,
-  AdminRoute: AdminRoute,
   CybersecurityServicesRoute: CybersecurityServicesRoute,
+  GrandDadaMindaRoute: GrandDadaMindaRouteWithChildren,
   LoginRoute: LoginRoute,
   ProductsRoute: ProductsRouteWithChildren,
   QuoteRoute: QuoteRoute,

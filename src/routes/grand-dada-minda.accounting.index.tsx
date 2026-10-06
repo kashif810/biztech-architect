@@ -70,7 +70,7 @@ function DashboardPage() {
 
 
   return (
-    <div className="p-8 max-w-7xl">
+    <div className="w-full max-w-7xl p-5 lg:p-8">
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-2xl font-bold">Dashboard</h1>
@@ -86,7 +86,7 @@ function DashboardPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
         <Stat icon={<TrendingUp className="h-4 w-4" />} label="Invoiced (all)" value={fmtMoney(stats.invoicesTotal)} tone="blue" />
         <Stat icon={<Wallet className="h-4 w-4" />} label="Cash Collected" value={fmtMoney(stats.invoicesPaid)} tone="green" />
         <Stat icon={<FileText className="h-4 w-4" />} label="Outstanding" value={fmtMoney(stats.invoicesBalance)} tone="amber" />
@@ -98,7 +98,7 @@ function DashboardPage() {
           <h3 className="font-semibold">Profit &amp; Loss (all time)</h3>
           <Link to="/grand-dada-minda/accounting/ledgers" className="text-xs text-blue-600 hover:underline">Ledgers →</Link>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
           <PL label="Sales (excl. tax)" value={fmtMoney(stats.revenue)} />
           <PL label="Purchase cost (excl. tax)" value={fmtMoney(stats.expense)} />
           <PL label="Gross Profit" value={fmtMoney(stats.profit)} tone={stats.profit >= 0 ? "green" : "red"} />
@@ -108,27 +108,27 @@ function DashboardPage() {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-6 mb-8">
-        <div className="rounded-lg border border-slate-200 bg-white p-5">
-          <div className="flex items-center justify-between mb-4">
+      <div className="grid xl:grid-cols-2 gap-6 mb-8">
+        <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h3 className="font-semibold">Withholding Tax (WHT)</h3>
             <Link to="/grand-dada-minda/accounting/wht" className="text-xs text-blue-600 hover:underline">WHT report →</Link>
           </div>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <PL label="This month" value={fmtMoney(stats.whtMonth)} />
             <PL label="This year" value={fmtMoney(stats.whtYear)} />
             <PL label="All time" value={fmtMoney(stats.whtTotal)} />
           </div>
         </div>
-        <div className="rounded-lg border border-slate-200 bg-white p-5">
-          <div className="flex items-center justify-between mb-4">
+        <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h3 className="font-semibold">Sales Tax (GST / PRA)</h3>
             <div className="flex gap-4">
               <Link to="/grand-dada-minda/accounting/gst" className="text-xs text-blue-600 hover:underline">GST report →</Link>
               <Link to="/grand-dada-minda/accounting/monthly" className="text-xs text-blue-600 hover:underline">Monthly →</Link>
             </div>
           </div>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <PL label="Output tax (this month)" value={fmtMoney(stats.gstMonth)} />
             <PL label="Output tax (this year)" value={fmtMoney(stats.gstYear)} />
             <PL label="Net payable (all time)" value={fmtMoney(stats.gstOutput - stats.gstInput)} tone={stats.gstOutput - stats.gstInput >= 0 ? "red" : "green"} />
@@ -137,7 +137,7 @@ function DashboardPage() {
       </div>
 
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
         <MiniStat label="Invoices" value={stats.invoiceCount} to="/grand-dada-minda/accounting/invoices" />
         <MiniStat label="Quotations" value={stats.quoteCount} to="/grand-dada-minda/accounting/quotations" />
         <MiniStat label="Customers" value={stats.customerCount} to="/grand-dada-minda/accounting/customers" />
@@ -165,12 +165,12 @@ function DashboardPage() {
 function Stat({ icon, label, value, tone }: { icon: React.ReactNode; label: string; value: string; tone: "blue" | "green" | "amber" | "red" }) {
   const tones = { blue: "bg-blue-50 text-blue-700", green: "bg-emerald-50 text-emerald-700", amber: "bg-amber-50 text-amber-700", red: "bg-rose-50 text-rose-700" };
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-5">
+    <div className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white p-5">
       <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">{label}</span>
         <span className={`h-8 w-8 rounded flex items-center justify-center ${tones[tone]}`}>{icon}</span>
       </div>
-      <div className="mt-3 text-2xl font-bold">{value}</div>
+      <div className="mt-3 break-words text-xl font-bold tabular-nums xl:text-2xl">{value}</div>
     </div>
   );
 }
@@ -178,9 +178,9 @@ function Stat({ icon, label, value, tone }: { icon: React.ReactNode; label: stri
 function PL({ label, value, tone }: { label: string; value: string; tone?: "green" | "red" }) {
   const color = tone === "green" ? "text-emerald-700" : tone === "red" ? "text-rose-700" : "text-slate-900";
   return (
-    <div className="rounded-md bg-slate-50 border border-slate-200 p-4">
+    <div className="min-w-0 overflow-hidden rounded-md bg-slate-50 border border-slate-200 p-4">
       <div className="text-xs text-slate-500">{label}</div>
-      <div className={`text-xl font-bold mt-1 ${color}`}>{value}</div>
+      <div className={`mt-1 break-words text-lg font-bold tabular-nums xl:text-xl ${color}`}>{value}</div>
     </div>
   );
 }
@@ -208,13 +208,13 @@ function Panel({ title, href, children }: { title: string; href: string; childre
 
 function Row({ left, sub, right, tag }: { left: string; sub: string; right: string; tag?: string }) {
   return (
-    <div className="p-4 flex items-center justify-between">
-      <div>
+    <div className="p-4 flex items-center justify-between gap-4">
+      <div className="min-w-0">
         <div className="text-sm font-semibold">{left}</div>
-        <div className="text-xs text-slate-500">{sub}</div>
+        <div className="truncate text-xs text-slate-500">{sub}</div>
       </div>
-      <div className="text-right">
-        <div className="text-sm font-semibold">{right}</div>
+      <div className="shrink-0 text-right">
+        <div className="text-sm font-semibold tabular-nums">{right}</div>
         {tag && <div className="text-[10px] uppercase tracking-wider text-slate-500 mt-0.5">{tag}</div>}
       </div>
     </div>

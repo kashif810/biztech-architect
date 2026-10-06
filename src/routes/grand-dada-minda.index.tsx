@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { requireSession, LogoutButton } from "@/lib/auth";
 
-export const Route = createFileRoute("/grand-dada-minda")({
+export const Route = createFileRoute("/grand-dada-minda/")({
   ssr: false,
   beforeLoad: requireSession,
   head: () => ({ meta: [{ title: "Admin — Evertech" }, { name: "robots", content: "noindex" }] }),

@@ -407,6 +407,8 @@ export function PrintModal({ doc, kind, onClose, onEdit, proforma = false }: { d
       el.style.transform = prevTransform;
     }
     const pdf = new jsPDF({ unit: "pt", format: "a4", compress: true });
+    // Ask compatible viewers (including mobile share previews) to show the whole A4 page on open.
+    pdf.setDisplayMode("fullpage", "single", "UseNone");
     const pw = pdf.internal.pageSize.getWidth();
     const ph = pdf.internal.pageSize.getHeight();
     // Page height expressed in the same CSS pixels as the on-screen A4 sheet
