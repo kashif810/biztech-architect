@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { fmtDate, fmtMoney } from "@/lib/accounting";
 import { ChevronLeft, ChevronDown, ChevronRight } from "lucide-react";
 
-export const Route = createFileRoute("/accounting/ledgers")({ component: LedgersPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/ledgers")({ component: LedgersPage });
 
 type Entry = { date: string; ref: string; type: string; debit: number; credit: number };
 

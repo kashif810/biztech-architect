@@ -2,7 +2,7 @@ import { createFileRoute, Outlet, Link, useRouterState } from "@tanstack/react-r
 import { LayoutGrid, Users, Truck, FileText, Receipt, Wallet, Settings, ClipboardList, BookOpen, CreditCard, ArrowLeft, Percent, CalendarDays } from "lucide-react";
 import { requireSession, LogoutButton } from "@/lib/auth";
 
-export const Route = createFileRoute("/accounting")({
+export const Route = createFileRoute("/grand-dada-minda/accounting")({
   ssr: false,
   beforeLoad: requireSession,
   head: () => ({ meta: [{ title: "Accounting — Evertech" }, { name: "robots", content: "noindex" }] }),
@@ -10,21 +10,21 @@ export const Route = createFileRoute("/accounting")({
 });
 
 const NAV = [
-  { to: "/accounting", label: "Dashboard", icon: LayoutGrid, exact: true },
-  { to: "/accounting/customers", label: "Customers", icon: Users },
-  { to: "/accounting/suppliers", label: "Suppliers", icon: Truck },
-  { to: "/accounting/quotations", label: "Quotations", icon: ClipboardList },
-  { to: "/accounting/invoices", label: "Invoices", icon: FileText },
-  { to: "/accounting/payments", label: "Payments Received", icon: Wallet },
-  { to: "/accounting/wht", label: "Withholding Tax", icon: Percent },
-  { to: "/accounting/gst", label: "Sales Tax (GST)", icon: Receipt },
-  { to: "/accounting/monthly", label: "Monthly Overview", icon: CalendarDays },
+  { to: "/grand-dada-minda/accounting", label: "Dashboard", icon: LayoutGrid, exact: true },
+  { to: "/grand-dada-minda/accounting/customers", label: "Customers", icon: Users },
+  { to: "/grand-dada-minda/accounting/suppliers", label: "Suppliers", icon: Truck },
+  { to: "/grand-dada-minda/accounting/quotations", label: "Quotations", icon: ClipboardList },
+  { to: "/grand-dada-minda/accounting/invoices", label: "Invoices", icon: FileText },
+  { to: "/grand-dada-minda/accounting/payments", label: "Payments Received", icon: Wallet },
+  { to: "/grand-dada-minda/accounting/wht", label: "Withholding Tax", icon: Percent },
+  { to: "/grand-dada-minda/accounting/gst", label: "Sales Tax (GST)", icon: Receipt },
+  { to: "/grand-dada-minda/accounting/monthly", label: "Monthly Overview", icon: CalendarDays },
 
 
-  { to: "/accounting/bills", label: "Supplier Bills", icon: Receipt },
-  { to: "/accounting/expenses", label: "Expenses", icon: CreditCard },
-  { to: "/accounting/ledgers", label: "Ledgers", icon: BookOpen },
-  { to: "/accounting/settings", label: "Settings", icon: Settings },
+  { to: "/grand-dada-minda/accounting/bills", label: "Supplier Bills", icon: Receipt },
+  { to: "/grand-dada-minda/accounting/expenses", label: "Expenses", icon: CreditCard },
+  { to: "/grand-dada-minda/accounting/ledgers", label: "Ledgers", icon: BookOpen },
+  { to: "/grand-dada-minda/accounting/settings", label: "Settings", icon: Settings },
 ];
 
 function AccountingLayout() {
@@ -54,7 +54,7 @@ function AccountingLayout() {
           })}
         </nav>
         <div className="p-3 border-t border-slate-200">
-          <Link to="/admin" className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">
+          <Link to="/grand-dada-minda" className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">
             <ArrowLeft className="h-4 w-4" />
             Back to Admin
           </Link>
@@ -63,7 +63,7 @@ function AccountingLayout() {
           <LogoutButton />
         </div>
       </aside>
-      <main className="flex-1 min-w-0">
+      <main className="flex-1 min-w-0 overflow-x-hidden">
         <Outlet />
       </main>
     </div>

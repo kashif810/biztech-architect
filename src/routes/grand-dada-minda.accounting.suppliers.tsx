@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Plus, Pencil, Trash2, Search } from "lucide-react";
-import { Fld, Modal } from "./accounting.customers";
+import { Fld, Modal } from "./grand-dada-minda.accounting.customers";
 
-export const Route = createFileRoute("/accounting/suppliers")({ component: SuppliersPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/suppliers")({ component: SuppliersPage });
 
 type S = { id: string; name: string; company: string; address: string; city: string; country: string; ntn: string; strn: string; email: string; phone: string; default_credit_days: number; bank_details: string; notes: string };
 

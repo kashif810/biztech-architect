@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { fmtDate, fmtMoney } from "@/lib/accounting";
 import { Download, Percent } from "lucide-react";
 
-export const Route = createFileRoute("/accounting/wht")({ component: WhtPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/wht")({ component: WhtPage });
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -177,12 +177,12 @@ function WhtPage() {
 
 function Card({ label, value, tone }: { label: string; value: string; tone?: boolean }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-5">
+    <div className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white p-5">
       <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">{label}</span>
         <span className={`h-8 w-8 rounded flex items-center justify-center ${tone ? "bg-amber-50 text-amber-700" : "bg-blue-50 text-blue-700"}`}><Percent className="h-4 w-4" /></span>
       </div>
-      <div className="mt-3 text-2xl font-bold">{value}</div>
+      <div className="mt-3 whitespace-nowrap text-lg font-bold tabular-nums xl:text-xl">{value}</div>
     </div>
   );
 }

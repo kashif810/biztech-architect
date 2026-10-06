@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Fld } from "./accounting.customers";
+import { Fld } from "./grand-dada-minda.accounting.customers";
 
-export const Route = createFileRoute("/accounting/settings")({ component: SettingsPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/settings")({ component: SettingsPage });
 
 function SettingsPage() {
   const [s, setS] = useState<any>(null);

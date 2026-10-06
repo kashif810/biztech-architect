@@ -4,9 +4,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import { fmtDate, fmtMoney } from "@/lib/accounting";
-import { Fld, Modal } from "./accounting.customers";
+import { Fld, Modal } from "./grand-dada-minda.accounting.customers";
 
-export const Route = createFileRoute("/accounting/expenses")({ component: ExpensesPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/expenses")({ component: ExpensesPage });
 
 type E = { id: string; date: string; category: string; vendor: string; description: string; amount: number; tax_amount: number; method: string; reference_no: string; notes: string };
 

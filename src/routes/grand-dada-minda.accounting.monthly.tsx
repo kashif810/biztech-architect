@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { fmtDate, fmtMoney } from "@/lib/accounting";
 import { CalendarDays } from "lucide-react";
 
-export const Route = createFileRoute("/accounting/monthly")({ component: MonthlyPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/monthly")({ component: MonthlyPage });
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const ym = (d: string) => (d || "").slice(0, 7);
@@ -294,12 +294,12 @@ function Line({ k, v, bold }: { k: string; v: string; bold?: boolean }) {
 function Card({ label, value, tone }: { label: string; value: string; tone?: "green" | "red" | "amber" }) {
   const tones = { green: "bg-emerald-50 text-emerald-700", red: "bg-rose-50 text-rose-700", amber: "bg-amber-50 text-amber-700" };
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-5">
+    <div className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white p-5">
       <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">{label}</span>
         <span className={`h-8 w-8 rounded flex items-center justify-center ${tone ? tones[tone] : "bg-blue-50 text-blue-700"}`}><CalendarDays className="h-4 w-4" /></span>
       </div>
-      <div className="mt-3 text-2xl font-bold">{value}</div>
+      <div className="mt-3 whitespace-nowrap text-lg font-bold tabular-nums xl:text-xl">{value}</div>
     </div>
   );
 }

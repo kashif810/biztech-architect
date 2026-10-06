@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { requireSession, LogoutButton } from "@/lib/auth";
 
-export const Route = createFileRoute("/admin")({
+export const Route = createFileRoute("/grand-dada-minda/")({
   ssr: false,
   beforeLoad: requireSession,
   head: () => ({ meta: [{ title: "Admin — Evertech" }, { name: "robots", content: "noindex" }] }),
@@ -37,7 +37,7 @@ function AdminPage() {
           </div>
           <div className="flex items-center gap-4">
             <Link
-              to="/accounting"
+              to="/grand-dada-minda/accounting"
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-white/10 text-xs font-semibold text-white/80 hover:text-white hover:bg-white/5"
             >
               <Building2 className="h-4 w-4" />

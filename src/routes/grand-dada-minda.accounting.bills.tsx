@@ -3,10 +3,10 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Plus, Trash2, Wallet } from "lucide-react";
-import { Fld, Modal } from "./accounting.customers";
+import { Fld, Modal } from "./grand-dada-minda.accounting.customers";
 import { addDays, fmtDate, fmtMoney } from "@/lib/accounting";
 
-export const Route = createFileRoute("/accounting/bills")({ component: BillsPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/bills")({ component: BillsPage });
 
 type Bill = { id: string; number: string; supplier_id: string | null; supplier_snapshot: any; related_invoice_id: string | null; date: string; credit_days: number; due_date: string | null; status: string; subtotal: number; tax_rate: number; tax_amount: number; total: number; paid_amount: number; balance: number; notes: string; items: any[] };
 

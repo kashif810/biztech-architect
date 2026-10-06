@@ -3,11 +3,11 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Plus, Trash2, Eye, Wallet, Pencil } from "lucide-react";
-import { Fld, Modal } from "./accounting.customers";
-import { ItemForm, PrintModal } from "./accounting.quotations";
+import { Fld, Modal } from "./grand-dada-minda.accounting.customers";
+import { ItemForm, PrintModal } from "./grand-dada-minda.accounting.quotations";
 import { computeTotals, emptyCustomer, fmtDate, fmtMoney, nextDocNumber, addDays, itemTaxRate, itemTax, type Item, type CustomerSnapshot } from "@/lib/accounting";
 
-export const Route = createFileRoute("/accounting/invoices")({ component: InvoicesPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/invoices")({ component: InvoicesPage });
 
 type Inv = { id: string; number: string; currency?: string; date: string; due_date: string | null; po_number: string; status: string; subtotal: number; tax_rate: number; tax_amount: number; total: number; paid_amount: number; balance: number; wht_rate?: number; wht_amount?: number; notes: string; terms: string; customer_id: string | null; customer_snapshot: CustomerSnapshot; quotation_id: string | null };
 
