@@ -182,7 +182,7 @@ function Card({ label, value, tone }: { label: string; value: string; tone?: boo
         <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">{label}</span>
         <span className={`h-8 w-8 rounded flex items-center justify-center ${tone ? "bg-amber-50 text-amber-700" : "bg-blue-50 text-blue-700"}`}><Percent className="h-4 w-4" /></span>
       </div>
-      <div className="mt-3 break-words text-xl font-bold tabular-nums xl:text-2xl">{value}</div>
+      <div className="mt-3 whitespace-nowrap text-lg font-bold tabular-nums xl:text-xl">{value}</div>
     </div>
   );
 }

@@ -5,6 +5,17 @@ import { fmtMoney } from "@/lib/accounting";
 import { FileText, ClipboardList, Wallet, Receipt, TrendingUp, Users } from "lucide-react";
 
 export const Route = createFileRoute("/grand-dada-minda/accounting/")({
+  head: () => ({
+    meta: [
+      { title: "Accounting Dashboard — Evertech" },
+      { name: "description", content: "Private Evertech accounting dashboard for invoices, payments, tax, and profit reporting." },
+      { property: "og:title", content: "Accounting Dashboard — Evertech" },
+      { property: "og:description", content: "Private Evertech accounting dashboard." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   component: DashboardPage,
 });
 
@@ -170,7 +181,7 @@ function Stat({ icon, label, value, tone }: { icon: React.ReactNode; label: stri
         <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">{label}</span>
         <span className={`h-8 w-8 rounded flex items-center justify-center ${tones[tone]}`}>{icon}</span>
       </div>
-      <div className="mt-3 break-words text-xl font-bold tabular-nums xl:text-2xl">{value}</div>
+      <div className="mt-3 whitespace-nowrap text-lg font-bold tabular-nums xl:text-xl">{value}</div>
     </div>
   );
 }
@@ -180,7 +191,7 @@ function PL({ label, value, tone }: { label: string; value: string; tone?: "gree
   return (
     <div className="min-w-0 overflow-hidden rounded-md bg-slate-50 border border-slate-200 p-4">
       <div className="text-xs text-slate-500">{label}</div>
-      <div className={`mt-1 break-words text-lg font-bold tabular-nums xl:text-xl ${color}`}>{value}</div>
+      <div className={`mt-1 whitespace-nowrap text-base font-bold tabular-nums xl:text-lg ${color}`}>{value}</div>
     </div>
   );
 }
