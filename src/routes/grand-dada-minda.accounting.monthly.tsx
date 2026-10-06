@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { fmtDate, fmtMoney } from "@/lib/accounting";
 import { CalendarDays } from "lucide-react";
 
-export const Route = createFileRoute("/accounting/monthly")({ component: MonthlyPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/monthly")({ component: MonthlyPage });
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const ym = (d: string) => (d || "").slice(0, 7);

@@ -25,7 +25,7 @@ export const Route = createFileRoute("/login")({
 function LoginPage() {
   const navigate = useNavigate();
   const { next } = Route.useSearch();
-  const dest = (next && next.startsWith("/") ? next : "/accounting") as string;
+  const dest = (next && next.startsWith("/") ? next : "/grand-dada-minda/accounting") as string;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);

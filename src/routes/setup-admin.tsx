@@ -34,7 +34,7 @@ function SetupAdminPage() {
       const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
       if (error) throw error;
       toast.success("Admin account created. Welcome to Evertech.");
-      navigate({ to: "/admin", replace: true });
+      navigate({ to: "/grand-dada-minda", replace: true });
     } catch (err: any) {
       toast.error(err.message || "Failed to create admin account");
     } finally {

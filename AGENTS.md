@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep staff catalog and accounting pages nested under one authenticated private portal path, so access control is centralized and old public route names stay unavailable.

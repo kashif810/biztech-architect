@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { fmtDate, fmtMoney } from "@/lib/accounting";
 import { Download, Percent } from "lucide-react";
 
-export const Route = createFileRoute("/accounting/wht")({ component: WhtPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/wht")({ component: WhtPage });
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

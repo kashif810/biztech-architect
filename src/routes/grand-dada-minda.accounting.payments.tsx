@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { fmtDate, fmtMoney } from "@/lib/accounting";
 
-export const Route = createFileRoute("/accounting/payments")({ component: PaymentsPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/payments")({ component: PaymentsPage });
 
 function PaymentsPage() {
   const [rows, setRows] = useState<any[]>([]);

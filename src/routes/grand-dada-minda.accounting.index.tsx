@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { fmtMoney } from "@/lib/accounting";
 import { FileText, ClipboardList, Wallet, Receipt, TrendingUp, Users } from "lucide-react";
 
-export const Route = createFileRoute("/accounting/")({
+export const Route = createFileRoute("/grand-dada-minda/accounting/")({
   component: DashboardPage,
 });
 
@@ -77,10 +77,10 @@ function DashboardPage() {
           <p className="text-sm text-slate-500 mt-1">Overview of quotations, invoices and payments</p>
         </div>
         <div className="flex gap-3">
-          <Link to="/accounting/quotations" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-slate-300 bg-white text-sm font-semibold hover:border-blue-500">
+          <Link to="/grand-dada-minda/accounting/quotations" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-slate-300 bg-white text-sm font-semibold hover:border-blue-500">
             <ClipboardList className="h-4 w-4" /> New Quote
           </Link>
-          <Link to="/accounting/invoices" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">
+          <Link to="/grand-dada-minda/accounting/invoices" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">
             <FileText className="h-4 w-4" /> New Invoice
           </Link>
         </div>
@@ -96,7 +96,7 @@ function DashboardPage() {
       <div className="rounded-lg border border-slate-200 bg-white p-5 mb-8">
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-semibold">Profit &amp; Loss (all time)</h3>
-          <Link to="/accounting/ledgers" className="text-xs text-blue-600 hover:underline">Ledgers →</Link>
+          <Link to="/grand-dada-minda/accounting/ledgers" className="text-xs text-blue-600 hover:underline">Ledgers →</Link>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
           <PL label="Sales (excl. tax)" value={fmtMoney(stats.revenue)} />
@@ -112,7 +112,7 @@ function DashboardPage() {
         <div className="rounded-lg border border-slate-200 bg-white p-5">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold">Withholding Tax (WHT)</h3>
-            <Link to="/accounting/wht" className="text-xs text-blue-600 hover:underline">WHT report →</Link>
+            <Link to="/grand-dada-minda/accounting/wht" className="text-xs text-blue-600 hover:underline">WHT report →</Link>
           </div>
           <div className="grid grid-cols-3 gap-3">
             <PL label="This month" value={fmtMoney(stats.whtMonth)} />
@@ -124,8 +124,8 @@ function DashboardPage() {
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold">Sales Tax (GST / PRA)</h3>
             <div className="flex gap-4">
-              <Link to="/accounting/gst" className="text-xs text-blue-600 hover:underline">GST report →</Link>
-              <Link to="/accounting/monthly" className="text-xs text-blue-600 hover:underline">Monthly →</Link>
+              <Link to="/grand-dada-minda/accounting/gst" className="text-xs text-blue-600 hover:underline">GST report →</Link>
+              <Link to="/grand-dada-minda/accounting/monthly" className="text-xs text-blue-600 hover:underline">Monthly →</Link>
             </div>
           </div>
           <div className="grid grid-cols-3 gap-3">
@@ -138,20 +138,20 @@ function DashboardPage() {
 
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <MiniStat label="Invoices" value={stats.invoiceCount} to="/accounting/invoices" />
-        <MiniStat label="Quotations" value={stats.quoteCount} to="/accounting/quotations" />
-        <MiniStat label="Customers" value={stats.customerCount} to="/accounting/customers" />
-        <MiniStat label="Supplier Bills" value={stats.billCount} to="/accounting/bills" />
+        <MiniStat label="Invoices" value={stats.invoiceCount} to="/grand-dada-minda/accounting/invoices" />
+        <MiniStat label="Quotations" value={stats.quoteCount} to="/grand-dada-minda/accounting/quotations" />
+        <MiniStat label="Customers" value={stats.customerCount} to="/grand-dada-minda/accounting/customers" />
+        <MiniStat label="Supplier Bills" value={stats.billCount} to="/grand-dada-minda/accounting/bills" />
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
-        <Panel title="Recent Invoices" href="/accounting/invoices">
+        <Panel title="Recent Invoices" href="/grand-dada-minda/accounting/invoices">
           {recentInvoices.length === 0 && <Empty>No invoices yet</Empty>}
           {recentInvoices.map((i) => (
             <Row key={i.id} left={i.number} sub={i.customer_snapshot?.company || i.customer_snapshot?.name || "-"} right={fmtMoney(Number(i.total))} tag={i.status} />
           ))}
         </Panel>
-        <Panel title="Recent Quotations" href="/accounting/quotations">
+        <Panel title="Recent Quotations" href="/grand-dada-minda/accounting/quotations">
           {recentQuotes.length === 0 && <Empty>No quotations yet</Empty>}
           {recentQuotes.map((q) => (
             <Row key={q.id} left={q.number} sub={q.customer_snapshot?.company || q.customer_snapshot?.name || "-"} right={fmtMoney(Number(q.total))} tag={q.status} />
