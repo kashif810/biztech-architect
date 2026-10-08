@@ -191,7 +191,7 @@ function PL({ label, value, tone }: { label: string; value: string; tone?: "gree
   return (
     <div className="min-w-0 overflow-hidden rounded-md bg-slate-50 border border-slate-200 p-4">
       <div className="text-xs text-slate-500">{label}</div>
-      <div className={`mt-1 whitespace-nowrap text-sm font-bold tabular-nums xl:text-base ${color}`}>{value}</div>
+      <div className={`mt-1 whitespace-nowrap text-xs font-bold tabular-nums xl:text-sm ${color}`}>{value}</div>
     </div>
   );
 }
