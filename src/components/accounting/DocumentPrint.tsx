@@ -4,6 +4,7 @@ import stampAsset from "@/assets/evertech-stamp.png.asset.json";
 import signAsset from "@/assets/evertech-signature.png.asset.json";
 import letterheadAsset from "@/assets/evertech-letterhead.png.asset.json";
 import { fmtDate, fmtMoney, taxLabel, taxName } from "@/lib/accounting";
+import { quotationTaxSummary } from "@/lib/quotation-tax";
 
 type Settings = {
   company_name: string;
@@ -102,6 +103,7 @@ export function QuotationPrint({ doc, items, settings, letterhead = false }: { d
   const company = settings.company_name || "Evertech Corporation";
   const letterheadSrc = useInlineImage(letterheadAsset.url);
   const cur = doc.currency || "PKR";
+  const taxSummary = quotationTaxSummary(items, doc.tax_rate);
   return (
     <A4Sheet>
     <div className="print-doc bg-white text-slate-900 p-10 text-[13px]">
@@ -189,7 +191,9 @@ export function QuotationPrint({ doc, items, settings, letterhead = false }: { d
       <div className="pdf-block mt-6 flex justify-end">
         <div className="w-72 text-sm">
           <div className="flex justify-between py-1"><span>Subtotal:</span><span className="font-semibold">{fmtMoney(doc.subtotal, cur)}</span></div>
-          {doc.tax_rate > 0 && <div className="flex justify-between py-1"><span>{taxLabel(doc.tax_rate)}:</span><span className="font-semibold">{fmtMoney(doc.tax_amount, cur)}</span></div>}
+          {taxSummary.map(({ rate, amount }) => (
+            <div key={rate} className="flex justify-between py-1"><span>{taxLabel(rate)}:</span><span className="font-semibold">{fmtMoney(amount, cur)}</span></div>
+          ))}
           <div className="flex justify-between py-2 mt-1 border-t border-slate-700">
             <span className="font-bold">Grand Total ({cur}):</span><span className="font-bold">{fmtMoney(doc.total, cur)}</span>
           </div>
