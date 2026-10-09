@@ -6,8 +6,9 @@ import { Plus, Trash2, Printer, Eye, X, Pencil, Download, MessageCircle, CheckCi
 import { Fld, Modal } from "./grand-dada-minda.accounting.customers";
 import { computeTotals, emptyCustomer, fmtDate, fmtMoney, nextDocNumber, addDays, TAX_PRESETS, TAX_OPTIONS, CURRENCIES, taxLabel, itemTaxRate, itemTax, waLink, docMessage, type Item, type CustomerSnapshot } from "@/lib/accounting";
 import { QuotationPrint, InvoicePrint } from "@/components/accounting/DocumentPrint";
+import { Button } from "@/components/ui/button";
 
-export const Route = createFileRoute("/grand-dada-minda/accounting/quotations")({ component: QuotationsPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/quotations")({ component: QuotationsPage, head: () => ({ meta: [{ title: "Quotations — Evertech Corporation" }, { name: "description", content: "Private Evertech quotation management and document previews." }, { property: "og:title", content: "Quotations — Evertech Corporation" }, { property: "og:description", content: "Private Evertech quotation management and document previews." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }) });
 
 type Q = { id: string; number: string; currency?: string; date: string; valid_until: string | null; status: string; subtotal: number; tax_rate: number; tax_amount: number; total: number; notes: string; terms: string; customer_id: string | null; customer_snapshot: CustomerSnapshot };
 
@@ -368,80 +369,29 @@ export function PrintModal({ doc, kind, onClose, onEdit, proforma = false }: { d
     })();
   }, [doc.id, kind]);
 
+  useEffect(() => { setReadyFile(null); }, [doc.id, letterhead, items, settings]);
+
   async function buildPdf() {
+    if (!settings) throw new Error("The document is still loading. Please try again.");
+    const { createDocumentPdf } = await import("@/lib/document-pdf");
     const container = document.getElementById("print-doc-node");
-    const node = (container?.querySelector(".a4-sheet") as HTMLElement | null) ?? container;
-    if (!node) throw new Error("Nothing to export");
-    const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
-      import("html2canvas-pro"),
-      import("jspdf"),
+    async function image(alt: string) {
+      const img = Array.from(container?.querySelectorAll("img") ?? []).find(img => img.alt === alt);
+      if (!img) return undefined;
+      try { await img.decode(); } catch { throw new Error(`${alt} could not load. Please reopen the preview and try again.`); }
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext("2d");
+      if (!ctx || !canvas.width || !canvas.height) throw new Error(`${alt} could not be exported.`);
+      ctx.drawImage(img, 0, 0);
+      return { data: canvas.toDataURL("image/png"), ratio: canvas.width / canvas.height };
+    }
+    const [logo, header, signature, stamp] = await Promise.all([
+      image("EverTech Corporation"), image("Evertech Corporation letterhead"),
+      image("Authorised signature"), image("Evertech Corporation partner stamp"),
     ]);
-    const el = node as HTMLElement;
-    // Make sure the stamp / signature / letterhead images are fully loaded before capture,
-    // otherwise they render blank in the exported PDF.
-    await Promise.all(
-      Array.from(el.querySelectorAll("img")).map(
-        (img) =>
-          new Promise<void>((resolve) => {
-            if (img.complete && img.naturalWidth > 0) return resolve();
-            const done = () => resolve();
-            img.addEventListener("load", done, { once: true });
-            img.addEventListener("error", done, { once: true });
-            setTimeout(done, 5000);
-          }),
-      ),
-    );
-    const prevTransform = el.style.transform;
-    el.style.transform = "none"; // capture at full A4 size even when previewed scaled on mobile
-    let canvas: HTMLCanvasElement;
-    let blockEdges: number[] = [];
-    let cssHeight = 0;
-    try {
-      canvas = await html2canvas(el, { scale: 3, backgroundColor: "#ffffff", width: 794, windowWidth: 794, useCORS: true, allowTaint: false, imageTimeout: 0 });
-      const top = el.getBoundingClientRect().top;
-      cssHeight = el.getBoundingClientRect().height;
-      blockEdges = Array.from(el.querySelectorAll<HTMLElement>(".pdf-block")).map(
-        (b) => b.getBoundingClientRect().bottom - top,
-      );
-    } finally {
-      el.style.transform = prevTransform;
-    }
-    const pdf = new jsPDF({ unit: "pt", format: "a4", compress: true });
-    // Ask compatible viewers (including mobile share previews) to show the whole A4 page on open.
-    pdf.setDisplayMode("fullpage", "single", null);
-    const pw = pdf.internal.pageSize.getWidth();
-    const ph = pdf.internal.pageSize.getHeight();
-    // Page height expressed in the same CSS pixels as the on-screen A4 sheet
-    const pageCss = (ph * 794) / pw;
-    const total = cssHeight || (canvas.height * 794) / canvas.width;
-    // Cut pages at whole-block boundaries so nothing is sliced in half
-    const cuts: number[] = [0];
-    let start = 0;
-    let guard = 0;
-    while (total - start > pageCss + 1 && guard++ < 50) {
-      const limit = start + pageCss;
-      const fits = blockEdges.filter((e) => e > start + 40 && e <= limit);
-      const next = fits.length ? Math.max(...fits) : limit;
-      cuts.push(next);
-      start = next;
-    }
-    const ratio = canvas.height / total; // device px per CSS px
-    for (let i = 0; i < cuts.length; i++) {
-      const from = Math.round(cuts[i] * ratio);
-      const to = Math.round((i + 1 < cuts.length ? cuts[i + 1] : total) * ratio);
-      const sliceH = Math.max(1, to - from);
-      const slice = document.createElement("canvas");
-      slice.width = canvas.width;
-      slice.height = sliceH;
-      const ctx = slice.getContext("2d")!;
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, slice.width, slice.height);
-      ctx.drawImage(canvas, 0, from, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
-      if (i > 0) pdf.addPage();
-      pdf.addImage(slice.toDataURL("image/png"), "PNG", 0, 0, pw, (sliceH * pw) / canvas.width, undefined, "FAST");
-    }
-    const filename = `${proforma ? "ProForma" : kind === "quotation" ? "Quotation" : "Invoice"}-${String(doc.number).replace(/\//g, "-")}.pdf`;
-    return { pdf, filename };
+    return createDocumentPdf({ doc, items, settings, kind, proforma, letterhead, images: { logo, letterhead: header, signature, stamp } });
   }
 
   async function downloadPdf() {
@@ -518,9 +468,9 @@ export function PrintModal({ doc, kind, onClose, onEdit, proforma = false }: { d
               Letterhead
             </label>
             {onEdit && <button onClick={onEdit} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white text-slate-800 text-sm font-semibold"><Pencil className="h-4 w-4"/>Edit</button>}
-            <button onClick={sendPdfWhatsApp} disabled={downloading} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-600 text-white text-sm font-semibold disabled:opacity-60"><MessageCircle className="h-4 w-4"/>{downloading ? "Preparing…" : readyFile ? "Send PDF now" : "WhatsApp PDF"}</button>
+            <Button onClick={sendPdfWhatsApp} disabled={downloading || !settings} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-600 text-white text-sm font-semibold disabled:opacity-60"><MessageCircle className="h-4 w-4"/>{downloading ? "Preparing…" : readyFile ? "Send PDF now" : "WhatsApp PDF"}</Button>
             <button onClick={sendWhatsApp} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-emerald-700/90 text-white text-sm font-semibold"><MessageCircle className="h-4 w-4"/>WhatsApp Text</button>
-            <button onClick={downloadPdf} disabled={downloading} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-slate-900 text-white text-sm font-semibold disabled:opacity-60"><Download className="h-4 w-4"/>{downloading ? "Preparing…" : "Download PDF"}</button>
+            <Button onClick={downloadPdf} disabled={downloading || !settings} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-slate-900 text-white text-sm font-semibold disabled:opacity-60"><Download className="h-4 w-4"/>{downloading ? "Preparing…" : "Download PDF"}</Button>
             <button onClick={() => window.print()} className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-blue-600 text-white text-sm font-semibold"><Printer className="h-4 w-4"/>Print</button>
             <button onClick={onClose} className="p-2 rounded-md bg-white/10 text-white"><X className="h-4 w-4"/></button>
           </div>
