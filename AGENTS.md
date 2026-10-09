@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep staff catalog and accounting pages nested under one authenticated private portal path, so access control is centralized and old public route names stay unavailable.
+- Build quotation tax summary rows from effective per-item rates using the pure quotation-tax helper, so line-level taxes remain visible when the document default is zero.
