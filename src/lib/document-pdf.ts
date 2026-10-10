@@ -93,7 +93,8 @@ export function createDocumentPdf({ doc, items, settings, kind, proforma = false
   const customerText = [customer.company || customer.name || "-", customer.company && customer.name, customer.address, [customer.city, customer.country].filter(Boolean).join(", "), customer.phone && `Ph: ${customer.phone}`, customer.ntn && `NTN: ${customer.ntn}`, customer.strn && `STRN: ${customer.strn}`].filter(Boolean).join("\n");
   let customerH: number;
   if (quotation) {
-    write("BILL TO", margin, y, 7);
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(7);
     pdf.setTextColor(...ink.muted);
     pdf.text("BILL TO", margin, y);
     const name = customer.company || customer.name || "-";
@@ -106,8 +107,8 @@ export function createDocumentPdf({ doc, items, settings, kind, proforma = false
   for (const [label, value] of meta) {
     const totalRow = quotation && label.startsWith("Grand Total");
     if (totalRow) { pdf.setFillColor(...ink.subtle); pdf.rect(width - margin - 240, metaY - 10, 240, 22, "F"); }
-    const leftH = write(label, width - margin - 121, metaY, 10, true, 119, "right");
-    const rightH = write(value, width - margin - 112, metaY, 10, totalRow, 112);
+    const leftH = quotation ? write(label, width - margin - 121, metaY, 10, true, 119, "right") : write(label, width - margin - 230, metaY, 9, true, 108);
+    const rightH = quotation ? write(value, width - margin - 112, metaY, 10, totalRow, 112) : write(value, width - margin, metaY, 9, false, 116, "right");
     metaY += Math.max(leftH, rightH) + 4;
   }
   y = Math.max(y + customerH, metaY) + (quotation ? 26 : 18);
@@ -120,11 +121,12 @@ export function createDocumentPdf({ doc, items, settings, kind, proforma = false
     room(totals.length * 24 + 12);
     for (let i = 0; i < totals.length; i++) {
       const bold = i === totals.length - 1;
-      if (bold) { pdf.setDrawColor(...ink.brand); pdf.line(width - margin - 215, y - 12, width - margin, y - 12); }
+      if (bold) { y += 4; pdf.setDrawColor(...ink.brand); pdf.setLineWidth(0.6); pdf.line(width - margin - 215, y - 12, width - margin, y - 12); }
       write(totals[i][0], width - margin - 215, y, 10, bold, 110);
       write(totals[i][1], width - margin, y, 10, true, 100, "right");
       y += 22;
     }
+    y += 18;
   } else {
     table({ startY: y, head: [["Sr. No.", "Description", "Qty", `Unit Price (${currency})`, `Taxable Value (${currency})`, "GST / PRA", `Total Amount (${currency})`]], body: items.map((it, i) => [String(i + 1), text([it.description, it.detail].filter(Boolean).join("\n")), String(it.quantity), money(it.unit_price), money(it.amount), `${money(tax(it))}\n${rate(it) === 5 ? "PRA" : "GST"} ${rate(it)}%`, money(Number(it.amount) + tax(it))]), foot: [["TOTAL", "", String(items.reduce((s, it) => s + Number(it.quantity), 0)), money(items.reduce((s, it) => s + Number(it.unit_price), 0)), money(doc.subtotal), money(doc.tax_amount), money(doc.total)]], showFoot: "lastPage", headStyles: { fillColor: [...ink.paper], textColor: [...ink.text], lineColor: [...ink.text], lineWidth: 0.6 }, footStyles: { fillColor: [...ink.paper], textColor: [...ink.text] }, columnStyles: { 0: { cellWidth: 28, halign: "center" }, 1: { cellWidth: usable - 318 }, 2: { cellWidth: 28, halign: "center" }, 3: { cellWidth: 64, halign: "center" }, 4: { cellWidth: 66, halign: "center" }, 5: { cellWidth: 62, halign: "center" }, 6: { cellWidth: 70, halign: "center" } } });
   }
