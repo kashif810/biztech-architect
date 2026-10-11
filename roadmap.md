@@ -1,0 +1,3 @@
+- [ ] Create and visually verify editable Evertech Word letterhead.
+- [ ] Add authenticated supplier purchase order creation, editing, status, and PDF downloads.
+- [ ] Verify saved purchase orders and PDF output end to end.

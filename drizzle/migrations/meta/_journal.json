@@ -8,6 +8,13 @@
       "when": 1789137842133,
       "tag": "0000_add_wht_tracking",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791728524648,
+      "tag": "0001_supplier_purchase_orders",
+      "breakpoints": true
     }
   ]
 }
