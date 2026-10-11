@@ -531,6 +531,87 @@ export type Database = {
           },
         ]
       }
+      purchase_orders: {
+        Row: {
+          created_at: string
+          currency: string
+          date: string
+          delivery_address: string
+          expected_delivery: string | null
+          id: string
+          items: Json
+          notes: string
+          number: string
+          related_invoice_id: string | null
+          status: string
+          subtotal: number
+          supplier_id: string | null
+          supplier_snapshot: Json
+          tax_amount: number
+          tax_rate: number
+          terms: string
+          total: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          currency?: string
+          date?: string
+          delivery_address?: string
+          expected_delivery?: string | null
+          id?: string
+          items?: Json
+          notes?: string
+          number?: string
+          related_invoice_id?: string | null
+          status?: string
+          subtotal?: number
+          supplier_id?: string | null
+          supplier_snapshot?: Json
+          tax_amount?: number
+          tax_rate?: number
+          terms?: string
+          total?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          date?: string
+          delivery_address?: string
+          expected_delivery?: string | null
+          id?: string
+          items?: Json
+          notes?: string
+          number?: string
+          related_invoice_id?: string | null
+          status?: string
+          subtotal?: number
+          supplier_id?: string | null
+          supplier_snapshot?: Json
+          tax_amount?: number
+          tax_rate?: number
+          terms?: string
+          total?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_orders_related_invoice_id_fkey"
+            columns: ["related_invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_orders_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       quotation_items: {
         Row: {
           amount: number

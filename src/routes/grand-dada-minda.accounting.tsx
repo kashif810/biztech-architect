@@ -13,6 +13,7 @@ const NAV = [
   { to: "/grand-dada-minda/accounting", label: "Dashboard", icon: LayoutGrid, exact: true },
   { to: "/grand-dada-minda/accounting/customers", label: "Customers", icon: Users },
   { to: "/grand-dada-minda/accounting/suppliers", label: "Suppliers", icon: Truck },
+  { to: "/grand-dada-minda/accounting/purchase-orders", label: "Purchase Orders", icon: ClipboardList },
   { to: "/grand-dada-minda/accounting/quotations", label: "Quotations", icon: ClipboardList },
   { to: "/grand-dada-minda/accounting/invoices", label: "Invoices", icon: FileText },
   { to: "/grand-dada-minda/accounting/payments", label: "Payments Received", icon: Wallet },
