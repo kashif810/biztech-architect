@@ -33,6 +33,7 @@ import { Route as GrandDadaMindaAccountingInvoicesRouteImport } from './routes/g
 import { Route as GrandDadaMindaAccountingLedgersRouteImport } from './routes/grand-dada-minda.accounting.ledgers'
 import { Route as GrandDadaMindaAccountingMonthlyRouteImport } from './routes/grand-dada-minda.accounting.monthly'
 import { Route as GrandDadaMindaAccountingPaymentsRouteImport } from './routes/grand-dada-minda.accounting.payments'
+import { Route as GrandDadaMindaAccountingPurchaseOrdersRouteImport } from './routes/grand-dada-minda.accounting.purchase-orders'
 import { Route as GrandDadaMindaAccountingQuotationsRouteImport } from './routes/grand-dada-minda.accounting.quotations'
 import { Route as GrandDadaMindaAccountingSettingsRouteImport } from './routes/grand-dada-minda.accounting.settings'
 import { Route as GrandDadaMindaAccountingSuppliersRouteImport } from './routes/grand-dada-minda.accounting.suppliers'
@@ -168,6 +169,12 @@ const GrandDadaMindaAccountingPaymentsRoute =
     path: '/payments',
     getParentRoute: () => GrandDadaMindaAccountingRoute,
   } as any)
+const GrandDadaMindaAccountingPurchaseOrdersRoute =
+  GrandDadaMindaAccountingPurchaseOrdersRouteImport.update({
+    id: '/purchase-orders',
+    path: '/purchase-orders',
+    getParentRoute: () => GrandDadaMindaAccountingRoute,
+  } as any)
 const GrandDadaMindaAccountingQuotationsRoute =
   GrandDadaMindaAccountingQuotationsRouteImport.update({
     id: '/quotations',
@@ -217,6 +224,7 @@ export interface FileRoutesByFullPath {
   '/grand-dada-minda/accounting/ledgers': typeof GrandDadaMindaAccountingLedgersRoute
   '/grand-dada-minda/accounting/monthly': typeof GrandDadaMindaAccountingMonthlyRoute
   '/grand-dada-minda/accounting/payments': typeof GrandDadaMindaAccountingPaymentsRoute
+  '/grand-dada-minda/accounting/purchase-orders': typeof GrandDadaMindaAccountingPurchaseOrdersRoute
   '/grand-dada-minda/accounting/quotations': typeof GrandDadaMindaAccountingQuotationsRoute
   '/grand-dada-minda/accounting/settings': typeof GrandDadaMindaAccountingSettingsRoute
   '/grand-dada-minda/accounting/suppliers': typeof GrandDadaMindaAccountingSuppliersRoute
@@ -243,6 +251,7 @@ export interface FileRoutesByTo {
   '/grand-dada-minda/accounting/ledgers': typeof GrandDadaMindaAccountingLedgersRoute
   '/grand-dada-minda/accounting/monthly': typeof GrandDadaMindaAccountingMonthlyRoute
   '/grand-dada-minda/accounting/payments': typeof GrandDadaMindaAccountingPaymentsRoute
+  '/grand-dada-minda/accounting/purchase-orders': typeof GrandDadaMindaAccountingPurchaseOrdersRoute
   '/grand-dada-minda/accounting/quotations': typeof GrandDadaMindaAccountingQuotationsRoute
   '/grand-dada-minda/accounting/settings': typeof GrandDadaMindaAccountingSettingsRoute
   '/grand-dada-minda/accounting/suppliers': typeof GrandDadaMindaAccountingSuppliersRoute
@@ -274,6 +283,7 @@ export interface FileRoutesById {
   '/grand-dada-minda/accounting/ledgers': typeof GrandDadaMindaAccountingLedgersRoute
   '/grand-dada-minda/accounting/monthly': typeof GrandDadaMindaAccountingMonthlyRoute
   '/grand-dada-minda/accounting/payments': typeof GrandDadaMindaAccountingPaymentsRoute
+  '/grand-dada-minda/accounting/purchase-orders': typeof GrandDadaMindaAccountingPurchaseOrdersRoute
   '/grand-dada-minda/accounting/quotations': typeof GrandDadaMindaAccountingQuotationsRoute
   '/grand-dada-minda/accounting/settings': typeof GrandDadaMindaAccountingSettingsRoute
   '/grand-dada-minda/accounting/suppliers': typeof GrandDadaMindaAccountingSuppliersRoute
@@ -306,6 +316,7 @@ export interface FileRouteTypes {
     | '/grand-dada-minda/accounting/ledgers'
     | '/grand-dada-minda/accounting/monthly'
     | '/grand-dada-minda/accounting/payments'
+    | '/grand-dada-minda/accounting/purchase-orders'
     | '/grand-dada-minda/accounting/quotations'
     | '/grand-dada-minda/accounting/settings'
     | '/grand-dada-minda/accounting/suppliers'
@@ -332,6 +343,7 @@ export interface FileRouteTypes {
     | '/grand-dada-minda/accounting/ledgers'
     | '/grand-dada-minda/accounting/monthly'
     | '/grand-dada-minda/accounting/payments'
+    | '/grand-dada-minda/accounting/purchase-orders'
     | '/grand-dada-minda/accounting/quotations'
     | '/grand-dada-minda/accounting/settings'
     | '/grand-dada-minda/accounting/suppliers'
@@ -362,6 +374,7 @@ export interface FileRouteTypes {
     | '/grand-dada-minda/accounting/ledgers'
     | '/grand-dada-minda/accounting/monthly'
     | '/grand-dada-minda/accounting/payments'
+    | '/grand-dada-minda/accounting/purchase-orders'
     | '/grand-dada-minda/accounting/quotations'
     | '/grand-dada-minda/accounting/settings'
     | '/grand-dada-minda/accounting/suppliers'
@@ -551,6 +564,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GrandDadaMindaAccountingPaymentsRouteImport
       parentRoute: typeof GrandDadaMindaAccountingRoute
     }
+    '/grand-dada-minda/accounting/purchase-orders': {
+      id: '/grand-dada-minda/accounting/purchase-orders'
+      path: '/purchase-orders'
+      fullPath: '/grand-dada-minda/accounting/purchase-orders'
+      preLoaderRoute: typeof GrandDadaMindaAccountingPurchaseOrdersRouteImport
+      parentRoute: typeof GrandDadaMindaAccountingRoute
+    }
     '/grand-dada-minda/accounting/quotations': {
       id: '/grand-dada-minda/accounting/quotations'
       path: '/quotations'
@@ -591,6 +611,7 @@ interface GrandDadaMindaAccountingRouteChildren {
   GrandDadaMindaAccountingLedgersRoute: typeof GrandDadaMindaAccountingLedgersRoute
   GrandDadaMindaAccountingMonthlyRoute: typeof GrandDadaMindaAccountingMonthlyRoute
   GrandDadaMindaAccountingPaymentsRoute: typeof GrandDadaMindaAccountingPaymentsRoute
+  GrandDadaMindaAccountingPurchaseOrdersRoute: typeof GrandDadaMindaAccountingPurchaseOrdersRoute
   GrandDadaMindaAccountingQuotationsRoute: typeof GrandDadaMindaAccountingQuotationsRoute
   GrandDadaMindaAccountingSettingsRoute: typeof GrandDadaMindaAccountingSettingsRoute
   GrandDadaMindaAccountingSuppliersRoute: typeof GrandDadaMindaAccountingSuppliersRoute
@@ -612,6 +633,8 @@ const GrandDadaMindaAccountingRouteChildren: GrandDadaMindaAccountingRouteChildr
     GrandDadaMindaAccountingMonthlyRoute: GrandDadaMindaAccountingMonthlyRoute,
     GrandDadaMindaAccountingPaymentsRoute:
       GrandDadaMindaAccountingPaymentsRoute,
+    GrandDadaMindaAccountingPurchaseOrdersRoute:
+      GrandDadaMindaAccountingPurchaseOrdersRoute,
     GrandDadaMindaAccountingQuotationsRoute:
       GrandDadaMindaAccountingQuotationsRoute,
     GrandDadaMindaAccountingSettingsRoute:
