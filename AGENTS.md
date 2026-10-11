@@ -12,3 +12,4 @@
 - Keep staff catalog and accounting pages nested under one authenticated private portal path, so access control is centralized and old public route names stay unavailable.
 - Build quotation tax summary rows from effective per-item rates using the pure quotation-tax helper, so line-level taxes remain visible when the document default is zero.
 - Generate downloadable and shared accounting PDFs through the shared vector-text renderer, not screenshots of browser markup, to preserve sharp text and deterministic A4 pagination.
+- Store supplier purchase orders independently of bills and payments, with supplier snapshots and an optional customer invoice link, so ordering does not alter profit, taxes, or cash reporting.
