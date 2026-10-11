@@ -5,7 +5,7 @@ import { quotationTaxSummary } from "./quotation-tax";
 // Document-only print palette, independent of browser styles and screen scaling.
 const ink = { brand: [11, 26, 58], text: [25, 30, 38], muted: [90, 100, 112], rule: [180, 188, 198], paper: [255, 255, 255], accent: [44, 120, 184], subtle: [241, 245, 249], row: [226, 232, 240] } as const;
 type Line = { description: string; detail?: string; quantity: number; unit_price: number; amount: number; tax_rate?: number | null };
-type Document = { number: string; date: string; valid_until?: string; due_date?: string; po_number?: string; currency?: string; customer_snapshot?: Record<string, string>; subtotal: number; tax_rate: number; tax_amount: number; total: number; terms?: string };
+type Document = { number: string; date: string; valid_until?: string; due_date?: string; po_number?: string; currency?: string; customer_snapshot?: Record<string, string>; subtotal: number; tax_rate: number; tax_amount: number; total: number; terms?: string; expected_delivery?: string; delivery_address?: string; notes?: string };
 type Settings = { company_name?: string; address?: string; phone?: string; email?: string; website?: string; ntn?: string; strn?: string; bank_details?: string };
 type Image = { data: string; ratio: number };
 export type DocumentImages = { logo?: Image; letterhead?: Image; signature?: Image; stamp?: Image };
@@ -13,15 +13,16 @@ export type DocumentImages = { logo?: Image; letterhead?: Image; signature?: Ima
 // Built-in PDF fonts support Latin text; normalize punctuation and use printable Rs.
 const text = (value: unknown) => String(value ?? "").replace(/[\u2010-\u2015]/g, "-").replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\u00d7/g, "x").replace(/\u20a8/g, "Rs").replace(/[^\x20-\x7e\n\r\t\u00a0-\u00ff]/g, "");
 
-export function createDocumentPdf({ doc, items, settings, kind, proforma = false, letterhead = false, images = {} }: { doc: Document; items: Line[]; settings: Settings; kind: "quotation" | "invoice"; proforma?: boolean; letterhead?: boolean; images?: DocumentImages }) {
+export function createDocumentPdf({ doc, items, settings, kind, proforma = false, letterhead = false, images = {} }: { doc: Document; items: Line[]; settings: Settings; kind: "quotation" | "invoice" | "purchase-order"; proforma?: boolean; letterhead?: boolean; images?: DocumentImages }) {
   const pdf = new jsPDF({ unit: "pt", format: "a4", compress: true });
   pdf.setDisplayMode("fullpage", "single", null);
   const width = pdf.internal.pageSize.getWidth();
   const height = pdf.internal.pageSize.getHeight();
   const margin = 32;
   const usable = width - margin * 2;
-  const quotation = kind === "quotation" && !proforma;
-  const title = quotation ? "QUOTATION" : proforma ? "PRO FORMA INVOICE" : "SALES TAX INVOICE";
+  const purchaseOrder = kind === "purchase-order";
+  const quotation = (kind === "quotation" && !proforma) || purchaseOrder;
+  const title = purchaseOrder ? "PURCHASE ORDER" : quotation ? "QUOTATION" : proforma ? "PRO FORMA INVOICE" : "SALES TAX INVOICE";
   const currency = doc.currency || "PKR";
   const money = (value: number) => `${currency === "USD" ? "$" : "Rs"}${Number(value || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const date = (value?: string) => value ? new Date(value).toLocaleDateString(quotation ? "en-US" : "en-GB", quotation ? { year: "numeric", month: "long", day: "numeric" } : undefined) : "-";
@@ -69,7 +70,7 @@ export function createDocumentPdf({ doc, items, settings, kind, proforma = false
       pdf.setFontSize(7);
       pdf.text("DELIVERING FUTURE", nameX, y + 36);
       pdf.setCharSpace(0);
-      write(title, width - margin, y + 23, 28, true, 210, "right");
+      write(title, width - margin, y + 23, purchaseOrder ? 21 : 28, true, 210, "right");
       pdf.setTextColor(...ink.brand);
       const contactTop = y + 48;
       pdf.setFont("helvetica", "normal");
@@ -96,13 +97,13 @@ export function createDocumentPdf({ doc, items, settings, kind, proforma = false
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(7);
     pdf.setTextColor(...ink.muted);
-    pdf.text("BILL TO", margin, y);
+    pdf.text(purchaseOrder ? "SUPPLIER" : "BILL TO", margin, y);
     const name = customer.company || customer.name || "-";
     const nameH = write(name, margin, y + 16, 10, true, usable * 0.48);
     const remaining = [customer.company && customer.name, customer.address, [customer.city, customer.country].filter(Boolean).join(", "), customer.phone && `Ph: ${customer.phone}`].filter(Boolean).join("\n");
     customerH = 16 + nameH + (remaining ? write(remaining, margin, y + 16 + nameH, 10, false, usable * 0.48) : 0);
   } else customerH = write(customerText, margin, y, 10, false, usable * 0.5);
-  const meta = [[quotation ? "Estimate Number:" : "Invoice Number:", doc.number], [quotation ? "Estimate Date:" : "Date:", date(doc.date)], ...(quotation && doc.valid_until ? [["Valid Until:", date(doc.valid_until)]] : []), ...(!quotation ? [["P.O #:", doc.po_number || "-"], ["Due:", date(doc.due_date)]] : []), [`Grand Total (${currency}):`, money(doc.total)]];
+  const meta = [[purchaseOrder ? "Order Number:" : quotation ? "Estimate Number:" : "Invoice Number:", doc.number], [purchaseOrder ? "Order Date:" : quotation ? "Estimate Date:" : "Date:", date(doc.date)], ...(purchaseOrder && doc.expected_delivery ? [["Delivery Date:", date(doc.expected_delivery)]] : []), ...(quotation && doc.valid_until ? [["Valid Until:", date(doc.valid_until)]] : []), ...(!quotation ? [["P.O #:", doc.po_number || "-"], ["Due:", date(doc.due_date)]] : []), [`Grand Total (${currency}):`, money(doc.total)]];
   let metaY = y;
   for (const [label, value] of meta) {
     const totalRow = quotation && label.startsWith("Grand Total");
@@ -140,7 +141,9 @@ export function createDocumentPdf({ doc, items, settings, kind, proforma = false
     y += 16;
   }
   if (!quotation) paragraph("Bank Details", settings.bank_details);
+  if (purchaseOrder) { paragraph("Delivery Address", doc.delivery_address); paragraph("Notes", doc.notes); }
   paragraph("Notes / Terms", doc.terms);
+  if (purchaseOrder) { room(65); y += 24; write("Authorised by: ________________________", margin, y, 10); }
   if (!quotation) {
     room(92);
     if (images.signature) pdf.addImage(images.signature.data, "PNG", margin, y, 90, Math.min(45, 90 / images.signature.ratio));
@@ -153,5 +156,5 @@ export function createDocumentPdf({ doc, items, settings, kind, proforma = false
     if (!quotation && page === pages) write("This is a computer-generated Sales Tax Invoice. It is valid without a handwritten signature or physical company stamp.", width / 2, height - 32, 7, false, usable, "center");
     write(`${page} / ${pages}`, width - margin, height - 16, 8, false, 70, "right");
   }
-  return { pdf, filename: `${proforma ? "ProForma" : quotation ? "Quotation" : "Invoice"}-${String(doc.number).replace(/\//g, "-")}.pdf` };
+  return { pdf, filename: `${purchaseOrder ? "PurchaseOrder" : proforma ? "ProForma" : quotation ? "Quotation" : "Invoice"}-${String(doc.number).replace(/\//g, "-")}.pdf` };
 }
