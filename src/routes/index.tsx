@@ -18,6 +18,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Trusted enterprise IT vendor since 2001. Official Dell & Lenovo partner delivering infrastructure, networking, IP surveillance and corporate hardware procurement across Pakistan." },
       { property: "og:title", content: "Evertech Corporation — Enterprise IT Solutions" },
       { property: "og:description", content: "Enterprise infrastructure, networking, surveillance and corporate hardware supply. Request a quotation today." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Index,

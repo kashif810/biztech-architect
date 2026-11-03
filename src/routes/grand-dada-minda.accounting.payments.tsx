@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { fmtDate, fmtMoney } from "@/lib/accounting";
 
-export const Route = createFileRoute("/grand-dada-minda/accounting/payments")({ component: PaymentsPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/payments")({ head: () => ({ meta: [{"title": "Payments Received \u2014 Evertech Corporation"}, {"name": "description", "content": "Private Evertech Corporation payments received management."}, {"property": "og:title", "content": "Payments Received \u2014 Evertech Corporation"}, {"property": "og:description", "content": "Private Evertech Corporation payments received management."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}, {"name": "robots", "content": "noindex"}] }), component: PaymentsPage });
 
 function PaymentsPage() {
   const [rows, setRows] = useState<any[]>([]);
