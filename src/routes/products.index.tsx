@@ -12,6 +12,8 @@ export const Route = createFileRoute("/products/")({
       { name: "description", content: "Genuine enterprise IT hardware from Dell, HP, Lenovo, Cisco, Fortinet, UNV and more. Browse our six product categories and request a tailored quotation." },
       { property: "og:title", content: "IT Products Catalog — Evertech Corporation" },
       { property: "og:description", content: "Six categories of enterprise IT hardware with featured models, brands and use cases." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ProductsIndex,

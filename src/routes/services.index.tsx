@@ -13,6 +13,8 @@ export const Route = createFileRoute("/services/")({
       { name: "description", content: "Engineered IT services delivered with accountability: surveillance, networking, IT support contracts and corporate hardware procurement." },
       { property: "og:title", content: "IT Services — Evertech Corporation" },
       { property: "og:description", content: "Surveillance, networking, support and corporate supply — scoped, documented and signed off." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ServicesIndex,

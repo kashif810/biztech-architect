@@ -8,7 +8,7 @@ import { requireSession, LogoutButton } from "@/lib/auth";
 export const Route = createFileRoute("/grand-dada-minda/")({
   ssr: false,
   beforeLoad: requireSession,
-  head: () => ({ meta: [{ title: "Admin — Evertech" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{"title": "Staff Catalog — Evertech Corporation"}, {"name": "description", "content": "Private Evertech Corporation staff catalog."}, {"property": "og:title", "content": "Staff Catalog — Evertech Corporation"}, {"property": "og:description", "content": "Private Evertech Corporation staff catalog."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}, {"name": "robots", "content": "noindex"}] }),
   component: AdminPage,
 });
 
