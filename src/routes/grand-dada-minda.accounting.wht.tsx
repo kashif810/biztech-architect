@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { fmtDate, fmtMoney } from "@/lib/accounting";
 import { Download, Percent } from "lucide-react";
 
-export const Route = createFileRoute("/grand-dada-minda/accounting/wht")({ component: WhtPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/wht")({ head: () => ({ meta: [{"title": "Withholding Tax Report \u2014 Evertech Corporation"}, {"name": "description", "content": "Private Evertech Corporation withholding tax report management."}, {"property": "og:title", "content": "Withholding Tax Report \u2014 Evertech Corporation"}, {"property": "og:description", "content": "Private Evertech Corporation withholding tax report management."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}, {"name": "robots", "content": "noindex"}] }), component: WhtPage });
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

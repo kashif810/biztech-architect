@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { fmtDate, fmtMoney } from "@/lib/accounting";
 import { Download, Receipt } from "lucide-react";
 
-export const Route = createFileRoute("/grand-dada-minda/accounting/gst")({ component: GstPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/gst")({ head: () => ({ meta: [{"title": "Sales Tax Report \u2014 Evertech Corporation"}, {"name": "description", "content": "Private Evertech Corporation sales tax report management."}, {"property": "og:title", "content": "Sales Tax Report \u2014 Evertech Corporation"}, {"property": "og:description", "content": "Private Evertech Corporation sales tax report management."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}, {"name": "robots", "content": "noindex"}] }), component: GstPage });
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

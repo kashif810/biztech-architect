@@ -6,7 +6,7 @@ import { Plus, Pencil, Trash2 } from "lucide-react";
 import { fmtDate, fmtMoney } from "@/lib/accounting";
 import { Fld, Modal } from "./grand-dada-minda.accounting.customers";
 
-export const Route = createFileRoute("/grand-dada-minda/accounting/expenses")({ component: ExpensesPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/expenses")({ head: () => ({ meta: [{"title": "Expenses \u2014 Evertech Corporation"}, {"name": "description", "content": "Private Evertech Corporation expenses management."}, {"property": "og:title", "content": "Expenses \u2014 Evertech Corporation"}, {"property": "og:description", "content": "Private Evertech Corporation expenses management."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}, {"name": "robots", "content": "noindex"}] }), component: ExpensesPage });
 
 type E = { id: string; date: string; category: string; vendor: string; description: string; amount: number; tax_amount: number; method: string; reference_no: string; notes: string };
 

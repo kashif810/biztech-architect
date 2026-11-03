@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Plus, Pencil, Trash2, Search } from "lucide-react";
 import { Fld, Modal } from "./grand-dada-minda.accounting.customers";
 
-export const Route = createFileRoute("/grand-dada-minda/accounting/suppliers")({ component: SuppliersPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/suppliers")({ head: () => ({ meta: [{"title": "Suppliers \u2014 Evertech Corporation"}, {"name": "description", "content": "Private Evertech Corporation suppliers management."}, {"property": "og:title", "content": "Suppliers \u2014 Evertech Corporation"}, {"property": "og:description", "content": "Private Evertech Corporation suppliers management."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}, {"name": "robots", "content": "noindex"}] }), component: SuppliersPage });
 
 type S = { id: string; name: string; company: string; address: string; city: string; country: string; ntn: string; strn: string; email: string; phone: string; default_credit_days: number; bank_details: string; notes: string };
 

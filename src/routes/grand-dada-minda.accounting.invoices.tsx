@@ -7,7 +7,7 @@ import { Fld, Modal } from "./grand-dada-minda.accounting.customers";
 import { ItemForm, PrintModal } from "./grand-dada-minda.accounting.quotations";
 import { computeTotals, emptyCustomer, fmtDate, fmtMoney, nextDocNumber, addDays, itemTaxRate, itemTax, type Item, type CustomerSnapshot } from "@/lib/accounting";
 
-export const Route = createFileRoute("/grand-dada-minda/accounting/invoices")({ component: InvoicesPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/invoices")({ head: () => ({ meta: [{"title": "Invoices \u2014 Evertech Corporation"}, {"name": "description", "content": "Private Evertech Corporation invoices management."}, {"property": "og:title", "content": "Invoices \u2014 Evertech Corporation"}, {"property": "og:description", "content": "Private Evertech Corporation invoices management."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}, {"name": "robots", "content": "noindex"}] }), component: InvoicesPage });
 
 type Inv = { id: string; number: string; currency?: string; date: string; due_date: string | null; po_number: string; status: string; subtotal: number; tax_rate: number; tax_amount: number; total: number; paid_amount: number; balance: number; wht_rate?: number; wht_amount?: number; notes: string; terms: string; customer_id: string | null; customer_snapshot: CustomerSnapshot; quotation_id: string | null };
 

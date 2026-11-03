@@ -6,7 +6,7 @@ import { Plus, Trash2, Wallet } from "lucide-react";
 import { Fld, Modal } from "./grand-dada-minda.accounting.customers";
 import { addDays, fmtDate, fmtMoney } from "@/lib/accounting";
 
-export const Route = createFileRoute("/grand-dada-minda/accounting/bills")({ component: BillsPage });
+export const Route = createFileRoute("/grand-dada-minda/accounting/bills")({ head: () => ({ meta: [{"title": "Supplier Bills \u2014 Evertech Corporation"}, {"name": "description", "content": "Private Evertech Corporation supplier bills management."}, {"property": "og:title", "content": "Supplier Bills \u2014 Evertech Corporation"}, {"property": "og:description", "content": "Private Evertech Corporation supplier bills management."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}, {"name": "robots", "content": "noindex"}] }), component: BillsPage });
 
 type Bill = { id: string; number: string; supplier_id: string | null; supplier_snapshot: any; related_invoice_id: string | null; date: string; credit_days: number; due_date: string | null; status: string; subtotal: number; tax_rate: number; tax_amount: number; total: number; paid_amount: number; balance: number; notes: string; items: any[] };
 
