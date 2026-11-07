@@ -1,3 +1,7 @@
 - [x] Create and visually verify editable Evertech Word letterhead.
 - [x] Add authenticated supplier purchase order creation, editing, status, and PDF downloads.
 - [x] Verify saved purchase orders and PDF output end to end.
+- [ ] Add an employee portal at `/Acc` with username-only sign-in and access limited to suppliers, supplier bills/payments, expenses, cash-in-hand, and stock.
+- [ ] Secure owner-only accounting data at the database level while retaining the owner's existing access and shared records.
+- [ ] Add activity history, private document uploads, CSV/Excel previews and imports, and PDF/Excel/CSV exports for permitted employee modules.
+- [ ] Create the employee account without saving or logging its password; verify employee/owner access boundaries and shared record synchronization.
