@@ -34,6 +34,7 @@ export type Database = {
           updated_at: string
           website: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           bank_details?: string
@@ -90,6 +91,7 @@ export type Database = {
           strn: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           city?: string
@@ -137,6 +139,7 @@ export type Database = {
           updated_at: string
           vendor: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           category?: string
@@ -180,6 +183,7 @@ export type Database = {
           tax_rate: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           description?: string
@@ -220,7 +224,7 @@ export type Database = {
           created_at: string
           currency: string
           customer_id: string | null
-          customer_snapshot: Json
+          customer_snapshot: NonNullable<Json>
           date: string
           due_date: string | null
           id: string
@@ -240,12 +244,13 @@ export type Database = {
           wht_amount: number
           wht_rate: number
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
           currency?: string
           customer_id?: string | null
-          customer_snapshot?: Json
+          customer_snapshot?: NonNullable<Json>
           date?: string
           due_date?: string | null
           id?: string
@@ -270,7 +275,7 @@ export type Database = {
           created_at?: string
           currency?: string
           customer_id?: string | null
-          customer_snapshot?: Json
+          customer_snapshot?: NonNullable<Json>
           date?: string
           due_date?: string | null
           id?: string
@@ -321,6 +326,7 @@ export type Database = {
           req_type: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           company: string
           created_at?: string
@@ -365,6 +371,7 @@ export type Database = {
           wht_certificate_no: string
           wht_rate: number
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           bank_name?: string
@@ -414,7 +421,7 @@ export type Database = {
       }
       product_categories: {
         Row: {
-          brands: Json
+          brands: NonNullable<Json>
           created_at: string
           icon: string
           image_url: string | null
@@ -425,10 +432,11 @@ export type Database = {
           sort_order: number
           tagline: string
           updated_at: string
-          use_cases: Json
+          use_cases: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
-          brands?: Json
+          brands?: NonNullable<Json>
           created_at?: string
           icon?: string
           image_url?: string | null
@@ -439,10 +447,10 @@ export type Database = {
           sort_order?: number
           tagline?: string
           updated_at?: string
-          use_cases?: Json
+          use_cases?: NonNullable<Json>
         }
         Update: {
-          brands?: Json
+          brands?: NonNullable<Json>
           created_at?: string
           icon?: string
           image_url?: string | null
@@ -453,7 +461,7 @@ export type Database = {
           sort_order?: number
           tagline?: string
           updated_at?: string
-          use_cases?: Json
+          use_cases?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -475,10 +483,11 @@ export type Database = {
           price: string | null
           price_note: string | null
           sort_order: number
-          specs: Json
+          specs: NonNullable<Json>
           stock: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           billing_period?: string | null
           brand?: string
@@ -496,7 +505,7 @@ export type Database = {
           price?: string | null
           price_note?: string | null
           sort_order?: number
-          specs?: Json
+          specs?: NonNullable<Json>
           stock?: number
           updated_at?: string
         }
@@ -517,7 +526,7 @@ export type Database = {
           price?: string | null
           price_note?: string | null
           sort_order?: number
-          specs?: Json
+          specs?: NonNullable<Json>
           stock?: number
           updated_at?: string
         }
@@ -539,20 +548,21 @@ export type Database = {
           delivery_address: string
           expected_delivery: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           notes: string
           number: string
           related_invoice_id: string | null
           status: string
           subtotal: number
           supplier_id: string | null
-          supplier_snapshot: Json
+          supplier_snapshot: NonNullable<Json>
           tax_amount: number
           tax_rate: number
           terms: string
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           currency?: string
@@ -560,14 +570,14 @@ export type Database = {
           delivery_address?: string
           expected_delivery?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string
           number?: string
           related_invoice_id?: string | null
           status?: string
           subtotal?: number
           supplier_id?: string | null
-          supplier_snapshot?: Json
+          supplier_snapshot?: NonNullable<Json>
           tax_amount?: number
           tax_rate?: number
           terms?: string
@@ -581,14 +591,14 @@ export type Database = {
           delivery_address?: string
           expected_delivery?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string
           number?: string
           related_invoice_id?: string | null
           status?: string
           subtotal?: number
           supplier_id?: string | null
-          supplier_snapshot?: Json
+          supplier_snapshot?: NonNullable<Json>
           tax_amount?: number
           tax_rate?: number
           terms?: string
@@ -625,6 +635,7 @@ export type Database = {
           tax_rate: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           description?: string
@@ -664,7 +675,7 @@ export type Database = {
           created_at: string
           currency: string
           customer_id: string | null
-          customer_snapshot: Json
+          customer_snapshot: NonNullable<Json>
           date: string
           id: string
           notes: string
@@ -678,11 +689,12 @@ export type Database = {
           updated_at: string
           valid_until: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           currency?: string
           customer_id?: string | null
-          customer_snapshot?: Json
+          customer_snapshot?: NonNullable<Json>
           date?: string
           id?: string
           notes?: string
@@ -700,7 +712,7 @@ export type Database = {
           created_at?: string
           currency?: string
           customer_id?: string | null
-          customer_snapshot?: Json
+          customer_snapshot?: NonNullable<Json>
           date?: string
           id?: string
           notes?: string
@@ -729,26 +741,27 @@ export type Database = {
           created_at: string
           icon: string
           image_url: string | null
-          included: Json
-          industries: Json
+          included: NonNullable<Json>
+          industries: NonNullable<Json>
           intro: string
           name: string
-          process: Json
+          process: NonNullable<Json>
           short_name: string
           slug: string
           sort_order: number
           tagline: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           icon?: string
           image_url?: string | null
-          included?: Json
-          industries?: Json
+          included?: NonNullable<Json>
+          industries?: NonNullable<Json>
           intro?: string
           name: string
-          process?: Json
+          process?: NonNullable<Json>
           short_name: string
           slug: string
           sort_order?: number
@@ -759,11 +772,11 @@ export type Database = {
           created_at?: string
           icon?: string
           image_url?: string | null
-          included?: Json
-          industries?: Json
+          included?: NonNullable<Json>
+          industries?: NonNullable<Json>
           intro?: string
           name?: string
-          process?: Json
+          process?: NonNullable<Json>
           short_name?: string
           slug?: string
           sort_order?: number
@@ -780,7 +793,7 @@ export type Database = {
           date: string
           due_date: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           notes: string
           number: string
           paid_amount: number
@@ -788,12 +801,13 @@ export type Database = {
           status: string
           subtotal: number
           supplier_id: string | null
-          supplier_snapshot: Json
+          supplier_snapshot: NonNullable<Json>
           tax_amount: number
           tax_rate: number
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
@@ -801,7 +815,7 @@ export type Database = {
           date?: string
           due_date?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string
           number: string
           paid_amount?: number
@@ -809,7 +823,7 @@ export type Database = {
           status?: string
           subtotal?: number
           supplier_id?: string | null
-          supplier_snapshot?: Json
+          supplier_snapshot?: NonNullable<Json>
           tax_amount?: number
           tax_rate?: number
           total?: number
@@ -822,7 +836,7 @@ export type Database = {
           date?: string
           due_date?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string
           number?: string
           paid_amount?: number
@@ -830,7 +844,7 @@ export type Database = {
           status?: string
           subtotal?: number
           supplier_id?: string | null
-          supplier_snapshot?: Json
+          supplier_snapshot?: NonNullable<Json>
           tax_amount?: number
           tax_rate?: number
           total?: number
@@ -866,6 +880,7 @@ export type Database = {
           reference_no: string
           supplier_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           bank_name?: string
@@ -925,6 +940,7 @@ export type Database = {
           strn: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           bank_details?: string
