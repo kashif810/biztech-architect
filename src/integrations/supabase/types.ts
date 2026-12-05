@@ -75,6 +75,70 @@ export type Database = {
         }
         Relationships: []
       }
+      cash_transactions: {
+        Row: {
+          amount: number
+          category: string
+          created_at: string
+          created_by: string | null
+          date: string
+          description: string
+          id: string
+          kind: string
+          method: string
+          notes: string
+          reference_no: string
+          source_expense_id: string | null
+          source_supplier_payment_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          date?: string
+          description?: string
+          id?: string
+          kind: string
+          method?: string
+          notes?: string
+          reference_no?: string
+          source_expense_id?: string | null
+          source_supplier_payment_id?: string | null
+        }
+        Update: {
+          amount?: number
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          date?: string
+          description?: string
+          id?: string
+          kind?: string
+          method?: string
+          notes?: string
+          reference_no?: string
+          source_expense_id?: string | null
+          source_supplier_payment_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cash_transactions_source_expense_id_fkey"
+            columns: ["source_expense_id"]
+            isOneToOne: true
+            referencedRelation: "expenses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cash_transactions_source_supplier_payment_id_fkey"
+            columns: ["source_supplier_payment_id"]
+            isOneToOne: true
+            referencedRelation: "supplier_payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customers: {
         Row: {
           address: string
@@ -124,6 +188,37 @@ export type Database = {
         }
         Relationships: []
       }
+      employee_activity: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          entity: string
+          entity_id: string | null
+          id: string
+          record_data: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          entity: string
+          entity_id?: string | null
+          id?: string
+          record_data?: NonNullable<Json>
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          entity?: string
+          entity_id?: string | null
+          id?: string
+          record_data?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       expenses: {
         Row: {
           amount: number
@@ -169,6 +264,132 @@ export type Database = {
           vendor?: string
         }
         Relationships: []
+      }
+      inventory_items: {
+        Row: {
+          category: string
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          notes: string
+          quantity: number
+          sku: string
+          supplier_id: string | null
+          unit: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          notes?: string
+          quantity?: number
+          sku?: string
+          supplier_id?: string | null
+          unit?: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          notes?: string
+          quantity?: number
+          sku?: string
+          supplier_id?: string | null
+          unit?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_items_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_purchase_events: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          description: string
+          id: string
+          item_id: string
+          line_number: number
+          purchase_date: string
+          quantity: number
+          supplier_bill_id: string | null
+          supplier_id: string | null
+          total_cost: number | null
+          unit_cost: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          id?: string
+          item_id: string
+          line_number?: number
+          purchase_date?: string
+          quantity: number
+          supplier_bill_id?: string | null
+          supplier_id?: string | null
+          total_cost?: never
+          unit_cost?: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          id?: string
+          item_id?: string
+          line_number?: number
+          purchase_date?: string
+          quantity?: number
+          supplier_bill_id?: string | null
+          supplier_id?: string | null
+          total_cost?: never
+          unit_cost?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_purchase_events_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_purchase_events_supplier_bill_id_fkey"
+            columns: ["supplier_bill_id"]
+            isOneToOne: false
+            referencedRelation: "employee_supplier_bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_purchase_events_supplier_bill_id_fkey"
+            columns: ["supplier_bill_id"]
+            isOneToOne: false
+            referencedRelation: "supplier_bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_purchase_events_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       invoice_items: {
         Row: {
@@ -540,6 +761,25 @@ export type Database = {
           },
         ]
       }
+      profiles: {
+        Row: {
+          created_at: string
+          id: string
+          username: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          username: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          username?: string
+        }
+        Relationships: []
+      }
       purchase_orders: {
         Row: {
           created_at: string
@@ -910,6 +1150,13 @@ export type Database = {
             foreignKeyName: "supplier_payments_bill_id_fkey"
             columns: ["bill_id"]
             isOneToOne: false
+            referencedRelation: "employee_supplier_bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supplier_payments_bill_id_fkey"
+            columns: ["bill_id"]
+            isOneToOne: false
             referencedRelation: "supplier_bills"
             referencedColumns: ["id"]
           },
@@ -977,15 +1224,113 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
-      [_ in never]: never
+      employee_supplier_bills: {
+        Row: {
+          balance: number | null
+          created_at: string | null
+          credit_days: number | null
+          date: string | null
+          due_date: string | null
+          id: string | null
+          notes: string | null
+          number: string | null
+          paid_amount: number | null
+          status: string | null
+          subtotal: number | null
+          supplier_id: string | null
+          supplier_snapshot: Json | null
+          tax_amount: number | null
+          tax_rate: number | null
+          total: number | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          balance?: number | null
+          created_at?: string | null
+          credit_days?: number | null
+          date?: string | null
+          due_date?: string | null
+          id?: string | null
+          notes?: string | null
+          number?: string | null
+          paid_amount?: number | null
+          status?: string | null
+          subtotal?: number | null
+          supplier_id?: string | null
+          supplier_snapshot?: Json | null
+          tax_amount?: number | null
+          tax_rate?: number | null
+          total?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          balance?: number | null
+          created_at?: string | null
+          credit_days?: number | null
+          date?: string | null
+          due_date?: string | null
+          id?: string | null
+          notes?: string | null
+          number?: string | null
+          paid_amount?: number | null
+          status?: string | null
+          subtotal?: number | null
+          supplier_id?: string | null
+          supplier_snapshot?: Json | null
+          tax_amount?: number | null
+          tax_rate?: number | null
+          total?: number | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "supplier_bills_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
+      employee_create_supplier_bill: { Args: { p_bill: Json }; Returns: Json }
+      has_app_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
       next_document_number: { Args: { doc_type: string }; Returns: string }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "owner" | "employee"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1112,6 +1457,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["owner", "employee"],
+    },
   },
 } as const
