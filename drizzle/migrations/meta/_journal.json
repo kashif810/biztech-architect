@@ -22,6 +22,13 @@
       "when": 1796465420493,
       "tag": "0002_employee_portal_access_and_modules",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796529764077,
+      "tag": "0003_employee_data_access_hardening",
+      "breakpoints": true
     }
   ]
 }
