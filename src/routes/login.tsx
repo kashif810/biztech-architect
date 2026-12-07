@@ -31,9 +31,20 @@ function LoginPage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      if (data.user) navigate({ to: dest as never, replace: true });
-    });
+    let active = true;
+    void (async () => {
+      const { data } = await supabase.auth.getUser();
+      if (!data.user) return;
+      const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", data.user.id);
+      if (!active) return;
+      const target = roles?.some((entry) => entry.role === "employee")
+        ? "/Acc"
+        : roles?.some((entry) => entry.role === "owner")
+          ? dest
+          : "/login";
+      if (target !== "/login") navigate({ to: target as never, replace: true });
+    })();
+    return () => { active = false; };
   }, [navigate, dest]);
 
   async function submit(e: React.FormEvent) {
@@ -42,6 +53,18 @@ function LoginPage() {
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     setBusy(false);
     if (error) return toast.error(error.message);
+    const { data: userData } = await supabase.auth.getUser();
+    if (!userData.user) return toast.error("Could not verify your account.");
+    const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", userData.user.id);
+    if (roles?.some((entry) => entry.role === "employee")) {
+      toast.success("Signed in");
+      navigate({ to: "/Acc", replace: true });
+      return;
+    }
+    if (!roles?.some((entry) => entry.role === "owner")) {
+      await supabase.auth.signOut();
+      return toast.error("This account has no staff portal access.");
+    }
     toast.success("Signed in");
     navigate({ to: dest as never, replace: true });
   }

@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Database } from "@/integrations/supabase/types";
 import { isValidEmployeeUsername, normalizeEmployeeUsername } from "./employee-auth";
 
 const employeeInput = z.object({
@@ -8,9 +10,8 @@ const employeeInput = z.object({
   password: z.string().min(8).max(128),
 });
 
-async function requireOwner(supabase: Parameters<Parameters<typeof requireSupabaseAuth>[0]>[0] extends never ? never : unknown, userId: string) {
-  const client = supabase as { rpc: (name: "has_app_role", args: { _user_id: string; _role: "owner" }) => Promise<{ data: boolean | null; error: unknown }> };
-  const { data: isOwner, error } = await client.rpc("has_app_role", { _user_id: userId, _role: "owner" });
+async function requireOwner(supabase: SupabaseClient<Database>, userId: string) {
+  const { data: isOwner, error } = await supabase.rpc("has_app_role", { _user_id: userId, _role: "owner" });
   if (error || !isOwner) throw new Error("Not authorized.");
 }
 
