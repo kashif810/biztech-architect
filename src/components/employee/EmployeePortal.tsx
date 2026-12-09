@@ -154,7 +154,9 @@ async function readSpreadsheet(file: File): Promise<ImportRow[]> {
   const workbook = XLSX.read(await file.arrayBuffer(), { type: "array", raw: false, cellDates: true });
   const firstSheet = workbook.SheetNames[0];
   if (!firstSheet) return [];
-  const raw = XLSX.utils.sheet_to_json<Record<string, unknown>>(workbook.Sheets[firstSheet]!, { defval: "", raw: false });
+  const sheet = workbook.Sheets[firstSheet];
+  if (!sheet) return [];
+  const raw = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: "", raw: false });
   return raw.map((row) => Object.fromEntries(Object.entries(row).map(([key, value]) => [normalizeHeader(key), value])));
 }
 
@@ -454,9 +456,8 @@ function BillImportDialog({ suppliers, existingBills, onClose, onImport }: { sup
     {filename && <p className="mt-3 text-xs text-slate-500">{filename} · {rows.length} line rows</p>}{error && <p className="mt-3 text-sm text-rose-700">{error}</p>}
     {rows.length > 0 && <><div className="mt-4 max-h-60 overflow-auto rounded-md border border-slate-200"><table className="w-full min-w-[600px] text-left text-xs"><thead className="sticky top-0 bg-slate-50"><tr><th className="p-2">Row</th><th className="p-2">Bill</th><th className="p-2">Supplier</th><th className="p-2">Item</th><th className="p-2">Qty</th><th className="p-2">Unit cost</th></tr></thead><tbody className="divide-y divide-slate-100">{rows.slice(0, 60).map((row, index) => <tr key={index}><td className="p-2">{index + 2}</td><td className="p-2">{String(row.number ?? "")}</td><td className="p-2">{String(row.supplier ?? "")}</td><td className="p-2">{String(row.description ?? "")}</td><td className="p-2">{String(row.quantity ?? "")}</td><td className="p-2">{String(row.unit_price ?? "")}</td></tr>)}</tbody></table></div>
       <p className="mt-3 text-sm text-slate-600">{readyBills.length} bills ready · {issues.length} rows need correction or are duplicates. Same bill number combines item rows.</p>{issues.length > 0 && <ul className="mt-2 max-h-24 overflow-auto text-xs text-rose-700">{issues.slice(0, 8).map((issue) => <li key={issue}>{issue}</li>)}</ul>}
-      <div className="mt-5 flex justify-end gap-2"><Button variant="outline" onClick={onClose}>Cancel</Button><Button disabled={busy || !readyBills.length}>{busy ? "Importing…" : `Import ${readyBills.length} bills`}</Button></div>
+      <div className="mt-5 flex justify-end gap-2"><Button variant="outline" onClick={onClose}>Cancel</Button><Button disabled={busy || !readyBills.length} onClick={() => void confirm()}>{busy ? "Importing…" : `Import ${readyBills.length} bills`}</Button></div>
     </>}
-    {rows.length > 0 && <div className="sr-only"><button onClick={() => void confirm()} /></div>}
   </Modal>;
 }
 

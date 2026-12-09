@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet, Link, useRouterState } from "@tanstack/react-router";
-import { LayoutGrid, Users, Truck, FileText, Receipt, Wallet, Settings, ClipboardList, BookOpen, CreditCard, ArrowLeft, Percent, CalendarDays } from "lucide-react";
+import { LayoutGrid, Users, Truck, FileText, Receipt, Wallet, Settings, ClipboardList, BookOpen, CreditCard, ArrowLeft, Percent, CalendarDays, Boxes } from "lucide-react";
 import { requireSession, LogoutButton } from "@/lib/auth";
 
 export const Route = createFileRoute("/grand-dada-minda/accounting")({
@@ -24,6 +24,7 @@ const NAV = [
 
   { to: "/grand-dada-minda/accounting/bills", label: "Supplier Bills", icon: Receipt },
   { to: "/grand-dada-minda/accounting/expenses", label: "Expenses", icon: CreditCard },
+  { to: "/grand-dada-minda/operations", label: "Cash & Stock", icon: Boxes },
   { to: "/grand-dada-minda/accounting/ledgers", label: "Ledgers", icon: BookOpen },
   { to: "/grand-dada-minda/accounting/settings", label: "Settings", icon: Settings },
 ];

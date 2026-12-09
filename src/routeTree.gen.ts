@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccRouteImport } from './routes/Acc'
 import { Route as CybersecurityServicesRouteImport } from './routes/cybersecurity-services'
 import { Route as GrandDadaMindaRouteImport } from './routes/grand-dada-minda'
 import { Route as LoginRouteImport } from './routes/login'
@@ -20,6 +21,8 @@ import { Route as SetupAdminRouteImport } from './routes/setup-admin'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as GrandDadaMindaIndexRouteImport } from './routes/grand-dada-minda.index'
 import { Route as GrandDadaMindaAccountingRouteImport } from './routes/grand-dada-minda.accounting'
+import { Route as GrandDadaMindaEmployeesRouteImport } from './routes/grand-dada-minda.employees'
+import { Route as GrandDadaMindaOperationsRouteImport } from './routes/grand-dada-minda.operations'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsCategoryRouteImport } from './routes/products.$category'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
@@ -42,6 +45,11 @@ import { Route as GrandDadaMindaAccountingWhtRouteImport } from './routes/grand-
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccRoute = AccRouteImport.update({
+  id: '/Acc',
+  path: '/Acc',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CybersecurityServicesRoute = CybersecurityServicesRouteImport.update({
@@ -93,6 +101,17 @@ const GrandDadaMindaAccountingRoute =
   GrandDadaMindaAccountingRouteImport.update({
     id: '/accounting',
     path: '/accounting',
+    getParentRoute: () => GrandDadaMindaRoute,
+  } as any)
+const GrandDadaMindaEmployeesRoute = GrandDadaMindaEmployeesRouteImport.update({
+  id: '/employees',
+  path: '/employees',
+  getParentRoute: () => GrandDadaMindaRoute,
+} as any)
+const GrandDadaMindaOperationsRoute =
+  GrandDadaMindaOperationsRouteImport.update({
+    id: '/operations',
+    path: '/operations',
     getParentRoute: () => GrandDadaMindaRoute,
   } as any)
 const ProductsIndexRoute = ProductsIndexRouteImport.update({
@@ -202,6 +221,7 @@ const GrandDadaMindaAccountingWhtRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/Acc': typeof AccRoute
   '/cybersecurity-services': typeof CybersecurityServicesRoute
   '/grand-dada-minda': typeof GrandDadaMindaRouteWithChildren
   '/login': typeof LoginRoute
@@ -211,6 +231,8 @@ export interface FileRoutesByFullPath {
   '/setup-admin': typeof SetupAdminRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/grand-dada-minda/accounting': typeof GrandDadaMindaAccountingRouteWithChildren
+  '/grand-dada-minda/employees': typeof GrandDadaMindaEmployeesRoute
+  '/grand-dada-minda/operations': typeof GrandDadaMindaOperationsRoute
   '/products/$category': typeof ProductsCategoryRoute
   '/services/$service': typeof ServicesServiceRoute
   '/grand-dada-minda/': typeof GrandDadaMindaIndexRoute
@@ -233,11 +255,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/Acc': typeof AccRoute
   '/cybersecurity-services': typeof CybersecurityServicesRoute
   '/login': typeof LoginRoute
   '/quote': typeof QuoteRoute
   '/setup-admin': typeof SetupAdminRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/grand-dada-minda/employees': typeof GrandDadaMindaEmployeesRoute
+  '/grand-dada-minda/operations': typeof GrandDadaMindaOperationsRoute
   '/products/$category': typeof ProductsCategoryRoute
   '/services/$service': typeof ServicesServiceRoute
   '/grand-dada-minda': typeof GrandDadaMindaIndexRoute
@@ -261,6 +286,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/Acc': typeof AccRoute
   '/cybersecurity-services': typeof CybersecurityServicesRoute
   '/grand-dada-minda': typeof GrandDadaMindaRouteWithChildren
   '/login': typeof LoginRoute
@@ -270,6 +296,8 @@ export interface FileRoutesById {
   '/setup-admin': typeof SetupAdminRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/grand-dada-minda/accounting': typeof GrandDadaMindaAccountingRouteWithChildren
+  '/grand-dada-minda/employees': typeof GrandDadaMindaEmployeesRoute
+  '/grand-dada-minda/operations': typeof GrandDadaMindaOperationsRoute
   '/products/$category': typeof ProductsCategoryRoute
   '/services/$service': typeof ServicesServiceRoute
   '/grand-dada-minda/': typeof GrandDadaMindaIndexRoute
@@ -294,6 +322,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/Acc'
     | '/cybersecurity-services'
     | '/grand-dada-minda'
     | '/login'
@@ -303,6 +332,8 @@ export interface FileRouteTypes {
     | '/setup-admin'
     | '/sitemap.xml'
     | '/grand-dada-minda/accounting'
+    | '/grand-dada-minda/employees'
+    | '/grand-dada-minda/operations'
     | '/products/$category'
     | '/services/$service'
     | '/grand-dada-minda/'
@@ -325,11 +356,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/Acc'
     | '/cybersecurity-services'
     | '/login'
     | '/quote'
     | '/setup-admin'
     | '/sitemap.xml'
+    | '/grand-dada-minda/employees'
+    | '/grand-dada-minda/operations'
     | '/products/$category'
     | '/services/$service'
     | '/grand-dada-minda'
@@ -352,6 +386,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/Acc'
     | '/cybersecurity-services'
     | '/grand-dada-minda'
     | '/login'
@@ -361,6 +396,8 @@ export interface FileRouteTypes {
     | '/setup-admin'
     | '/sitemap.xml'
     | '/grand-dada-minda/accounting'
+    | '/grand-dada-minda/employees'
+    | '/grand-dada-minda/operations'
     | '/products/$category'
     | '/services/$service'
     | '/grand-dada-minda/'
@@ -384,6 +421,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccRoute: typeof AccRoute
   CybersecurityServicesRoute: typeof CybersecurityServicesRoute
   GrandDadaMindaRoute: typeof GrandDadaMindaRouteWithChildren
   LoginRoute: typeof LoginRoute
@@ -401,6 +439,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/Acc': {
+      id: '/Acc'
+      path: '/Acc'
+      fullPath: '/Acc'
+      preLoaderRoute: typeof AccRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cybersecurity-services': {
@@ -471,6 +516,20 @@ declare module '@tanstack/react-router' {
       path: '/accounting'
       fullPath: '/grand-dada-minda/accounting'
       preLoaderRoute: typeof GrandDadaMindaAccountingRouteImport
+      parentRoute: typeof GrandDadaMindaRoute
+    }
+    '/grand-dada-minda/employees': {
+      id: '/grand-dada-minda/employees'
+      path: '/employees'
+      fullPath: '/grand-dada-minda/employees'
+      preLoaderRoute: typeof GrandDadaMindaEmployeesRouteImport
+      parentRoute: typeof GrandDadaMindaRoute
+    }
+    '/grand-dada-minda/operations': {
+      id: '/grand-dada-minda/operations'
+      path: '/operations'
+      fullPath: '/grand-dada-minda/operations'
+      preLoaderRoute: typeof GrandDadaMindaOperationsRouteImport
       parentRoute: typeof GrandDadaMindaRoute
     }
     '/products/': {
@@ -652,11 +711,15 @@ const GrandDadaMindaAccountingRouteWithChildren =
 
 interface GrandDadaMindaRouteChildren {
   GrandDadaMindaAccountingRoute: typeof GrandDadaMindaAccountingRouteWithChildren
+  GrandDadaMindaEmployeesRoute: typeof GrandDadaMindaEmployeesRoute
+  GrandDadaMindaOperationsRoute: typeof GrandDadaMindaOperationsRoute
   GrandDadaMindaIndexRoute: typeof GrandDadaMindaIndexRoute
 }
 
 const GrandDadaMindaRouteChildren: GrandDadaMindaRouteChildren = {
   GrandDadaMindaAccountingRoute: GrandDadaMindaAccountingRouteWithChildren,
+  GrandDadaMindaEmployeesRoute: GrandDadaMindaEmployeesRoute,
+  GrandDadaMindaOperationsRoute: GrandDadaMindaOperationsRoute,
   GrandDadaMindaIndexRoute: GrandDadaMindaIndexRoute,
 }
 
@@ -694,6 +757,7 @@ const ServicesRouteWithChildren = ServicesRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccRoute: AccRoute,
   CybersecurityServicesRoute: CybersecurityServicesRoute,
   GrandDadaMindaRoute: GrandDadaMindaRouteWithChildren,
   LoginRoute: LoginRoute,

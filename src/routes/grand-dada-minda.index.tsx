@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { LayoutGrid, Package, Layers, Wrench, Plus, Pencil, Trash2, X, Search, Upload, ChevronLeft, FolderOpen, Building2 } from "lucide-react";
+import { LayoutGrid, Package, Layers, Wrench, Plus, Pencil, Trash2, X, Search, Upload, ChevronLeft, FolderOpen, Building2, Users, Boxes } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { requireSession, LogoutButton } from "@/lib/auth";
@@ -36,6 +36,20 @@ function AdminPage() {
             </div>
           </div>
           <div className="flex items-center gap-4">
+            <Link
+              to="/grand-dada-minda/employees"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-white/10 text-xs font-semibold text-white/80 hover:text-white hover:bg-white/5"
+            >
+              <Users className="h-4 w-4" />
+              Employees
+            </Link>
+            <Link
+              to="/grand-dada-minda/operations"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-white/10 text-xs font-semibold text-white/80 hover:text-white hover:bg-white/5"
+            >
+              <Boxes className="h-4 w-4" />
+              Cash &amp; Stock
+            </Link>
             <Link
               to="/grand-dada-minda/accounting"
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-white/10 text-xs font-semibold text-white/80 hover:text-white hover:bg-white/5"
