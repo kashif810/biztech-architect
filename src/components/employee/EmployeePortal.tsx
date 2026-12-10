@@ -29,7 +29,7 @@ type Bill = {
   notes: string;
 };
 
-type EmployeePortalProps = { username: string; userId: string; onLogout: () => void };
+type EmployeePortalProps = { username: string; onLogout: () => void };
 type ImportRow = Record<string, unknown>;
 type BillDraft = {
   number: string;
@@ -343,7 +343,7 @@ function SupplierModule({ rows, onReload }: { rows: Supplier[]; onReload: () => 
     setSaving(true);
     const { id, ...values } = editing;
     const payload = { ...values, name: editing.name.trim(), default_credit_days: Number(editing.default_credit_days) || 30 };
-    const result = id ? await supabase.from("suppliers").update(payload).eq("id", id) : await supabase.from("suppliers").insert(payload as Tables<"suppliers">["Insert"]);
+    const result = id ? await supabase.from("suppliers").update(payload).eq("id", id) : await supabase.from("suppliers").insert(payload as never);
     setSaving(false);
     if (result.error) return toast.error("Could not save supplier details.");
     toast.success("Supplier saved");
@@ -366,7 +366,7 @@ function SupplierModule({ rows, onReload }: { rows: Supplier[]; onReload: () => 
       bank_details: String(row.bank_details ?? "").trim(), notes: String(row.notes ?? "").trim(),
     }));
     const { error } = await supabase.from("suppliers").insert(payload);
-    if (error) return toast.error("Some supplier rows could not be imported.");
+    if (error) { toast.error("Some supplier rows could not be imported."); return; }
     toast.success(`${payload.length} suppliers imported`);
     await onReload();
   }
@@ -585,7 +585,7 @@ function ExpenseModule({ rows, onReload }: { rows: Expense[]; onReload: () => Pr
   async function importExpenses(importRows: ImportRow[]) {
     const payload = importRows.map((row) => ({ date: dateValue(row.date), category: String(row.category ?? "Other"), vendor: String(row.vendor ?? ""), description: String(row.description ?? ""), amount: Number(row.amount), tax_amount: Number(row.tax_amount) || 0, method: String(row.method ?? "cash"), reference_no: String(row.reference_no ?? ""), notes: String(row.notes ?? "") }));
     const { error } = await supabase.from("expenses").insert(payload);
-    if (error) return toast.error("Some expense rows could not be imported.");
+    if (error) { toast.error("Some expense rows could not be imported."); return; }
     toast.success(`${payload.length} expenses imported`);
     await onReload();
   }
@@ -652,7 +652,7 @@ function InventoryModule({ rows, suppliers, onReload }: { rows: InventoryItem[];
   async function importInventory(importRows: ImportRow[]) {
     const payload = importRows.map((row) => ({ name: String(row.name).trim(), category: String(row.category ?? "General"), sku: String(row.sku ?? ""), quantity: Number(row.quantity) || 0, unit: String(row.unit ?? "each"), notes: String(row.notes ?? ""), supplier_id: null }));
     const { error } = await supabase.from("inventory_items").insert(payload);
-    if (error) return toast.error("Some stock rows could not be imported. Check for repeated item names.");
+    if (error) { toast.error("Some stock rows could not be imported. Check for repeated item names."); return; }
     toast.success(`${payload.length} stock items imported`);
     await onReload();
   }
@@ -687,7 +687,7 @@ function StockPurchaseModal({ item, suppliers, onClose, onSaved }: { item: Inven
   return <Modal title={`Record purchase · ${item.name}`} onClose={onClose}><div className="grid gap-4 sm:grid-cols-2"><Field label="Quantity" type="number" value={quantity} onChange={(v) => setQuantity(Number(v))} /><Field label="Purchase unit cost" type="number" value={unitCost} onChange={(v) => setUnitCost(Number(v))} /><Field label="Purchase date" type="date" value={date} onChange={setDate} /><label className="block text-xs font-medium text-slate-600">Supplier<select value={supplierId} onChange={(event) => setSupplierId(event.target.value)} className={`${inputClass} mt-1.5`}><option value="">Select supplier</option>{suppliers.map((supplier) => <option key={supplier.id} value={supplier.id}>{supplier.company || supplier.name}</option>)}</select></label><Field label="Description" value={description} onChange={setDescription} /></div><div className="mt-5 flex justify-end gap-2"><Button variant="outline" onClick={onClose}>Cancel</Button><Button disabled={busy} onClick={() => void save()}>{busy ? "Saving…" : "Save purchase"}</Button></div></Modal>;
 }
 
-export function EmployeePortal({ username, userId, onLogout }: EmployeePortalProps) {
+export function EmployeePortal({ username, onLogout }: EmployeePortalProps) {
   const [active, setActive] = useState<EmployeeModule>("suppliers");
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
   const [bills, setBills] = useState<Bill[]>([]);
@@ -725,7 +725,7 @@ export function EmployeePortal({ username, userId, onLogout }: EmployeePortalPro
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#0b1a3a] font-bold text-white">ET</div><div className="min-w-0"><h1 className="truncate text-base font-bold">Evertech Corporation</h1><p className="text-xs text-slate-500">Employee workspace</p></div></div>
+          <div className="flex min-w-0 items-center gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary font-bold text-primary-foreground">ET</div><div className="min-w-0"><h1 className="truncate text-base font-bold">Evertech Corporation</h1><p className="text-xs text-slate-500">Employee workspace</p></div></div>
           <div className="flex items-center gap-3"><span className="hidden text-sm text-slate-600 sm:inline">{username}</span><Button variant="outline" size="sm" onClick={onLogout}><LogOut className="mr-1.5 h-4 w-4" />Sign out</Button></div>
         </div>
       </header>

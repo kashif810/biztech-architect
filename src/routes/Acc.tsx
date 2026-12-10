@@ -22,7 +22,7 @@ export const Route = createFileRoute("/Acc")({
   component: EmployeeEntry,
 });
 
-type EntryState = { kind: "loading" } | { kind: "signed-out" } | { kind: "employee"; id: string; username: string };
+type EntryState = { kind: "loading" } | { kind: "signed-out" } | { kind: "employee"; username: string };
 
 function EmployeeEntry() {
   const [entry, setEntry] = useState<EntryState>({ kind: "loading" });
@@ -47,7 +47,7 @@ function EmployeeEntry() {
       return;
     }
     const { data: profile } = await supabase.from("profiles").select("username").eq("id", userData.user.id).maybeSingle();
-    setEntry({ kind: "employee", id: userData.user.id, username: profile?.username ?? "Employee" });
+    setEntry({ kind: "employee", username: profile?.username ?? "Employee" });
   }
 
   useEffect(() => { void checkCurrentUser(); }, []);
@@ -81,12 +81,12 @@ function EmployeeEntry() {
   }
 
   if (entry.kind === "loading") return <main className="grid min-h-screen place-items-center bg-slate-50 text-sm text-slate-500">Checking employee access…</main>;
-  if (entry.kind === "employee") return <EmployeePortal username={entry.username} userId={entry.id} onLogout={() => void signOut()} />;
+  if (entry.kind === "employee") return <EmployeePortal username={entry.username} onLogout={() => void signOut()} />;
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
       <form onSubmit={signIn} className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-7 shadow-sm">
-        <div className="mb-7 flex items-center gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-md bg-[#0b1a3a] text-white"><LockKeyhole className="h-5 w-5" /></div><div><h1 className="text-lg font-bold text-slate-900">Employee sign in</h1><p className="text-xs text-slate-500">Evertech Corporation · private workspace</p></div></div>
+        <div className="mb-7 flex items-center gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-md bg-primary text-primary-foreground"><LockKeyhole className="h-5 w-5" /></div><div><h1 className="text-lg font-bold text-slate-900">Employee sign in</h1><p className="text-xs text-slate-500">Evertech Corporation · private workspace</p></div></div>
         <label className="block text-xs font-semibold text-slate-600">Username<input autoComplete="username" required value={username} onChange={(event) => setUsername(event.target.value)} className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" /></label>
         <label className="mt-4 block text-xs font-semibold text-slate-600">Password<input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} className="mt-1.5 w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" /></label>
         <Button type="submit" disabled={busy} className="mt-6 w-full">{busy ? "Signing in…" : "Sign in"}</Button>
